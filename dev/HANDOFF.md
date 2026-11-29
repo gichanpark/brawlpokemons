@@ -454,3 +454,4 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
   - scorvi: 평타 은빛 브레이브버드 dash(atk) hr:26 넓은 판정·관통·stun .4·over:1 벽 위 비행(끝나면 snapWalkable)·selfCost 5% · 필살기 실버헤드 swing 2.4 dmg 2800 flinch 1 · 가젯 은벽 wallT 4초 받는 피해 ×0.8
   - bferro: 평타 황동 파워휩 swing .6 tri:1(120° 세 방향, 한 대상 1번) · 필살기 자이로브론즈볼 ty:'roll'(3.5초, rollA 방향 자동 돌진 ×1.7 속도, 입력으로 초당 4.5rad 회전, 닿은 적 0.45초마다 500+밀침, 끝나면 GSP.bspike 16방향) · 가젯 니들가드 ngT 1.5초(moveMul 0, damage/hitEff0에서 전부 막고 원래 피해를 되돌림)
   - champTick(traitTick 안)/champFx(위쪽 저해상도 이펙트), 스냅샷 a[35] 비트(1 spin 2 roll 4 ng 8 wall 16 forge) → spinOn 등 표시용. 배너 notice/v12234.png
+- v1.22.35: 크로마틱 이펙트 — HAMI(24x14 황금 망치 도트)를 두드리짱 평타 휘두르기(art:hammer)와 회전 필살기에 같이 사용, 실버헤드 art:bump(칼 없이 충격 링), 파워휩 art:whip(drawWhip 굽이치는 덩굴 마디) + 조준 세 방향(drawAim s.tri)
