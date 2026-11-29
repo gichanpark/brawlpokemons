@@ -649,7 +649,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.22.35';
+const VER='1.22.36';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1031,7 +1031,7 @@ const CH=[
   atk:{nm:'은빛 브레이브버드',ds:'넓은 몸통으로 꿰뚫으며 돌진 (벽 위로도 날아감) · 맞은 적 기절 · 쓸 때마다 체력 5% 감소',ty:'dash',fx:'rage',el:'flying',range:4.5,speed:26,dmg:1100,kb:.3,stun:.4,hr:26,over:1,selfCost:.05,col:'#f1f5f9'},
   sup:{nm:'실버헤드',ds:'앞쪽 넓고 짧은 부채꼴로 박치기 · 아주 강력 · 맞은 적 움찔',ty:'shot',el:'steel',art:'bump',swing:2.4,range:2.4,speed:16,dmg:2800,r:18,flinch:1,kb:.6,col:'#e2e8f0'}},
  {k:'bferro',id:'bferro',base:'ferrothorn',nm:'황동 가시 너트령',role:'크로마틱 · 황동 가시',el:'steel',gr:'cr',col:'#d9a94a',hp:6400,spd:.8,rl:1.35,charge:2500,
-  atk:{nm:'황동 파워휩',ds:'120°씩 벌어진 세 방향으로 길고 좁은 부채꼴 덩굴 채찍',ty:'shot',el:'grass',art:'whip',swing:.6,tri:1,range:4,speed:16,dmg:620,r:14,col:'#d9a94a'},
+  atk:{nm:'황동 파워휩',ds:'120°씩 벌어진 세 방향으로 길고 좁은 부채꼴 덩굴 채찍',ty:'shot',el:'grass',art:'whip',swing:.6,tri:1,range:4,speed:16,dmg:1100,r:14,col:'#d9a94a'},
   sup:{nm:'자이로브론즈볼',ds:'가시 돋친 공이 되어 3.5초 동안 바라보는 쪽으로 계속 돌진 (방향 전환 가능) · 닿은 적에게 계속 피해 · 끝나면 16방향으로 가시 발사',ty:'roll',fx:'impact',el:'steel',dur:3.5,range:5,dmg:500,kb:.5,col:'#d9a94a'}}
 ];
 CH.forEach(c=>{if(!c.atk.el)c.atk.el=c.el;if(!c.sup.el)c.sup.el=c.el;});
