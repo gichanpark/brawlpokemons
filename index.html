@@ -649,7 +649,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.22.27';
+const VER='1.22.28';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -2057,6 +2057,9 @@ function updSD(dt){
   if(G.gasTick<=0){G.gasTick=1;const a=G.gas*T,b=(m.C-G.gas)*T;
     for(const e of G.ents)if(e.alive&&(e.x<a||e.x>b||e.y<a||e.y>b)){damage(null,e,900,true,true);}}
 }
+/* 시즌 1 마지막 날 이벤트: 11/29 ~ 11/30 00:00 KST, 이기면(팀전 승리·쇼다운 1등) 트로피 +2. 1~3등(11/29 12시 순위)·관리자 제외 */
+const TRO_EV={to:Date.parse('2026-11-30T00:00:00+09:00'),add:2,top:['ajununjii','jdsup','seojinyani']};
+const troEvOn=()=>srvNow()<TRO_EV.to&&!ACC.admin&&!TRO_EV.top.includes(ACC.user);
 function endMatch(mode,res){
   if(G.over)return;G.over=true;G.endT=1.4;
   if(NET.on&&NET.host)bc('end',{w:res==='draw'?-1:res==='win'?P.team:1-P.team,ko:G.ko?G.ko.s:null});
@@ -2069,6 +2072,7 @@ function endMatch(mode,res){
   if(tm){d=res==='win'?8:res==='lose'?-4:0;big=res==='win'?'승리!':res==='lose'?'패배...':'무승부';
     sub=mode==='ball'?`골 · 우리 ${G.goals[P.team]} : ${G.goals[1-P.team]} 상대`:mode==='bounty'?`별 · 우리 ${G.stars[P.team]} : ${G.stars[1-P.team]} 상대`:mode==='heist'?`금고 체력 · 우리 ${safePct(P.team)}% : ${safePct(1-P.team)}% 상대`:`우리 ${teamGems(P.team)} : ${teamGems(1-P.team)} 상대`;}
   else{const tbl=[0,10,8,7,6,4,2,0,-1,-2,-3];d=tbl[res]||0;big=res===1?'1등!':res+'등';sub=res===1?'최후의 생존자!':'10명 중 '+res+'등';}
+  if((tm?res==='win':res===1)&&troEvOn()){d+=TRO_EV.add;sub+=' · 🏆 트로피 +'+TRO_EV.add+' 이벤트';}
   const k=P.ch.k;if(ACC.admin){d=0;SAVE.tro={};}else SAVE.tro[k]=Math.max(0,tro(k)+d);
   if(ACC.token&&G.mode!=='train'){try{rpc('pb_pick_log',{p_token:ACC.token,p_k:SAVE.sel,p_mode:mode,p_res:String(res),p_multi:!!NET.on}).catch(()=>{});}catch(e){}}
   let coin=tm?(res==='win'?150:res==='draw'?80:50):([0,200,160,140,120,90,70,50,40,30,20][res]||20);
