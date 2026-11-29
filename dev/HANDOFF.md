@@ -449,3 +449,8 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
 - v1.22.30: 시즌 1 종료를 11/30 10:00 KST로 당김 — 클라 EV_END·#ldEv·SR_START(초희귀 챌린지 시작)·TM_OPEN 11/30 10:01·TM_CLOSE/SEASON_SHOW_END 12/7 10:00, 서버 pb_season_top/snap/rank/season2_reset 날짜도 같이 변경. 공지 #29 문구 수정. v1.22.31에서 아머드 뮤츠 구출(RESCUE_END)도 11/30 10:00으로
 - v1.22.32: 친선전(넉아웃) 초대받은 쪽이 상대 포켓몬을 조종하던 버그 대응 — 원인 추정: 방장 쪽 접속 명단에 옛 접속 정보가 남아 빨강 자리에 엉뚱한 id가 들어가면, 참가자 화면에서 내 엔티티(me)를 못 찾아 P=G.ents[0](방장 포켓몬)로 떨어짐. 수정: hostStart ko는 방장=NET.id, 상대=가장 최근 접속(t 최대)으로 고르고, members()는 키마다 가장 최근 meta 사용, netStart에서 참가자가 명단에 없으면 desync 보내고 판 취소(방장도 방으로 돌아감)
 - v1.22.33: 계정당 기기 3개 제한 삭제(pb_ping devlimit 블록 제거, devLimit() 안 씀). 한 계정은 기기 하나만: pb_login이 원래 토큰을 새로 발급하므로 예전 기기는 pb_ping 에서 gone → otherLogin() 으로 로그아웃 + 안내(약 7초 안)
+- v1.22.34: 크로마틱 3종 기술 사용자 지정대로 교체 — 공통 특성 '챔피언' CHAMP(k): 프레셔(reloadMul) + 강철 기술 피해 ×1.1(hitEff0, 회전 지속딜). 옛 특성(두드리짱 게이지 1.4배·아머까오 -20%/미러아머·너트령 가시 반사) 삭제
+  - gtinkaton(amax:1): 평타 넘버원 거대해머(swing 2.1 + 평타 windup .3, stun .45, scLose .15) · 필살기 초거대강철해머 ty:'spin'(3초, 이동 가능, 망치 머리/몸에 닿으면 1400 + 망치에 박혀(hamBy) 같이 돌며 0.25초마다 dps 500, 끝나면 접선 방향으로 날아감) · 가젯 망치벼리기 forgeT 6초 ×1.1
+  - scorvi: 평타 은빛 브레이브버드 dash(atk) hr:26 넓은 판정·관통·stun .4·over:1 벽 위 비행(끝나면 snapWalkable)·selfCost 5% · 필살기 실버헤드 swing 2.4 dmg 2800 flinch 1 · 가젯 은벽 wallT 4초 받는 피해 ×0.8
+  - bferro: 평타 황동 파워휩 swing .6 tri:1(120° 세 방향, 한 대상 1번) · 필살기 자이로브론즈볼 ty:'roll'(3.5초, rollA 방향 자동 돌진 ×1.7 속도, 입력으로 초당 4.5rad 회전, 닿은 적 0.45초마다 500+밀침, 끝나면 GSP.bspike 16방향) · 가젯 니들가드 ngT 1.5초(moveMul 0, damage/hitEff0에서 전부 막고 원래 피해를 되돌림)
+  - champTick(traitTick 안)/champFx(위쪽 저해상도 이펙트), 스냅샷 a[35] 비트(1 spin 2 roll 4 ng 8 wall 16 forge) → spinOn 등 표시용. 배너 notice/v12234.png
