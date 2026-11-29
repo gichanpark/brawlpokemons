@@ -649,7 +649,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.22.28';
+const VER='1.22.29';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1561,7 +1561,7 @@ function drawBallHUD(tx,IMQ){const cx=Math.round(W/2),B=G.ball;
   // 킥오프
   if(G.intro>0&&G.bko&&Math.max(G.goals[0],G.goals[1])>=1&&!G.ot)tx('매치 포인트!',W/2,H/2+20,22,'#fca5a5');
   if(G.intro<=0)G.bko=0;}
-function startGame(R){TNTF.length=0;
+function startGame(R){troEvRefresh();TNTF.length=0;
   R=R||pickRoster();const mode=R.mode;
   if(R.mapId==null)R.mapId=mode==='ko'?Math.floor(Math.random()*KOMAPS.length):mode==='sd'?Math.floor(Math.random()*SDTH.length):Math.floor(Math.random()*TMAPS.length);
   const map=mode==='ball'?buildBallMap():mode==='karp'?buildKarpMap():mode==='ko'?buildKOMap(R.mapId):TEAMM(mode)?buildGemMap(R.mapId):mode==='train'?buildTrainMap():buildSDMap(R.mapId);
@@ -2057,9 +2057,11 @@ function updSD(dt){
   if(G.gasTick<=0){G.gasTick=1;const a=G.gas*T,b=(m.C-G.gas)*T;
     for(const e of G.ents)if(e.alive&&(e.x<a||e.x>b||e.y<a||e.y>b)){damage(null,e,900,true,true);}}
 }
-/* 시즌 1 마지막 날 이벤트: 11/29 ~ 11/30 00:00 KST, 이기면(팀전 승리·쇼다운 1등) 트로피 +2. 1~3등(11/29 12시 순위)·관리자 제외 */
-const TRO_EV={to:Date.parse('2026-11-30T00:00:00+09:00'),add:2,top:['ajununjii','jdsup','seojinyani']};
-const troEvOn=()=>srvNow()<TRO_EV.to&&!ACC.admin&&!TRO_EV.top.includes(ACC.user);
+/* 시즌 1 마지막 날 이벤트: 11/29 ~ 11/30 00:00 KST, 이기면(팀전 승리·쇼다운 1등) 트로피 +2. 실시간 1~3등·관리자 제외 */
+const TRO_EV={to:Date.parse('2026-11-30T00:00:00+09:00'),add:2,my:0};
+const troEvOn=()=>srvNow()<TRO_EV.to&&!ACC.admin&&!(TRO_EV.my>0&&TRO_EV.my<=3);
+/* 실시간 순위: 판 시작할 때마다 서버 순위(r.my)를 새로 받아 둠 */
+function troEvRefresh(){if(!ACC.token||srvNow()>=TRO_EV.to)return;try{rpc('pb_rank',{p_token:ACC.token}).then(r=>{if(r&&r.ok)TRO_EV.my=+r.my||0;}).catch(()=>{});}catch(e){}}
 function endMatch(mode,res){
   if(G.over)return;G.over=true;G.endT=1.4;
   if(NET.on&&NET.host)bc('end',{w:res==='draw'?-1:res==='win'?P.team:1-P.team,ko:G.ko?G.ko.s:null});
@@ -5318,7 +5320,7 @@ function seasonStep(){const el=$('#rkSeason');if(!el||!SEASON)return;const ord=[
 setInterval(()=>{try{if(!document.hidden)seasonShow();}catch(e){}},30000);
 let rankT=0;
 async function loadRank(force){if(!force&&Date.now()-rankT<15000)return;rankT=Date.now();
-  try{const r=await rpc('pb_rank',{p_token:ACC.token||null});if(!r||!r.ok)return;
+  try{const r=await rpc('pb_rank',{p_token:ACC.token||null});if(!r||!r.ok)return;if(ACC.token)TRO_EV.my=+r.my||0;
     $('#rkList').innerHTML=r.top.length?r.top.map((x,i)=>{const [src,ph]=otherAva(x.a,x.s);return `<div class="rk${x.me?' me':''}${i<3?' r'+(i+1):''}${x.n==null?' hid':''}" data-u="${esc(x.u||'')}"><span class="no">${i+1}</span><div class="ava fr-${/^[a-z0-9]+$/.test(x.f||'')?x.f:'basic'}${ph?' ph':''}" style="--s:22px${abgS(x.a)}"><img src="${src}"></div><span class="nm">${x.o||x.me?'<i class="on" title="접속 중"></i>':'<i class="on off"></i>'}${x.n==null?'? ? ?':esc(x.n)}${x.me?' (나)':''}</span><span class="tt">${x.t}</span></div>`;}).join(''):'아직 기록이 없어요';
     $('#rkHide').style.display=r.hide?'':'none';if(r.frozen)$('#rkList').insertAdjacentHTML('afterbegin','<div class="rk-frozen">트로피 마켓 기간 - 마지막 랭킹 (11월 30일 23:59)</div>');
     document.querySelectorAll('#rkList .rk').forEach(el=>el.onclick=()=>{if(el.dataset.u)openPlayer(el.dataset.u);});
