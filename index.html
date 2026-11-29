@@ -649,7 +649,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.22.31';
+const VER='1.22.32';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -3765,6 +3765,7 @@ async function openRoom(code,asHost,kind){
   ch.on('broadcast',{event:'room'},({payload})=>{if(!NET.host&&payload.closed){netLeave('방장이 방을 닫았어요');}});
   ch.on('broadcast',{event:'team'},({payload})=>{if(NET.host)onTeamReq(payload);});
   ch.on('broadcast',{event:'betAct'},({payload})=>{if(NET.host)betAct(payload,'g');});
+  ch.on('broadcast',{event:'desync'},()=>{if(NET.host&&NET.started&&G&&!G.over){NET.started=false;showRoom();modal(`<h2>판 취소</h2><div style="font-size:11px;margin:6px 0">상대와 연결이 어긋나서 이번 판은 취소됐어요. 다시 시작해 주세요.</div><div class="mrow"><button class="btn sm" onclick="closeModal()">확인</button></div>`);}});
   ch.on('broadcast',{event:'betState'},({payload})=>{if(!NET.host)onBetState(payload);});
   ch.subscribe(async st=>{
     if(st==='SUBSCRIBED'){
@@ -3781,7 +3782,7 @@ async function openRoom(code,asHost,kind){
     }else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){netLeave('서버에 연결하지 못했어요');}
   });
 }
-function members(){if(!NET.ch)return [];const st=NET.ch.presenceState();const out=[];for(const k in st){const m=st[k][0];if(m&&m.id)out.push(m);}return out.sort((a,b)=>a.t-b.t);}
+function members(){if(!NET.ch)return [];const st=NET.ch.presenceState();const out=[];for(const k in st){const m=(st[k]||[]).reduce((a,b)=>!a||(b&&(b.t||0)>=(a.t||0))?b:a,null);if(m&&m.id)out.push(m);}return out.sort((a,b)=>a.t-b.t);}
 function onPresence(){
   const ms=members();NET.members=ms;
   if(NET.on&&!NET.host&&NET.hostId&&!ms.find(m=>m.id===NET.hostId)){netLeave('방장이 나갔어요');return;}
@@ -3889,7 +3890,7 @@ setInterval(()=>{if(!NET.on||NET.kind!=='ko'||!NET.bet)return;const B=NET.bet;
 /* 게임 시작 */
 function hostStart(){
   const ms=members();
-  if(NET.kind==='ko'){const a=ms.find(m=>m.team===0),b=ms.find(m=>m.team===1);
+  if(NET.kind==='ko'){/* 방장 = 파랑, 가장 최근에 들어온 다른 사람 = 빨강 (남아 있는 옛 접속 정보에 끌려가지 않게) */const a=ms.find(m=>m.id===NET.id),b=ms.filter(m=>m.id!==NET.id).sort((x,y)=>(y.t||0)-(x.t||0))[0];
     if(!a||!b){koMsg('상대가 들어와야 시작할 수 있어요');return;}if(!NET.bet||!NET.bet.locked){koMsg('판돈을 먼저 확정해 주세요');return;}
     const R={kind:'ko',mapId:Math.floor(Math.random()*KOMAPS.length),blue:[{k:a.ck,lv:a.lv,owner:a.id,name:a.name,sk:a.sk||0}],red:[{k:b.ck,lv:b.lv,owner:b.id,name:b.name,sk:b.sk||0}]};bc('start',R);netStart(R);return;}const used=new Set(ms.map(m=>m.ck));ms.forEach(m=>(m.bots||[]).forEach(b=>used.add(b.k)));
   const pool=shuffle(CH.filter(c=>!used.has(c.k)&&!LTD(c.gr)&&!c.paid));
@@ -3900,6 +3901,9 @@ function hostStart(){
   bc('start',R);netStart(R);
 }
 function netStart(Rw){
+  /* 참가자인데 명단에 내가 없으면(방장 쪽 접속 정보가 어긋남) 남의 포켓몬을 조종하지 않도록 판을 취소 */
+  if(!NET.host&&![...(Rw.blue||[]),...(Rw.red||[])].some(x=>x.owner===NET.id)){bc('desync',{id:NET.id});try{refreshMeta();}catch(e){}NET.started=false;showRoom();
+    modal(`<h2>연결 확인</h2><div style="font-size:11px;margin:6px 0">방장과 연결이 어긋나서 이번 판은 취소됐어요. 방장이 다시 시작하면 돼요.</div><div class="mrow"><button class="btn sm" onclick="closeModal()">확인</button></div>`);return;}
   closeModal();NET.started=true;NET.snaps=[];NET.ev=[];NET.acc=0;NET.inAcc=0;NET.fol=0;NET.lastFz=-1;
   const conv=(x)=>({c:chOf(x.k),lv:x.lv,owner:x.owner,name:x.name,sk:x.sk||0,me:x.owner===NET.id});
   const R={mode:Rw.kind||'gem',mapId:Rw.mapId,blue:Rw.blue.map(conv),red:Rw.red.map(conv)};
