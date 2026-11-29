@@ -446,4 +446,4 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
 - v1.22.26: 히스이 4종 이로치 스프라이트만 v1.22.24(pokesprite gen8 shiny 픽셀 대응)로 되돌림 — 시트 그림은 일반 스프라이트보다 작아서
 - v1.22.27: 로또 추첨 연출 lottoAnim(L,done) — 도트 추첨기 캔버스(160×112 ×3, 공 20개 섞임 → 당첨 공 3개가 관으로 나와 받침에 놓임 → 내 번호 결과). 새 회차 결과를 처음 열 때 자동 재생(localStorage pb_lt_seen), "추첨 다시 보기" 버튼. 안내 문구 토요일 밤 9시로
 - v1.22.28: 시즌 1 마지막 날 이벤트 TRO_EV/troEvOn — 11/30 00:00 KST까지 팀전 승리·쇼다운 1등이면 트로피 +2 (v1.22.29부터 실시간 1~3등 제외: 판 시작·랭킹 창에서 pb_rank r.my 갱신, 관리자 제외). 배너 notice/v12228.png
-- v1.22.30: 시즌 1 종료를 11/30 10:00 KST로 당김 — 클라 EV_END·#ldEv·SR_START(초희귀 챌린지 시작)·TM_OPEN 11/30 10:01·TM_CLOSE/SEASON_SHOW_END 12/7 10:00, 서버 pb_season_top/snap/rank/season2_reset 날짜도 같이 변경. 공지 #29 문구 수정. 아머드 뮤츠 구출(RESCUE_END 11/30 23:59)은 그대로
+- v1.22.30: 시즌 1 종료를 11/30 10:00 KST로 당김 — 클라 EV_END·#ldEv·SR_START(초희귀 챌린지 시작)·TM_OPEN 11/30 10:01·TM_CLOSE/SEASON_SHOW_END 12/7 10:00, 서버 pb_season_top/snap/rank/season2_reset 날짜도 같이 변경. 공지 #29 문구 수정. v1.22.31에서 아머드 뮤츠 구출(RESCUE_END)도 11/30 10:00으로
