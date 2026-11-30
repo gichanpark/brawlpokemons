@@ -649,7 +649,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.22.41';
+const VER='1.22.42';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -2645,14 +2645,20 @@ function dashFx(e,s){
 }
 /* 작열 태양 솔가레오: 메테오드라이브 = 태양 불꽃 (돌진 시작 폭발 + 코로나 + 솟는 불꽃 꼬리) */
 const SUNC=['#fff6c9','#fff27a','#fbbf24','#f97316','#dc2626'];
-function sunFx(e){const D=e.dash;
-  if(G.t-(e.sunLast||-9)>.3){P_({ring:1,x:e.x,y:e.y-20,rad:150,col:'#f97316',t:.5});P_({ring:1,x:e.x,y:e.y-20,rad:95,col:'#fff27a',t:.4});
-    spark(e.x,e.y-20,SUNC,46,520,.7,8);for(let i=0;i<14;i++){const a=i/14*6.283;P_({x:e.x+Math.cos(a)*50,y:e.y-20+Math.sin(a)*50,vx:Math.cos(a)*140,vy:Math.sin(a)*140-90,g:-120,t:rnd(.45,.7),col:pick(SUNC.slice(1)),r:rnd(9,13)});}
-    if(e===P)G.shake=Math.max(G.shake,.35);}
+function sunFx(e){const D=e.dash,cy=e.y-20;
+  if(G.t-(e.sunLast||-9)>.3){   // 돌진 시작: 태양 폭발
+    for(const [rad,col,t] of [[230,'#dc2626',.65],[170,'#f97316',.55],[110,'#fff27a',.45],[60,'#ffffff',.3]])P_({ring:1,x:e.x,y:cy,rad,col,t});
+    spark(e.x,cy,SUNC,110,760,.8,9);spark(e.x,cy,['#fff','#fff6c9'],30,320,.4,6,{sh:'plus'});
+    for(let i=0;i<24;i++){const a=i/24*6.283,v=rnd(160,300);P_({x:e.x+Math.cos(a)*40,y:cy+Math.sin(a)*40,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,g:-160,t:rnd(.55,.9),col:pick(SUNC.slice(1)),r:rnd(11,16)});}
+    for(let i=0;i<12;i++){const a=i/12*6.283+.13;P_({x:e.x,y:cy,vx:Math.cos(a)*900,vy:Math.sin(a)*900,t:.22,col:i%2?'#fff27a':'#fff',r:6,sh:'line'});}   // 햇살 줄기
+    for(let i=0;i<20;i++)P_({x:e.x+rnd(-60,60),y:e.y+rnd(-10,10),vx:rnd(-200,200),vy:rnd(-520,-260),g:900,t:rnd(.7,1.1),col:pick(['#fff27a','#fbbf24','#f97316']),r:rnd(5,8)});  // 불티 분수
+    sfx('bigboom',e.x,e.y);if(e===P)G.shake=Math.max(G.shake,.5);}
   e.sunLast=G.t;const dx=D?D.dx:0,dy=D?D.dy:0;
-  for(let i=0;i<4;i++)P_({x:e.x-dx*rnd(0,40)+rnd(-22,22),y:e.y-dx*0-dy*rnd(0,40)+rnd(-34,8),vx:-dx*rnd(80,220)+rnd(-40,40),vy:-dy*rnd(80,220)-rnd(90,200),g:-60,t:rnd(.3,.55),col:pick(SUNC),r:rnd(6,12)});
-  if(Math.random()<.6){const a=Math.random()*6.283;P_({x:e.x+Math.cos(a)*46,y:e.y-20+Math.sin(a)*40,vx:Math.cos(a)*60,vy:Math.sin(a)*60-120,t:.3,col:pick(['#fff27a','#fbbf24']),r:7});}
-  if(Math.random()<.5)spark(e.x-dx*30,e.y-dy*30,['#fbbf24','#f97316','#7c2d12'],3,260,.5,5,{g:400});}
+  for(let i=0;i<9;i++)P_({x:e.x-dx*rnd(0,60)+rnd(-28,28),y:e.y-dy*rnd(0,60)+rnd(-40,10),vx:-dx*rnd(100,280)+rnd(-60,60),vy:-dy*rnd(100,280)-rnd(120,260),g:-80,t:rnd(.35,.7),col:pick(SUNC),r:rnd(7,14)});
+  for(let i=0;i<3;i++){const a=Math.random()*6.283;P_({x:e.x+Math.cos(a)*52,y:cy+Math.sin(a)*46,vx:Math.cos(a)*120,vy:Math.sin(a)*120-160,g:-60,t:.35,col:pick(['#fff','#fff27a','#fbbf24']),r:rnd(6,9)});}   // 코로나
+  if(Math.random()<.5)P_({ring:1,x:e.x,y:cy,rad:rnd(60,80),col:pick(['#fbbf24','#f97316']),t:.18});
+  spark(e.x-dx*30,e.y-dy*30,['#fff27a','#fbbf24','#f97316','#7c2d12'],5,340,.6,5,{g:500});
+  for(let i=0;i<2;i++)P_({x:e.x-dx*rnd(20,50)+rnd(-18,18),y:e.y+8+rnd(-6,6),vx:rnd(-20,20),vy:rnd(-90,-40),t:rnd(.6,.9),col:pick(['#f97316','#dc2626','#fbbf24']),r:rnd(8,12)});}   // 바닥에 남는 불길
 /* 투사체 그리기 (저해상도 도트 레이어) */
 function sq(x,y,s,col){ctx.fillStyle=col;ctx.fillRect(Math.round((x-s/2)/3)*3,Math.round((y-s/2)/3)*3,s,s);}
 function orb(x,y,r,c0,c1,c2){ctx.fillStyle=c2;ctx.beginPath();ctx.arc(x,y,r+3,0,7);ctx.fill();ctx.fillStyle=c0;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle=c1;ctx.beginPath();ctx.arc(x-r*.3,y-r*.3,r*.4,0,7);ctx.fill();}
