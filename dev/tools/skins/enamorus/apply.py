@@ -16,7 +16,7 @@ from por import PT
 def uri(im):
     b=io.BytesIO();im.save(b,'PNG',optimize=True);return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 s,i,j,D=L(R+'/dev/assets/skins.js')
-for k in TH:
+for k in ('wolha','witch','physio'):
     a=TH[k](0).im;b=TH[k](1).im;p=PT[k](0);p.limit()
     D['enamorus_'+k]={'spr':uri(a.resize((a.width*3,a.height*3),Image.NEAREST)),'f1':uri(b.resize((b.width*3,b.height*3),Image.NEAREST)),'por':uri(p.im)}
 open(R+'/dev/assets/skins.js','w').write(s[:i]+json.dumps(D,ensure_ascii=False)+s[j+1:])
