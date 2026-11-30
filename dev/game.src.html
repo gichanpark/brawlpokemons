@@ -649,7 +649,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.22.36';
+const VER='1.22.37';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1775,6 +1775,8 @@ function damage(src,tgt,amt,sup,dot){
   if(tgt.hp<=0)kill(tgt,src);
 }
 function heal(e,amt){if(e.safe||!e.alive||e.hp>=e.maxHp)return;const a=Math.min(amt,e.maxHp-e.hp);e.hp+=a;if(a>40)addText(e.x,e.y-55,'+'+Math.round(a),'#86efac');if(a>150)sfx('heal',e.x,e.y);}
+/* 사탕 상자 공통: (x,y) 반지름 r 안에 걸친 상자를 set 기준으로 한 번씩만 때림 (관통·돌진·회전 공격용) */
+function boxTouch(x,y,r,set,amt,src){const m=G.map;if(!m)return;for(let ty=Math.floor((y-r)/T);ty<=Math.floor((y+r)/T);ty++)for(let tx=Math.floor((x-r)/T);tx<=Math.floor((x+r)/T);tx++){if(tx<0||ty<0||tx>=m.C||ty>=m.R)continue;const i=ty*m.C+tx;if(m.g[i]!==4||set.has(i))continue;const cx=clamp(x,tx*T,tx*T+T),cy=clamp(y,ty*T,ty*T+T);if(Math.hypot(x-cx,y-cy)>r)continue;set.add(i);hitBox(i,amt,src);}}
 function hitBox(idx,amt,src){
   const m=G.map;if(m.g[idx]!==4)return;
   m.bhp[idx]-=amt;if(src)src.sc=Math.min(1,src.sc+amt*.5/src.ch.charge);
@@ -1940,6 +1942,7 @@ function moveEnt(e,dt){
   }else if(e.dash){const D=e.dash,st=Math.min(D.left,D.s.speed*T*dt);
     e.x+=D.dx*st;e.y+=D.dy*st;D.left-=st;
     if(D.s.brk){const x0=Math.floor((e.x-e.r)/T),x1=Math.floor((e.x+e.r)/T),y0=Math.floor((e.y-e.r)/T),y1=Math.floor((e.y+e.r)/T);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(tileAt(x,y)!==3)breakTile(x,y);}
+    if(!D.s.brk){D.hitB=D.hitB||new Set();boxTouch(e.x,e.y,e.r+6+(D.s.hr||0),D.hitB,D.s.dmg,D.atk?e:null);}
     if(D.s.over){const m=G.map;e.x=clamp(e.x,e.r,m.C*T-e.r);e.y=clamp(e.y,e.r,m.R*T-e.r);}else{const bx=e.x,by=e.y;collide(e);if(Math.hypot(e.x-bx,e.y-by)>st*.5)D.left=0;}
     dashFx(e,D.s);
     for(const o of G.ents){if(!o.alive||!enemyOf(e,o)||D.hit.has(o))continue;
@@ -4351,7 +4354,7 @@ function reloadMul(e){
 /* 크로마틱 챔피언 3종: 회전 망치(spin)·구르기(roll)·표시 플래그 */
 function champTick(e,dt){
   if(e.hamBy&&(!e.hamBy.alive||!(e.hamBy.spinT>0)))e.hamBy=null;
-  if(e.spinT>0){const s=e.spinS||e.ch.sup,R=s.range*T,a=G.t*7,hx=e.x+Math.cos(a)*R,hy=e.y+Math.sin(a)*R,stl=CHAMP(e.ch.k)?1.1:1;e.spinT-=dt;
+  if(e.spinT>0){const s=e.spinS||e.ch.sup,R=s.range*T,a=G.t*7,hx=e.x+Math.cos(a)*R,hy=e.y+Math.sin(a)*R,stl=CHAMP(e.ch.k)?1.1:1;e.spinT-=dt;e.spinB=e.spinB||new Set();boxTouch(hx,hy,T*.9,e.spinB,s.dmg,null);if(e.spinT<=dt)e.spinB=null;
     for(const o of G.ents){if(!o.alive||o.safe||!enemyOf(e,o))continue;
       if(!e.spinHit.has(o)&&(Math.hypot(o.x-hx,o.y-hy)<o.r+T*.9||Math.hypot(o.x-e.x,o.y-e.y)<o.r+T*.8)){e.spinHit.add(o);sfx('hit',o.x,o.y);hitEff(e,o,s,s.dmg,true,o.x-e.x,o.y-e.y);
         if(o.alive&&!immune(o)&&!(o.ngT>0)){o.hamBy=e;o.hamR=R*.85;o.hamA=a+(Math.random()-.5)*.3;addText(o.x,o.y-110,'망치에 박혔다!','#fde047');}}
@@ -4359,7 +4362,7 @@ function champTick(e,dt){
     if(e.spinT<=0){e.spinT=0;for(const o of G.ents)if(o.hamBy===e){o.hamBy=null;const ta=o.hamA+Math.PI/2;bumpFz(o);o.kbx=Math.cos(ta)*T*10;o.kby=Math.sin(ta)*T*10;o.stun=Math.max(o.stun,.4);collide(o);addText(o.x,o.y-110,'휑!','#fde047');}e.spinS=null;}}
   if(e.rollT>0){const s=e.rollS||e.ch.sup;e.rollT-=dt;
     if(e.mvx||e.mvy){let da=Math.atan2(e.mvy,e.mvx)-e.rollA;da=Math.atan2(Math.sin(da),Math.cos(da));e.rollA+=clamp(da,-4.5*dt,4.5*dt);}
-    e.face=e.rollA;e.fx=Math.cos(e.rollA)>0?1:-1;
+    e.face=e.rollA;e.fx=Math.cos(e.rollA)>0?1:-1;if(!e.rollB||G.t-(e.rollBt||0)>.45){e.rollB=new Set();e.rollBt=G.t;}boxTouch(e.x,e.y,e.r*1.9+6,e.rollB,s.dmg,null);
     for(const o of G.ents){if(!o.alive||!enemyOf(e,o))continue;const dx=o.x-e.x,dy=o.y-e.y,dd=Math.hypot(dx,dy);if(dd>e.r*1.9+o.r)continue;
       const lt=e.rollHit.get(o)||-9;if(G.t-lt<.45)continue;e.rollHit.set(o,G.t);hitEff(e,o,s,s.dmg,true,dx,dy);if(o.alive&&!immune(o)&&dd>0){bumpFz(o);o.kbx=dx/dd*T*6;o.kby=dy/dd*T*6;}}
     if(e.rollT<=0){e.rollT=0;e.rollS=null;sfx('shot',e.x,e.y,'steel');const sp=GSP.bspike;for(let i=0;i<16;i++){const a=i/16*6.2832;G.projs.push({x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r,vx:Math.cos(a)*sp.speed*T,vy:Math.sin(a)*sp.speed*T,tr:0,maxD:sp.range*T,r:sp.r,o:e,team:e.team,s:sp,sup:true,hit:new Set(),chain:0,rot:0});}spark(e.x,e.y-30,['#d9a94a','#fde68a','#fff'],20,240,.5,5,{sh:'plus'});}}
