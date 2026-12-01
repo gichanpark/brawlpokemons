@@ -132,6 +132,12 @@ h1{margin:4px 0 0;font-size:44px;font-weight:400;color:#fde047;text-shadow:3px 0
 .tm-me img{height:16px;image-rendering:pixelated}
 .tm-cv{width:100%;image-rendering:pixelated;border:2px solid #111;background:#120e22}
 .tm-note{font-size:10px;color:#fdba74;line-height:1.35}
+.tm-cols{display:flex;gap:8px;max-height:60vh;min-width:min(560px,86vw)}.tm-col{flex:1;min-width:0;display:flex;flex-direction:column;border:2px solid #111;background:#1a1530}
+.tm-col.magma{box-shadow:inset 0 3px 0 #e3262e}.tm-col.aqua{box-shadow:inset 0 3px 0 #4cb3ea}
+.tm-ch{display:flex;align-items:center;gap:5px;padding:5px 6px;font-size:12px;border-bottom:2px solid #111}.tm-ch img{height:18px;image-rendering:pixelated}.tm-ch span{margin-left:auto;font-size:10px;color:#cbd5e1}
+.tm-ml{overflow-y:auto;flex:1}.tm-mr{display:flex;align-items:center;gap:5px;padding:3px 6px;font-size:11px;cursor:pointer;border-bottom:1px solid #2a2244}.tm-mr:hover{background:#2a2244}.tm-mr.me{background:#33285a;color:#a5f3fc}
+.tm-mr .no{width:18px;color:#94a3b8;text-align:right}.tm-mr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm-mr .pt{color:#fde047}
+.tm-mr .on{width:6px;height:6px;background:#4ade80;border:1px solid #111;flex:none}.tm-mr .on.off{background:transparent;border-color:transparent}
 .tm-sw{background:none;border:none;color:#93c5fd;font:inherit;font-size:10px;padding:0;cursor:pointer;text-decoration:underline}
 .tmk{height:12px;vertical-align:-2px;margin-right:3px;image-rendering:pixelated}
 @media (max-height:340px){.lb-rank{display:none}}
@@ -666,7 +672,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.24.0';
+const VER='1.24.1';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -5518,7 +5524,7 @@ function teamHTML(){const t=srvNow(),s=TEAM.s||{magma:0,aqua:0},n=TEAM.n||{magma
   <canvas class="tm-cv" id="tmCv" width="120" height="56"></canvas>
   ${me}
   <div class="tm-note">이기면(팀전 승리 · 쇼다운 1등) 우리 팀 승점 +5<br><span style="color:#fca5a5">마그마단</span>: 땅·불꽃 타입으로 이기면 +2 · <span style="color:#7dd3fc">아쿠아단</span>: 물·얼음 타입으로 이기면 +2<br>끝날 때 이긴 팀 전원에게 마그마단은 그란돈, 아쿠아단은 가이오가!</div>
-  <button class="tm-sw" id="tmRkBtn">트로피 랭킹 보기</button>`;}
+  <div style="display:flex;gap:10px"><button class="tm-sw" id="tmMemBtn">단원 보기</button><button class="tm-sw" id="tmRkBtn">트로피 랭킹 보기</button></div>`;}
 function teamChart(cv){if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
   const t0=TEAMEV.start,t1=TEAMEV.end,now=Math.min(srvNow(),t1),s=TEAM.s||{magma:0,aqua:0};
   const P=[[t0,0,0],...(TEAM.h||[]).map(x=>[Math.min(x[0]+3*36e5,now),+x[1],+x[2]])];if(now>t0)P.push([now,s.magma,s.aqua]);
@@ -5534,9 +5540,16 @@ function teamPanel(){const rk=$('#lbRank');if(!rk)return;const on=teamShow();rk.
   const back=$('#rkTmBack');if(back){back.style.display=on&&teamRk?'':'none';back.onclick=()=>{sfx('ui');teamRk=false;teamPanel();};}
   const mb=$('#bRankMini');if(mb)mb.textContent=on?'⚔ 팀 대결':'🏆 랭킹';
   if(!on)return;const box=$('#tmBox');if(!box||teamRk)return;box.innerHTML=teamHTML();teamChart($('#tmCv'));
-  const b=$('#tmRkBtn');if(b)b.onclick=()=>{sfx('ui');teamRk=true;teamPanel();loadRank(true);};}
+  const b=$('#tmRkBtn');if(b)b.onclick=()=>{sfx('ui');teamRk=true;teamPanel();loadRank(true);};const mb2=$('#tmMemBtn');if(mb2)mb2.onclick=openTeamMembers;}
 function openTeam(){sfx('ui');modal(`<div class="lb-rank tmode" style="position:static;display:flex;width:auto;min-width:280px;max-height:75vh"><div class="tm-box" id="tmBoxM" style="display:flex">${teamHTML()}</div></div><div class="mrow"><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);
-  const cv=document.querySelector('#tmBoxM .tm-cv');teamChart(cv);const b=document.querySelector('#tmBoxM #tmRkBtn');if(b)b.style.display='none';}
+  const cv=document.querySelector('#tmBoxM .tm-cv');teamChart(cv);const b=document.querySelector('#tmBoxM #tmRkBtn');if(b)b.style.display='none';const mb2=document.querySelector('#tmBoxM #tmMemBtn');if(mb2)mb2.onclick=openTeamMembers;}
+async function openTeamMembers(){sfx('ui');modal(`<h2>마그마단 · 아쿠아단 단원</h2><div style="font-size:11px">불러오는 중...</div>`);
+  let r;try{r=await rpc('pb_team_members',{});}catch(e){}
+  if(!r||!r.magma){modal(`<h2>단원 목록</h2><div style="font-size:11px">불러오지 못했어요</div><div class="mrow"><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);return;}
+  const col=t=>{const L=r[t]||[],sum=L.reduce((a,x)=>a+x.p,0);
+    return `<div class="tm-col ${t}"><div class="tm-ch"><img src="${TMARK[t]}"><b>${TNM[t]}</b><span>${L.length}명 · 승점 ${sum}</span></div><div class="tm-ml">${L.length?L.map((x,i)=>`<div class="tm-mr${x.u===ACC.user?' me':''}" data-u="${esc(x.u)}"><span class="no">${i+1}</span><i class="on${x.o?'':' off'}"></i><span class="nm">${esc(x.n)}${x.u===ACC.user?' (나)':''}</span><span class="pt">${x.p}점</span></div>`).join(''):'<div style="color:#94a3b8;padding:6px">아직 단원이 없어요</div>'}</div></div>`;};
+  modal(`<h2>마그마단 · 아쿠아단 단원 <span class="cur">승점 순</span></h2><div class="tm-cols">${col('magma')}${col('aqua')}</div><div class="mrow"><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);
+  document.querySelectorAll('.tm-mr').forEach(el=>el.onclick=()=>{if(el.dataset.u)openPlayer(el.dataset.u);});}
 function teamWinReport(mode,res,tm){
   const w=tm?res==='win':res===1;if(!w||!myTT()||G.mode==='train'||mode==='karp'||mode==='ko')return null;
   const k=P.ch.ditto?'ditto':P.ch.k,el=(chOf(k)||P.ch).el;
