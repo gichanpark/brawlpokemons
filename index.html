@@ -672,7 +672,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.24.1';
+const VER='1.24.2';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -765,7 +765,7 @@ const CH=[
  {k:'kyurem',id:646,nm:'큐레무',role:'폼 체인지 · 만능',el:'ice',gr:'l',col:'#93c5fd',hp:5000,spd:.95,rl:1.4,charge:3000,
   atk:{nm:'용의숨결',ds:'얼음 섞인 용의 숨결 3갈래 · 살짝 둔화',ty:'shot',fx:'pulse',el:'dragon',count:3,spread:.4,range:6,speed:13,dmg:460,r:12,col:'#93c5fd',slow:{t:.6,m:.75}},
   sup:{nm:'얼어붙은세계',ds:'주변을 얼려 큰 피해 + 강한 둔화',ty:'nova',boom:'metal',aoe:3.4,dmg:1500,col:'#bae6fd',slow:{t:2.2,m:.4}}},
- {k:'zygarde',id:718,nm:'지가르데',fnm:'10%폼',role:'성장형 · 빠른 근접',el:'dragon',gr:'l',col:'#84cc16',hp:3600,spd:1.25,rl:1.0,charge:2000,
+ {k:'zygarde',id:718,nm:'지가르데',fnm:'10%폼',role:'성장형 · 빠른 근접',el:'ground',gr:'l',col:'#84cc16',hp:3600,spd:1.25,rl:1.0,charge:2000,
   atk:{nm:'사우전드애로',ds:'초록 화살 3발 · 폼이 오를수록 화살 수·피해·사거리 증가',ty:'shot',fx:'blade',count:3,spread:.3,range:5,speed:16,dmg:260,r:10,col:'#a3e635'},
   sup:{nm:'사우전드웨이브',ds:'땅을 타고 퍼지는 관통 파동 · 쓸 때마다 스웜체인지로 강해짐',ty:'shot',fx:'wave',range:6,speed:12,dmg:800,r:30,pierce:1,kb:1,col:'#84cc16'}},
  {k:'necrozma',id:800,nm:'네크로즈마',fnm:'기본',role:'변신형 · 레이저',el:'psychic',gr:'l',col:'#a78bfa',hp:4400,spd:1.0,rl:1.25,charge:7600,
@@ -5496,7 +5496,7 @@ let SEASON=null,seasonI=0,seasonTm=null,seasonT=0;
    서버: pb_team_me(배정+상태) · pb_team_win(승리 승점) · pb_team_finish(끝난 뒤 이긴 팀에 그란돈/가이오가) · pb_team_of */
 const TMARK={"magma": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAYCAYAAAACqyaBAAABKElEQVR4Xs1WOw7CMAxNERMDA0KoGxfpkTgOR+IibAghBgbWohdhZBLbcaKi8qQuTurn558Swj9jv92N+Gpi9P6zqHE6NZaWQyg4bfp4ZQhhPN+uHb+Pc8lm/cPhUn5YrwIcltJPweK+By5yCURUCsiCmvZURVQf+ph+OEQmNBvAz9LSEMyaS6B6UmqJpAXV5FI9yXZ8PKtiEGuuNQ5INALY08BKjdrccFMgI9dUt8JSP6vypoaT6u5dLBzZuqT51QDi4X7Jjr3/8ZkXlXNlXBERS0sDywdLKL1fveE0B1AsEQOwUwCEUiCfhrNmG7CICTGAd0k8Mz9rtxfJrTpLIPWeVRvJrcVSWpEpanwVlf8SX6NmpQpzLD2lOPizy5P2ruUlIo1bi58XZDSy1fLwXRsAAAAASUVORK5CYII=", "aqua": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAABAklEQVR4Xr1UywnCQBTMijWIR88BPVmABWgpVmMpWoAFeFKwiBTgTSKzMGHy9htQB0Jg83Yy+2b2uaYC+3PXs+xyWLjSllmpgLgdd7WlZUDlctX23evt36o6hWqlX4OqhNJatT9RGjipPYM59+cjOPmmXTfb03VYt4kYkZKQTscICRADJFfiuZWRUmfBH1rVI8RMoTGIkj40LWVe1igeEar4AFz/a06DniqgDqqsspyBQEAKAt1UIoi1wveUUdLsTQH3kcfZbAKqLqYk9Z3knjR3czTgQO5iMLPZSKkivTGlPg9GaSanwrbIK0Uv2A8tSIU8VqMcw0Cx04nQgREzNTatPkn/yPL7y+UNAAAAAElFTkSuQmCC", "magma_s": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAICAYAAAAiJnXPAAAAiElEQVR4XmNgQALyImL/kfkwgC7OhCxxREgCrgCmEEQji4MAC7rJBgpKICGwQhsGhv9g/qdvKMoYQTyYaTl8XNhcBwZTPn1jsHn3guHhm1eMGDbBFMAANoNQNIFMAwGYiWAXMEhg2M6C7rQLD+6BnQBSCaLh/mJgYAAZAOKDTUM3CqYJ5l90eQAzZjsLjJLVYwAAAABJRU5ErkJggg==", "aqua_s": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAcElEQVR4XmNgwAJ8Nr/6j00cA4AUSiho/SeoAabw1be/+DUgKwQpxqkBXSHIGVg14FKITQMTug8vXbvMoKelC6bRAYZiEMCmEAQYQdbBJEEmYrMJBEByGCabTD7A8OLBNUYQjQ5YQILYTIQBmBxIHQAunHvYKmB0yQAAAABJRU5ErkJggg=="};
 const TMI={};for(const k in TMARK){const im=new Image();im.onload=()=>{im.ok=1};im.src=TMARK[k];TMI[k]=im;}
-const TEAMEV={start:Date.UTC(2026,11,1,4,0),end:Date.UTC(2026,11,7,1,0),show:Date.UTC(2026,11,8,1,0)};
+const TEAMEV={start:Date.UTC(2026,11,1,4,0),end:Date.UTC(2099,0,1),show:Date.UTC(2099,0,1)};
 const TNM={magma:'마그마단',aqua:'아쿠아단'};
 let TEAM={team:null,my:0,s:{magma:0,aqua:0},n:{magma:0,aqua:0},h:[],done:null},teamT=0,teamRk=false;
 const teamLive=()=>{const t=srvNow();return t>=TEAMEV.start&&t<TEAMEV.end;};
@@ -5509,7 +5509,7 @@ async function teamPoll(force){if(!teamShow())return;if(!force&&Date.now()-teamT
   teamPanel();}
 function teamHTML(){const t=srvNow(),s=TEAM.s||{magma:0,aqua:0},n=TEAM.n||{magma:0,aqua:0},tot=s.magma+s.aqua,f=tot?s.magma/tot:.5;
   const left=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+'일 '+h+'시간':h?h+'시간 '+m+'분':m+'분';};
-  const st=t<TEAMEV.start?`오늘 오후 1시 시작! (${left(TEAMEV.start-t)} 뒤)`:t<TEAMEV.end?`12/7 오전 10시 종료 · ${left(TEAMEV.end-t)} 남음`:'이벤트 종료';
+  const st=t<TEAMEV.start?`오늘 오후 1시 시작! (${left(TEAMEV.start-t)} 뒤)`:t<TEAMEV.end?(TEAMEV.end-t>365*864e5?`기간 제한 없음 · ${Math.floor((t-TEAMEV.start)/864e5)+1}일째`:`${left(TEAMEV.end-t)} 남음`):'이벤트 종료';
   const win=t>=TEAMEV.end?(s.magma>s.aqua?'magma':s.aqua>s.magma?'aqua':'both'):null;
   let me='';
   if(ACC.admin)me='<div class="tm-me">관리자 계정은 팀이 없어요</div>';
@@ -5523,13 +5523,13 @@ function teamHTML(){const t=srvNow(),s=TEAM.s||{magma:0,aqua:0},n=TEAM.n||{magma
   <div class="tm-row"><span>단원 ${n.magma}명</span><span>단원 ${n.aqua}명</span></div>
   <canvas class="tm-cv" id="tmCv" width="120" height="56"></canvas>
   ${me}
-  <div class="tm-note">이기면(팀전 승리 · 쇼다운 1등) 우리 팀 승점 +5<br><span style="color:#fca5a5">마그마단</span>: 땅·불꽃 타입으로 이기면 +2 · <span style="color:#7dd3fc">아쿠아단</span>: 물·얼음 타입으로 이기면 +2<br>끝날 때 이긴 팀 전원에게 마그마단은 그란돈, 아쿠아단은 가이오가!</div>
+  <div class="tm-note">이기면(팀전 승리 · 쇼다운 1등) 우리 팀 승점 +5<br><span style="color:#fca5a5">마그마단</span>: 땅·불꽃 타입으로 이기면 +2 · <span style="color:#7dd3fc">아쿠아단</span>: 물·얼음 타입으로 이기면 +2</div>
   <div style="display:flex;gap:10px"><button class="tm-sw" id="tmMemBtn">단원 보기</button><button class="tm-sw" id="tmRkBtn">트로피 랭킹 보기</button></div>`;}
 function teamChart(cv){if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
-  const t0=TEAMEV.start,t1=TEAMEV.end,now=Math.min(srvNow(),t1),s=TEAM.s||{magma:0,aqua:0};
+  const t0=TEAMEV.start,now=Math.min(srvNow(),TEAMEV.end),t1=TEAMEV.end-t0>60*864e5?Math.max(now,t0+864e5):TEAMEV.end,s=TEAM.s||{magma:0,aqua:0};
   const P=[[t0,0,0],...(TEAM.h||[]).map(x=>[Math.min(x[0]+3*36e5,now),+x[1],+x[2]])];if(now>t0)P.push([now,s.magma,s.aqua]);
   const mx=Math.max(10,...P.map(p=>Math.max(p[1],p[2])));
-  c.fillStyle='#2a2244';for(let d=1;d<6;d++){const x=Math.round((d*864e5)/(t1-t0)*(W-4))+2;c.fillRect(x,2,1,H-4);}
+  c.fillStyle='#2a2244';for(let d=1;d*864e5<t1-t0;d++){const x=Math.round((d*864e5)/(t1-t0)*(W-4))+2;c.fillRect(x,2,1,H-4);}
   c.fillRect(2,H-3,W-4,1);
   const X=tt=>2+Math.round((tt-t0)/(t1-t0)*(W-5)),Y=v=>H-3-Math.round(v/mx*(H-8));
   const plot=(i,col)=>{c.fillStyle=col;for(let k=1;k<P.length;k++){let [xa,ya]=[X(P[k-1][0]),Y(P[k-1][i])],[xb,yb]=[X(P[k][0]),Y(P[k][i])];const n=Math.max(Math.abs(xb-xa),Math.abs(yb-ya),1);for(let j=0;j<=n;j++)c.fillRect(Math.round(xa+(xb-xa)*j/n),Math.round(ya+(yb-ya)*j/n),1,1);}
@@ -5846,7 +5846,7 @@ async function adminPanel(target){
     <div class="arow"><select id="atMode" class="minput sm2"><option value="give">지급</option><option value="take">차감</option></select><span>받는 사람</span><select id="atTo" class="minput sm2">${opts}</select><span>포켓몬</span><select id="atPk" class="minput sm2"><option value="__all">모든 포켓몬</option>${sortCH(CH).map(c=>`<option value="${c.k}">${c.nm} (${GRADE[c.gr].nm})</option>`).join('')}</select></div>
     <div class="arow"><span>트로피</span><input id="atN" class="minput sm2" type="number" min="0" value="0"><label id="atAllW" style="display:none"><input type="checkbox" id="atAll"> 전부 (0으로)</label><button class="btn sm" id="atGo">지급</button><span id="atRes" style="font-size:11px"></span></div></div>
   <div class="amail"><b>재화·포켓몬 지급 (우편으로 보내져요)</b>
-    <div class="arow"><span>받는 사람</span><select id="amTo" class="minput sm2">${opts}</select></div>
+    <div class="arow"><span>받는 사람</span><select id="amTo" class="minput sm2">${opts}<option value="@magma">마그마단 전체</option><option value="@aqua">아쿠아단 전체</option></select></div>
     <div class="arow"><span><img class="ico" src="${ICO.coin}"> 금구슬</span><input id="amC" class="minput sm2" type="number" min="0" value="0"><span><img class="ico" src="${ICO.gemc}"> 혜성조각</span><input id="amG" class="minput sm2" type="number" min="0" value="0"></div>
     <div class="arow"><span>포켓몬</span><input id="amQ" class="minput sm2" placeholder="이름 검색" style="flex:1;max-width:220px"><span class="apk-gr">${['all','r','s','e','m','l','sp'].map(g=>`<button data-g="${g}" class="${g==='all'?'on':''}" style="${g==='all'?'':'border-bottom:4px solid '+GRADE[g].c}">${g==='all'?'전체':GRADE[g].nm}</button>`).join('')}</span><button class="btn sm b2" id="amNone">선택 해제</button><label style="font-size:11px;display:flex;align-items:center;gap:4px;color:#67e8f9"><input type="checkbox" id="amTmp"> 기간제로</label><input id="amDays" class="minput sm2" type="number" min="1" max="365" value="7" style="width:60px"><span style="font-size:11px">일</span><b id="amCnt" style="font-size:12px;color:#fde047">0마리 선택</b></div>
     <div class="apk-grid" id="amPk">${sortCH(CH).map(c=>`<label class="apk" data-g="${c.gr}" data-n="${c.nm}"><input type="checkbox" value="${c.k}"><div class="apk-c" style="--gc:${GRADE[c.gr].c}"><img src="${POR[c.id]}"><span>${c.nm}</span><i>✔</i></div></label>`).join('')}</div>
@@ -5896,7 +5896,7 @@ async function adminPanel(target){
     const sel=[...document.querySelectorAll('#amPk input:checked')].map(i=>i.value),tmp=$('#amTmp').checked,days=Math.max(1,Math.min(365,parseInt($('#amDays').value)||7)),pks=tmp?[]:sel,tpks=tmp?sel:[];
     const items=[];document.querySelectorAll('[data-it]').forEach(i=>{const n=Math.max(0,Math.min(99,parseInt(i.value)||0));for(let j=0;j<n;j++)items.push(i.dataset.it);});items.push(...(window._amSk||[]));
     if(!c&&!g&&!msg&&!sel.length&&!items.length){$('#amRes').textContent='금구슬·혜성조각·포켓몬·아이템·메시지 중 하나는 넣어 주세요';return;}
-    if(to==='*'&&!$('#amSend').dataset.ok){$('#amSend').dataset.ok=1;$('#amSend').textContent='전체에게 보낼까요? 한 번 더';return;}
+    if((to==='*'||to[0]==='@')&&!$('#amSend').dataset.ok){$('#amSend').dataset.ok=1;$('#amSend').textContent=(to==='*'?'전체':TNM[to.slice(1)]+' 전체')+'에게 보낼까요? 한 번 더';return;}
     $('#amSend').disabled=true;$('#amRes').textContent='보내는 중...';
     try{const q=await rpc('pb_admin_mail',{p_token:ACC.token,p_target:to,p_coins:c,p_gems:g,p_msg:msg,p_pks:pks,p_tpks:tpks,p_hours:tmp?days*24:0,p_items:items,p_days:Math.max(0,Math.min(365,parseInt($('#amDaysR').value)||0))});
       $('#amRes').textContent=q.ok?`${q.n}명에게 보냈어요!`:({no_user:'없는 아이디예요',bad_amount:'수치가 너무 커요',bad_hours:'기간을 확인해 주세요',bad_days:'수령 기간은 0~365일이에요'}[q.err]||'실패했어요');if(q.ok){sfx('found');checkMail(true);}}catch(e){$('#amRes').textContent='연결 실패';}
