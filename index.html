@@ -678,7 +678,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.26.3';
+const VER='1.26.4';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -5922,7 +5922,7 @@ async function adminPanel(target){
     <div class="arow"><span>메시지</span><input id="amMsg" class="minput sm2" maxlength="200" placeholder="예) 점검 보상입니다!" style="flex:1"></div>
     <div class="arow"><button class="btn sm" id="amSend">보내기</button><span id="amRes" style="font-size:11px"></span></div></div>
   <div class="amail"><div class="arow"><b>접속 표시</b><span style="font-size:10px;opacity:.7">켜짐: 늘 접속 중 · 꺼짐: 접속해도 안 보임 · 자동: 원래대로</span></div><div id="aolList"></div></div>
-  <div class="amail"><div class="arow"><b>팀 승점 주기</b><input id="atpU" class="minput sm2" placeholder="아이디" style="width:110px"><input id="atpN" class="minput sm2" type="number" value="10" style="width:70px"><button class="btn sm" id="atpGo">주기</button><span id="atpRes" style="font-size:11px"></span></div><div class="arow"><span style="font-size:11px">나눠 주기: 1분에</span><input id="atdN" class="minput sm2" type="number" value="1" style="width:60px"><span style="font-size:11px">점씩</span><input id="atdM" class="minput sm2" type="number" value="80" style="width:60px"><span style="font-size:11px">분</span><button class="btn sm" id="atdGo">시작</button><span id="atdRes" style="font-size:11px"></span></div><div style="font-size:10px;opacity:.7">마그마단·아쿠아단 단원에게 승점을 더해요 (음수면 빼요) · 나눠 주기는 위 아이디에게 1분마다 들어가요</div></div>
+  <div class="amail"><div class="arow"><b>팀 승점 주기</b><input id="atpU" class="minput sm2" placeholder="아이디" style="width:110px"><input id="atpN" class="minput sm2" type="number" value="10" style="width:70px"><button class="btn sm" id="atpGo">주기</button><span id="atpRes" style="font-size:11px"></span></div><div class="arow"><span style="font-size:11px">나눠 주기: 1분에</span><input id="atdN" class="minput sm2" type="number" value="1" style="width:60px"><span style="font-size:11px">점씩</span><input id="atdM" class="minput sm2" type="number" value="80" style="width:60px"><span style="font-size:11px">분</span><button class="btn sm" id="atdGo">시작</button><span id="atdRes" style="font-size:11px"></span></div><div id="atdList"></div><div style="font-size:10px;opacity:.7">마그마단·아쿠아단 단원에게 승점을 더해요 (음수면 빼요) · 나눠 주기는 위 아이디에게 1분마다 들어가요</div></div>
   <div class="amail"><div class="arow"><b>의심 기록</b><button class="btn sm b2" id="flLoad">불러오기</button><span style="font-size:11px;opacity:.7">복제 계정 초기화 · 재화 급증 · 가입 제한 · 같은 세이브 계정 묶음</span></div><div id="flList"></div></div>
   <div class="amail"><div class="arow"><b>보낸 우편</b><button class="btn sm b2" id="bcLoad">불러오기</button><span style="font-size:11px;opacity:.7">삭제: 우편함에서 지우기만 해요 (이미 받은 건 그대로) · 회수: 안 받은 우편은 지우고, 받은 사람에게선 받은 만큼 가져가요 (쓴 아이템은 상점가만큼 재화로)</span></div><div id="bcList"></div></div>
   <div class="arow" style="margin:6px 0"><label style="font-size:11px"><input type="checkbox" id="adkAll"> 전체 선택</label><button class="btn sm" id="adBan" style="background:#dc2626;color:#fff" disabled>선택 정지</button><button class="btn sm b2" id="adUnban" disabled>선택 정지 해제</button><button class="btn sm b2" id="adSlot" disabled>선택 슬롯 해제</button><span id="adkN" style="font-size:11px"></span></div>
@@ -5967,9 +5967,13 @@ async function adminPanel(target){
     $('#aolList').innerHTML=ALTS.map(u=>`<div class="arow"><span style="width:80px;font-size:11px">${u}</span>${[['on','켜짐'],['off','꺼짐'],['auto','자동']].map(([k,n])=>`<button class="btn sm${(m[u]||'auto')===k?'':' b2'}" data-aol="${u}|${k}">${n}</button>`).join('')}</div>`).join('');
     document.querySelectorAll('[data-aol]').forEach(b=>b.onclick=async()=>{const [u,k]=b.dataset.aol.split('|');sfx('ui');await rpc('pb_admin_online',{p_token:ACC.token,p_user:u,p_mode:k}).catch(()=>null);aolDraw();});};
   aolDraw();
+  const atdDraw=async()=>{const r=await rpc('pb_admin_team_drip_list',{p_token:ACC.token}).catch(()=>null),el=$('#atdList');if(!el)return;const L=r&&r.L||[];
+    el.innerHTML=L.length?L.map(d=>`<div class="arow" style="font-size:11px">${d.team?tmk(d.team):''}<span>${esc(d.u)} · 1분에 ${d.per}점 · ${d.left}분 남음 (앞으로 ${d.per*d.left}점)</span><button class="btn sm" style="background:#dc2626;color:#fff" data-dstop="${d.id}">중지</button></div>`).join(''):'<div style="font-size:10px;opacity:.6">진행 중인 나눠 주기 없음</div>';
+    el.querySelectorAll('[data-dstop]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='정말 중지?';return;}sfx('ui');await rpc('pb_admin_team_drip_stop',{p_token:ACC.token,p_id:+b.dataset.dstop}).catch(()=>null);atdDraw();teamT=0;teamPoll(true);});};
+  atdDraw();
   $('#atdGo').onclick=async()=>{const u=$('#atpU').value.trim(),n=parseInt($('#atdN').value)||0,m=parseInt($('#atdM').value)||0;if(!u||!n||!m)return;$('#atdRes').textContent='...';
     const r=await rpc('pb_admin_team_drip',{p_token:ACC.token,p_user:u,p_per:n,p_mins:m}).catch(()=>null);
-    $('#atdRes').textContent=r&&r.ok?`${TNM[r.team]} ${u}: 1분에 ${n}점 × ${m}분 = 총 ${r.total}점 시작`:(r&&r.err==='noteam'?'팀에 없는 아이디예요':'실패');};
+    $('#atdRes').textContent=r&&r.ok?`${TNM[r.team]} ${u}: 1분에 ${n}점 × ${m}분 = 총 ${r.total}점 시작`:(r&&r.err==='noteam'?'팀에 없는 아이디예요':'실패');atdDraw();};
   $('#amSend').onclick=async()=>{
     const to=$('#amTo').value,c=Math.max(0,parseInt($('#amC').value)||0),g=Math.max(0,parseInt($('#amG').value)||0),msg=$('#amMsg').value.trim();
     const sel=[...document.querySelectorAll('#amPk input:checked')].map(i=>i.value),tmp=$('#amTmp').checked,days=Math.max(1,Math.min(365,parseInt($('#amDays').value)||7)),pks=tmp?[]:sel,tpks=tmp?sel:[];
