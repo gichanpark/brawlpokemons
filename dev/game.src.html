@@ -678,7 +678,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.26.7';
+const VER='1.26.8';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1050,10 +1050,10 @@ const CH=[
  {k:'yveltal',id:717,nm:'이벨타르',role:'흡혈 · 파괴의 날개',el:'dark',gr:'l',col:'#dc2626',hp:4800,spd:1.05,rl:1.25,charge:2600,
   atk:{nm:'데스윙',ds:'붉은 날개 기운을 던져, 떨어진 곳에 2초 동안 지속 피해를 주는 발판을 깖 · 준 피해의 1/2만큼 체력 회복',ty:'lob',fx:'dwing',boom:'psy',el:'flying',range:6.5,dmg:300,aoe:1.6,fl:.5,ls:.5,col:'#dc2626',pool:{r:1.6,dps:600,t:2,k:'dwing'}},
   sup:{nm:'블랙홀이클립스',ds:'Z파워를 모아(0.7초) 악의파동 같은 검은 파동을 쏨 · 관통 · 지나간 자리에 2.5초 동안 피해 발판',ty:'shot',fx:'dpulse',el:'dark',windup:.7,zmove:1,range:9,speed:14,dmg:1600,r:30,pierce:1,trail:{r:1.1,dps:700,t:2.5},col:'#7f1d1d'}},
- {k:'tinglu',id:1003,nm:'딩루',role:'탱커 · 땅울림',el:'ground',gr:'l',col:'#8b5a2b',hp:6000,spd:.9,rl:1.3,charge:2600,
+ {k:'tinglu',id:1003,nm:'딩루',tteam:'magma',role:'탱커 · 땅울림',el:'ground',gr:'l',col:'#8b5a2b',hp:6000,spd:.9,rl:1.3,charge:2600,
   atk:{nm:'땅고르기',ds:'앞쪽 부채꼴 땅을 내리쳐 큰 피해 · 맞은 적 1초 느려짐',ty:'shot',art:'bump',swing:1.7,el:'ground',range:3,speed:16,dmg:1150,r:20,slow:{t:1,m:.7},kb:.4,col:'#a16207'},
   sup:{nm:'지진',ds:'땅을 크게 흔들어 내 주변 넓은 범위에 큰 피해 · 1.5초 느려짐 · 벽 파괴',ty:'nova',boom:'quake',el:'ground',aoe:3.8,dmg:2500,slow:{t:1.5,m:.6},brk:1,col:'#a16207'}},
- {k:'chienpao',id:1002,nm:'파오젠',role:'암살 · 얼음 칼날',el:'ice',gr:'l',col:'#bae6fd',hp:4300,spd:1.25,rl:1.0,charge:2300,
+ {k:'chienpao',id:1002,nm:'파오젠',tteam:'aqua',role:'암살 · 얼음 칼날',el:'ice',gr:'l',col:'#bae6fd',hp:4300,spd:1.25,rl:1.0,charge:2300,
   atk:{nm:'얼음뭉치',ds:'날카로운 얼음 조각 3개를 빠르게 던짐',ty:'shot',el:'ice',count:3,spread:.12,range:6.5,speed:20,dmg:430,r:10,col:'#bae6fd'},
   sup:{nm:'고드름떨구기',ds:'앞으로 돌진해 부딪힌 적에게 큰 피해(풀죽음) · 끝난 자리에 고드름이 떨어져 주변에 피해',ty:'dash',el:'ice',range:4,speed:24,dmg:2000,kb:.6,stopHit:1,flinch:1,endS:'icicle',col:'#bae6fd'}},
  {k:'steve',id:'steve',rface:1,nm:'스티브',fnm:'스티브 (맨손)',role:'한정 · 채굴과 제작',el:'normal',gr:'sp',col:'#22d3ee',hp:4200,spd:1.1,rl:1.0,charge:2600,
@@ -1161,7 +1161,9 @@ const owns=k=>ownP(k)||isTmp(k);
 const tmpLeft=k=>{const ms=(SAVE.tmp&&SAVE.tmp[k]||0)-Date.now();if(ms<=0)return '';const h=Math.floor(ms/3600000);return h>=24?Math.ceil(ms/864e5)+'일':h>=1?h+'시간':Math.max(1,Math.ceil(ms/60000))+'분';};
 const UNLOCK_GEM={r:400,s:800,e:1600,m:2800,l:5000};
 function unlockPk(k){if(!SAVE.own)SAVE.own=[];if(!SAVE.own.includes(k)){SAVE.own.push(k);if(SAVE.lv)delete SAVE.lv[k];}}
-function dropNew(ch){if(Math.random()>=ch)return null;const pool=CH.filter(c=>!ownP(c.k)&&!LTD(c.gr)&&!c.paid);if(!pool.length)return null;const w={r:40,s:30,e:18,m:9,l:3};let tot=pool.reduce((a,c)=>a+w[c.gr],0),x=Math.random()*tot;for(const c of pool){x-=w[c.gr];if(x<=0){unlockPk(c.k);return c;}}return null;}
+/* 팀 전용 포켓몬: 딩루=마그마단, 파오젠=아쿠아단 단원만 상자·스카우트·추출·선택권으로 얻음 */
+const tlock=c=>{if(!c.tteam)return false;try{return TEAM.team!==c.tteam;}catch(e){return true;}};
+function dropNew(ch){if(Math.random()>=ch)return null;const pool=CH.filter(c=>!ownP(c.k)&&!LTD(c.gr)&&!c.paid&&!tlock(c));if(!pool.length)return null;const w={r:40,s:30,e:18,m:9,l:3};let tot=pool.reduce((a,c)=>a+w[c.gr],0),x=Math.random()*tot;for(const c of pool){x-=w[c.gr];if(x<=0){unlockPk(c.k);return c;}}return null;}
 
 /* ---------- 메뉴 ---------- */
 function showScr(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));}
@@ -1181,7 +1183,7 @@ function buildGrid(){
   const hd=(t,n,col,sub)=>{const h=document.createElement('div');h.className='ghd';h.style.setProperty('--gc',col);h.innerHTML=`<b>${t}</b><i>${sub||''}${n}마리</i>`;g.appendChild(h);};
   const add=c=>{
     const d=document.createElement('div');d.className='card'+(c.k===SAVE.sel?' sel':'');d.style.borderBottomColor=GRADE[c.gr].c;
-    d.innerHTML=`<div class="tr">${owns(c.k)?"★"+tro(c.k):"잠김"}</div>${owns(c.k)?`<div class="lvb">Lv${lv(c.k)}</div>`:`<div class="lk">🔒</div>`}<img class="por" src="${owns(c.k)?porOf(c.k):POR[c.id]}">${(SPRS[c.k]&&hasShy(c.k))||(THEMES[c.k]||[]).some(t=>hasSkin(c.k,t.id))?'<div class="shyb">✦</div>':''}${c.noble?`<img class="nbadge" src="${NOBLEB}" title="히스이의 주인">`:c.horse?`<img class="nbadge hb" src="${HORSEB}" title="왕의 애마">`:''}<div class="n"><span>${c.nm}</span></div><div class="gd" style="background:${GRADE[c.gr].c}">${GRADE[c.gr].nm}</div>`;
+    d.innerHTML=`<div class="tr">${owns(c.k)?"★"+tro(c.k):"잠김"}</div>${owns(c.k)?`<div class="lvb">Lv${lv(c.k)}</div>`:`<div class="lk">🔒</div>`}<img class="por" src="${owns(c.k)?porOf(c.k):POR[c.id]}">${(SPRS[c.k]&&hasShy(c.k))||(THEMES[c.k]||[]).some(t=>hasSkin(c.k,t.id))?'<div class="shyb">✦</div>':''}${c.tteam?`<img class="nbadge tb" src="${TMARK[c.tteam+'_s']}" title="${TNM[c.tteam]} 전용">`:c.noble?`<img class="nbadge" src="${NOBLEB}" title="히스이의 주인">`:c.horse?`<img class="nbadge hb" src="${HORSEB}" title="왕의 애마">`:''}<div class="n"><span>${c.nm}</span></div><div class="gd" style="background:${GRADE[c.gr].c}">${GRADE[c.gr].nm}</div>`;
     if(!owns(c.k))d.classList.add('lock');if(isTmp(c.k))d.insertAdjacentHTML('beforeend',`<div class="tmpb">기간제 ${tmpLeft(c.k)}</div>`);
     d.onclick=()=>{if(viewK!==c.k)viewForm=0;viewK=c.k;if(owns(c.k)){SAVE.sel=c.k;save();}buildGrid();};
     g.appendChild(d);};
@@ -1195,7 +1197,7 @@ function buildGrid(){
   const c0=chOf(viewK||SAVE.sel),own=owns(c0.k),kf=typeof FORMS!=='undefined'&&FORMS[c0.k],c=kf?kf[Math.min(viewForm,kf.length-1)]:c0;
   const bar=(l,v,m)=>`<div class="stat"><em>${l}</em><div class="bar"><i style="width:${Math.min(100,v/m*100)}%"></i></div><span>${l==='속도'?spdNm(c.spd):l==='체력'?Math.round(c.hp*(1+.06*(lv(c.k)-1))):''}</span></div>`;
   const dps=c.atk.dmg*(c.atk.count||1)*(c.atk.burst||1)*(c.atk.dsc?1.5:1);
-  $('#detail').innerHTML=`<img class="dpor" src="${kf&&viewForm?formPor(c0.k,viewForm):porOf(c0.k)}"><h3>${c.nm} <span class="gd" style="display:inline-block;background:${GRADE[c.gr].c}">${GRADE[c.gr].nm}</span> ${c.noble?`<span class="nbtag"><img src="${NOBLEB}">히스이의 주인</span> `:c.horse?`<span class="nbtag hb"><img src="${HORSEB}">왕의 애마</span> `:''}<span class="ty" style="color:${EL[c.el].c[0]}">${EL[c.el].nm}</span></h3><div style="opacity:.75">${c.role}${isTmp(c0.k)?` · <b style="color:#67e8f9">기간제 · ${tmpLeft(c0.k)} 남음</b>`:''}</div>${ownP(c0.k)?'':c.gr==='sp'?'<div class="pw"><span style="color:#67e8f9">한정 캐릭터 · 뽑기·영입으로 얻을 수 없어요</span></div>':`<div class="pw"><button class="upbtn" id="bUnlock" ${(SAVE.gems||0)<UNLOCK_GEM[c.gr]?'disabled':''}>혜성조각 ${UNLOCK_GEM[c.gr]}개로 영입</button><span style="opacity:.7">보유 ${SAVE.gems||0} · 상자에서도 나와요</span></div>`}<div class="pw"${own?'':' style="display:none"'}><span class="lbv">파워 ${lv(c.k)}</span>${isTmp(c.k)?'<span style="color:#67e8f9">기간제 · 파워 9 고정 (강화 불가)</span>':lv(c.k)<11?`<button class="upbtn" id="bUp" ${SAVE.coins<upCost(lv(c.k))?'disabled':''}>강화 · 금구슬 ${upCost(lv(c.k))}</button>`:'<span>최대 레벨</span>'}<span style="opacity:.7">보유 금구슬 ${SAVE.coins}</span></div>`+
+  $('#detail').innerHTML=`<img class="dpor" src="${kf&&viewForm?formPor(c0.k,viewForm):porOf(c0.k)}"><h3>${c.nm} <span class="gd" style="display:inline-block;background:${GRADE[c.gr].c}">${GRADE[c.gr].nm}</span> ${c.tteam?`<span class="nbtag"><img src="${TMARK[c.tteam+'_s']}">${TNM[c.tteam]} 전용</span> `:c.noble?`<span class="nbtag"><img src="${NOBLEB}">히스이의 주인</span> `:c.horse?`<span class="nbtag hb"><img src="${HORSEB}">왕의 애마</span> `:''}<span class="ty" style="color:${EL[c.el].c[0]}">${EL[c.el].nm}</span></h3><div style="opacity:.75">${c.role}${isTmp(c0.k)?` · <b style="color:#67e8f9">기간제 · ${tmpLeft(c0.k)} 남음</b>`:''}</div>${ownP(c0.k)?'':c.gr==='sp'?'<div class="pw"><span style="color:#67e8f9">한정 캐릭터 · 뽑기·영입으로 얻을 수 없어요</span></div>':`<div class="pw"><button class="upbtn" id="bUnlock" ${(SAVE.gems||0)<UNLOCK_GEM[c.gr]?'disabled':''}>혜성조각 ${UNLOCK_GEM[c.gr]}개로 영입</button><span style="opacity:.7">보유 ${SAVE.gems||0} · 상자에서도 나와요</span></div>`}<div class="pw"${own?'':' style="display:none"'}><span class="lbv">파워 ${lv(c.k)}</span>${isTmp(c.k)?'<span style="color:#67e8f9">기간제 · 파워 9 고정 (강화 불가)</span>':lv(c.k)<11?`<button class="upbtn" id="bUp" ${SAVE.coins<upCost(lv(c.k))?'disabled':''}>강화 · 금구슬 ${upCost(lv(c.k))}</button>`:'<span>최대 레벨</span>'}<span style="opacity:.7">보유 금구슬 ${SAVE.coins}</span></div>`+
     ((SPRS[c0.k]||THEMES[c0.k])&&own?(()=>{const cur=skinId(c0.k),L=[...(SPRS[c0.k]?[{id:'s',nm:'✦ 이로치'}]:[]),...(THEMES[c0.k]||[])];return `<div class="skrow"><span>스킨</span><button class="skb${cur?'':' on'}" data-s="0">기본</button>${L.map(t=>`<button class="skb${t.id==='s'?' shy':''}${cur===t.id?' on':''}${hasSkin(c0.k,t.id)?'':' lock'}" data-s="${t.id}">${t.nm}${hasSkin(c0.k,t.id)?'':' 🔒'}</button>`).join('')}${(()=>{const lk=L.filter(t=>!hasSkin(c0.k,t.id)),a=[];if(lk.some(t=>!t.pass))a.push('상자에서 가끔 나와요');lk.filter(t=>t.ev).forEach(t=>a.push(t.nm+'은(는) '+t.ev+' 보상'));if(lk.some(t=>t.pass&&!t.ev))a.push('조롤패스 보상');return a.length?'<em>'+a.join(' · ')+'</em>':'';})()}</div>`;})():'')+
     bar('체력',c.hp*(1+.06*(lv(c.k)-1)),7200)+bar('공격력',dps,2000)+bar('사거리',c.atk.range,10)+bar('속도',c.spd,1.3)+bar('장전',1/c.rl,1)+
     (kf?`<div class="ftabs">${kf.map((f,i)=>`<button class="ftab${i===viewForm?' on':''}" data-f="${i}">${f.fnm||f.nm}</button>`).join('')}</div>`:'')+
@@ -5309,7 +5311,7 @@ function maxLvPick(k){const L=sortCH(CH.filter(c=>ownP(c.k)&&(SAVE.own||[]).incl
   $('#mlBk').onclick=openInv;
   $('#mlOk').onclick=()=>{if(!sel||invN(k)<1)return;invAdd(k,-1);const c=chOf(sel),l0=lv(sel);SAVE.lv[sel]=11;save();invBadge();refreshMenu();sfx('win');
     modal(`<h2>${c.nm} 만렙!</h2><div class="rws"><div class="rw newpk"><img class="sbig por2" src="${POR[c.id]}"><b>파워 ${l0} → 11</b><span>${c.nm}</span></div></div><div class="mrow"><button class="btn sm" id="mlDone">확인</button></div>`);$('#mlDone').onclick=openInv;};}
-function pull10(k){if(invN(k)<1)return;invAdd(k,-1);const w={r:40,s:30,e:18,m:9,l:3},pool=CH.filter(c=>!LTD(c.gr)&&!c.paid),res=[];
+function pull10(k){if(invN(k)<1)return;invAdd(k,-1);const w={r:40,s:30,e:18,m:9,l:3},pool=CH.filter(c=>!LTD(c.gr)&&!c.paid&&!tlock(c)),res=[];
   for(let i=0;i<10;i++){const tot=pool.reduce((a,c)=>a+w[c.gr],0);let x=Math.random()*tot,c=pool[0];for(const p of pool){x-=w[p.gr];if(x<=0){c=p;break;}}res.push(givePk(c));}
   save();invBadge();refreshMenu();sfx('win');const GO={l:4,m:3,e:2,s:1,r:0};
   const cells=res.map((r,i)=>`<div class="p10c" style="--gc:${GRADE[r.c.gr].c};animation-delay:${i*.08}s"><img class="px" src="${POR[r.c.id]}"><i>${GRADE[r.c.gr].nm}</i><b>${r.c.nm}</b><span>${r.neu?'★ 새 포켓몬!':r.pow?'파워 '+r.pow:'금구슬 +'+r.coin}</span></div>`);
@@ -5320,7 +5322,7 @@ function pull10(k){if(invN(k)<1)return;invAdd(k,-1);const w={r:40,s:30,e:18,m:9,
 /* 신규 포켓몬은 출시 후 3일 동안 선택권으로 못 받음 (뽑기만) */
 const NEWLOCK={yveltal:Date.UTC(2026,11,4,4,0),tinglu:Date.UTC(2026,11,7,0,0),chienpao:Date.UTC(2026,11,7,0,0)};
 const newLocked=k=>NEWLOCK[k]&&srvNow()<NEWLOCK[k];
-function selPick(k){const I=ITEMS[k],L=sortCH(CH.filter(c=>(I.g==='u'?!LTD(c.gr):c.gr===I.g)&&!ownP(c.k)&&!c.paid&&!newLocked(c.k)));
+function selPick(k){const I=ITEMS[k],L=sortCH(CH.filter(c=>(I.g==='u'?!LTD(c.gr):c.gr===I.g)&&!ownP(c.k)&&!c.paid&&!newLocked(c.k)&&!tlock(c)));
   const lockN=CH.filter(c=>newLocked(c.k)&&!ownP(c.k)&&(I.g==='u'||c.gr===I.g)).map(c=>c.nm+'은(는) '+new Date(NEWLOCK[c.k]).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',timeZone:'Asia/Seoul'})+'부터').join(', ');
   if(!L.length){modal(`<h2>${I.nm}</h2><div style="font-size:12px;padding:10px">${I.g==='u'?'받을 수 있는':GRX(I.g).nm} 포켓몬을 이미 모두 가지고 있어요!</div><div class="mrow"><button class="btn b2 sm" id="spBack">돌아가기</button></div>`);$('#spBack').onclick=openInv;return;}
   let sel=null;
@@ -5334,7 +5336,7 @@ function selPick(k){const I=ITEMS[k],L=sortCH(CH.filter(c=>(I.g==='u'?!LTD(c.gr)
     modal(`<h2>${c.nm}${I.days?' 사용 시작!':' 획득!'}</h2><div class="rws"><div class="rw newpk"><img class="sbig por2" src="${POR[c.id]}"><b>${I.days?'기간제 '+tmpLeft(c.k):'새 포켓몬!'}</b><span>${c.nm} · ${GRADE[c.gr].nm}</span></div></div><div class="mrow"><button class="btn sm" id="spDone">확인</button></div>`);$('#spDone').onclick=openInv;};}
 /* ---------- 스카우트 ---------- */
 const GBALL={r:'poke-ball',s:'great-ball',e:'ultra-ball',m:'luxury-ball',l:'master-ball'};
-function scoutRoll(){const w={r:40,s:30,e:18,m:9,l:3},pool=CH.filter(c=>!LTD(c.gr)&&!c.paid),out=[];
+function scoutRoll(){const w={r:40,s:30,e:18,m:9,l:3},pool=CH.filter(c=>!LTD(c.gr)&&!c.paid&&!tlock(c)),out=[];
   while(out.length<5&&pool.length){const tot=pool.reduce((a,c)=>a+w[c.gr],0);let x=Math.random()*tot;for(let i=0;i<pool.length;i++){x-=w[pool[i].gr];if(x<=0){out.push(pool.splice(i,1)[0]);break;}}}
   return out;}
 function givePk(c){if(!ownP(c.k)){unlockPk(c.k);return {c,neu:1};}if(lv(c.k)<11){SAVE.lv[c.k]=lv(c.k)+1;return {c,pow:lv(c.k)};}SAVE.coins+=500;return {c,coin:500};}
