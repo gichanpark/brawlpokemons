@@ -558,11 +558,16 @@ select.minput{width:auto}
 .st-mq{flex:1;overflow:hidden;min-width:0}.st-mqt{display:inline-flex;align-items:center;gap:14px;animation:stmq 40s linear infinite;color:#fde68a;text-shadow:0 0 4px rgba(253,224,71,.4)}.st-mqt .nw em{opacity:.6;font-style:normal;color:#fff}.st-mqt .nsep{font-style:normal;color:#f97316}
 @keyframes stmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #updBar{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:8px;background:#1c1530;border:3px solid #111;box-shadow:inset 0 3px 0 #3b2d63,0 4px 0 #111;padding:6px 10px;font-size:12px;color:#fff;max-width:92vw;animation:pop .3s steps(3)}#updBar>i{font-style:normal;background:#facc15;color:#111;padding:1px 6px;border:2px solid #111}#updBar b{color:#fde047;font-weight:400}#updBar .btn{padding:3px 8px;white-space:nowrap}#updBar span{white-space:nowrap}
+#recBtn{position:fixed;right:10px;top:64px;z-index:50;display:none;align-items:center;gap:5px;padding:4px 9px;font:inherit;font-size:11px;color:#fff;background:#1c1530cc;border:2px solid #111;border-radius:8px;cursor:pointer}
+#recBtn i{width:10px;height:10px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-sizing:border-box}
+#recBtn.on{background:#7f1d1dee}#recBtn.on i{border-radius:2px;background:#fff;animation:recB 1s steps(2) infinite}
+@keyframes recB{50%{opacity:.25}}
 </style>
 </head>
 <body>
 <div id="app">
 <canvas id="cv"></canvas>
+<button id="recBtn" title="화면 녹화"><i></i><span>녹화</span></button>
 
 <div id="load" class="scr on">
   <img class="ld-logoimg" src="/*LOGO*/" alt="브롤포켓몬즈">
@@ -678,7 +683,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.27.0';
+const VER='1.27.1';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -2491,7 +2496,7 @@ function mStep(tr,i,t,sp){const bar=Math.floor(i/16)%tr.ch.length,st=i%16,[root,
 function musTick(){if(!AC||!MUS.cur)return;const tr=TRACKS[MUS.cur],sp=60/tr.bpm/4;
   if(MUS.next<AC.currentTime-.2)MUS.next=AC.currentTime+.05;
   while(MUS.next<AC.currentTime+.18){mStep(tr,MUS.step,MUS.next,sp);MUS.step++;MUS.next+=sp;}}
-function musPlay(name){if(!AC)return;if(!MUS.gain){MUS.gain=AC.createGain();MUS.gain.gain.value=0;const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=8;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.2;MUS.gain.connect(cp);cp.connect(AC.destination);MUS.timer=setInterval(musTick,40);}
+function musPlay(name){if(!AC)return;if(!MUS.gain){MUS.gain=AC.createGain();MUS.gain.gain.value=0;const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=8;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.2;MUS.gain.connect(cp);cp.connect(AC.destination);MUS.cp=cp;if(REC.dst)cp.connect(REC.dst);MUS.timer=setInterval(musTick,40);}
   const on=VOL().m>0;if(!on)name=null;if(name===MUS.cur)return;
   const g=MUS.gain.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.25);
   clearTimeout(MUS.tk);MUS.tk=setTimeout(()=>{MUS.cur=name;MUS.step=0;MUS.next=AC.currentTime+.05;if(name){const t2=AC.currentTime;g.cancelScheduledValues(t2);g.setValueAtTime(0,t2);g.linearRampToValueAtTime(1.5*VOL().m/100,t2+.4);}},name&&MUS.cur?260:20);
@@ -6033,8 +6038,37 @@ function ghostChk(dt){if(!G||G.over||G.tour>0||!P||!P.alive||G.intro>0||G.ghSent
   if(G.ghN>=3){G.ghSent=1;let d;try{d=ghostSnap();}catch(x){d={m:'snap fail '+x.message};}d.bad=bad;d.near=near;errLog('ghost',d);}}
 /* ---------- 루프 ---------- */
 let last=performance.now();
+// 화면 녹화: 게임 캔버스+효과음+배경음을 영상 파일로
+const REC={on:false,mr:null,ch:[],t0:0,dst:null,ext:'webm'};
+function recMime(){if(!window.MediaRecorder)return null;for(const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,opus','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(m))return m;return '';}
+function recStart(){
+  const m=recMime();if(m===null||!cv.captureStream){toast('이 브라우저는 화면 녹화를 지원하지 않아요');return;}
+  try{
+    const st=cv.captureStream(60);
+    try{if(!AC)audioInit&&audioInit();if(AC){if(!REC.dst){REC.dst=AC.createMediaStreamDestination();if(MG)MG.connect(REC.dst);if(MUS.cp)MUS.cp.connect(REC.dst);}REC.dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));}}catch(e){}
+    const mr=new MediaRecorder(st,m?{mimeType:m,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});
+    REC.ext=/mp4/.test(mr.mimeType||m)?'mp4':'webm';REC.ch=[];REC.mr=mr;REC.t0=performance.now();REC.on=true;
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.ch.push(e.data);};
+    mr.onstop=()=>{st.getVideoTracks().forEach(t=>t.stop());recSave();};
+    mr.start(1000);recUI();toast('녹화 시작');
+  }catch(e){REC.on=false;toast('녹화를 시작할 수 없어요');}
+}
+function recStop(){if(!REC.on)return;REC.on=false;try{REC.mr.stop();}catch(e){}recUI();}
+async function recSave(){
+  if(!REC.ch.length)return;const b=new Blob(REC.ch,{type:REC.mr.mimeType||('video/'+REC.ext)});REC.ch=[];
+  const d=new Date(),p=n=>String(n).padStart(2,'0'),nm=`brawlpokemons_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${REC.ext}`;
+  const fl=new File([b],nm,{type:b.type});
+  if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:'브롤포켓몬즈 녹화'});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('녹화 저장: '+nm);
+}
+function recUI(){const b=$('#recBtn');if(!b)return;b.classList.toggle('on',REC.on);if(!REC.on)b.querySelector('span').textContent='녹화';}
+$('#recBtn').onclick=e=>{e.stopPropagation();REC.on?recStop():recStart();};
+function recTick(){
+  const b=$('#recBtn');const show=!!G&&!document.querySelector('.scr.on');if(b)b.style.display=(show||REC.on)?'flex':'none';
+  if(REC.on){const s=Math.floor((performance.now()-REC.t0)/1000);b.querySelector('span').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=600){recStop();toast('10분이 지나 녹화를 저장했어요');}else if(!G)recStop();}
+}
 function loop(now){
-  requestAnimationFrame(loop);
+  requestAnimationFrame(loop);recTick();
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(G){try{if(NET.on&&!NET.host)clientUpdate(dt);else update(dt);if(NET.on&&NET.host&&!(G.over&&G.shown))netHostTick(dt);render();ghostChk(dt);}catch(err){console.error(err);errLog('loop',{m:String(err&&err.message),s:String(err&&err.stack||'').slice(0,1500),mode:G.mode,ck:P&&P.ch&&P.ch.k});}}
 }
