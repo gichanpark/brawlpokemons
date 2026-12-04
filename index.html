@@ -683,7 +683,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.28.1';
+const VER='1.28.2';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1996,8 +1996,9 @@ function update(dt){
   // 존
   tileTick(dt);
   for(let i=G.zones.length-1;i>=0;i--){const z=G.zones[i];z.t-=dt;z.tick-=dt;if(TILEK[z.kind]){if(z.t<=0)G.zones.splice(i,1);continue;}
+    if(z.tick<=0&&z.dmg&&(z.kind==='dwing'||z.kind==='eclipse')){const mp=G.map,x0=Math.floor((z.x-z.r)/T),x1=Math.floor((z.x+z.r)/T),y0=Math.floor((z.y-z.r)/T),y1=Math.floor((z.y+z.r)/T);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(x<0||y<0||x>=mp.C||y>=mp.R)continue;const i=y*mp.C+x;if(mp.g[i]===4&&Math.hypot((x+.5)*T-z.x,(y+.5)*T-z.y)<=z.r+T*.4)hitBox(i,z.dmg*.25,z.kind==='dwing'&&z.o&&z.o.alive?z.o:null);}}
     if(z.tick<=0){z.tick=.25;for(const e of G.ents){if(!e.alive||Math.hypot(e.x-z.x,e.y-z.y)>z.r+e.r*.5)continue;
-      if(e.team===z.team){if(z.heal)heal(e,z.heal*.25);if(z.kind==='tailwind')e.haste=Math.max(e.haste||0,.4);if(z.kind==='smoke')e.invisT=Math.max(e.invisT||0,.45);}else if(z.dmg){const h0=e.hp;damage(z.o,e,z.dmg*.25,true,true);if(z.ls&&z.o&&z.o.alive&&h0>e.hp)heal(z.o,(h0-e.hp)*z.ls);if(z.kind==='whirl'&&e.alive&&!immune(e)){e.slowT=Math.max(e.slowT||0,.4);e.slowM=.5;e.slowCol='#38bdf8';const dx=z.x-e.x,dy=z.y-e.y,l=Math.hypot(dx,dy)||1;e.kbx+=dx/l*60;e.kby+=dy/l*60;}}}}
+      if(e.team===z.team){if(z.heal)heal(e,z.heal*.25);if(z.kind==='tailwind')e.haste=Math.max(e.haste||0,.4);if(z.kind==='smoke')e.invisT=Math.max(e.invisT||0,.45);}else if(z.dmg){const h0=e.hp;damage(z.o,e,z.dmg*.25,z.kind!=='dwing',true);if(z.ls&&z.o&&z.o.alive&&h0>e.hp)heal(z.o,(h0-e.hp)*z.ls);if(z.kind==='whirl'&&e.alive&&!immune(e)){e.slowT=Math.max(e.slowT||0,.4);e.slowM=.5;e.slowCol='#38bdf8';const dx=z.x-e.x,dy=z.y-e.y,l=Math.hypot(dx,dy)||1;e.kbx+=dx/l*60;e.kby+=dy/l*60;}}}}
     if(z.t<=0)G.zones.splice(i,1);}
   // 아이템
   for(let i=G.items.length-1;i>=0;i--){const it=G.items[i];it.t+=dt;
