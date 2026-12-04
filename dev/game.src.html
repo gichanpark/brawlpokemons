@@ -5666,7 +5666,7 @@ function teamHTML(){const t=srvNow(),s=TEAM.s||{magma:0,aqua:0},n=TEAM.n||{magma
   <div class="tm-row"><span>단원 ${n.magma}명</span><span>단원 ${n.aqua}명</span></div>
   <canvas class="tm-cv" id="tmCv" width="120" height="56"></canvas>
   ${me}
-  <div class="tm-note">이기면(팀전 승리 · 쇼다운 1등) 우리 팀 승점 +5<br><span style="color:#fca5a5">마그마단</span>: 땅·불꽃·격투·바위 타입으로 이기면 +2 · <span style="color:#7dd3fc">아쿠아단</span>: 물·얼음·풀·페어리 타입으로 이기면 +2<br>지고 있는 팀은 200점 넘게 뒤지면 이길 때마다 역전 보너스 +3${Math.abs(s.magma-s.aqua)>=200?` <b style="color:#fde047">(지금 ${s.magma<s.aqua?'마그마단':'아쿠아단'} 적용 중!)</b>`:''}</div><div class="tm-note">12월 31일 밤 11시 59분에 판정 · 이긴 팀 전원에게 마그마단은 그란돈, 아쿠아단은 가이오가 · 팀별 1등에게 지하세계 그란돈 / 영구동토 가이오가 스킨 (팀전은 판정 뒤에도 계속돼요)</div>
+  <div class="tm-note">이기면(팀전 승리 · 쇼다운 1등) 우리 팀 승점 +5<br><span style="color:#fca5a5">마그마단</span>: 땅·불꽃·격투·바위 타입으로 이기면 +2 · <span style="color:#7dd3fc">아쿠아단</span>: 물·얼음·풀·페어리 타입으로 이기면 +2<br>지고 있는 팀은 200점 넘게 뒤지면 이길 때마다 역전 보너스 +3${Math.abs(s.magma-s.aqua)>=200?` <b style="color:#fde047">(지금 ${s.magma<s.aqua?'마그마단':'아쿠아단'} 적용 중!)</b>`:''}</div><div class="tm-note">12월 31일 밤 11시 59분에 판정 · 이긴 팀 전원에게 전설 포켓몬(마그마단 그란돈 / 아쿠아단 가이오가) · 이긴 팀 1등에게 전용 스킨(지하세계 그란돈 / 영구동토 가이오가) · 진 팀은 보상 없음</div>
   <div style="display:flex;gap:10px"><button class="tm-sw" id="tmMemBtn">단원 보기</button><button class="tm-sw" id="tmRkBtn">트로피 랭킹 보기</button></div>`;}
 function teamChart(cv){if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
   const t0=TEAMEV.start,now=Math.min(srvNow(),TEAMEV.end),t1=TEAMEV.end-t0>60*864e5?Math.max(now,t0+864e5):TEAMEV.end,s=TEAM.s||{magma:0,aqua:0};
