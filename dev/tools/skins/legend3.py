@@ -22,12 +22,14 @@ TH={
  'yveltal':{'id':'byakuya','nm':'백야 이벨타르','ol':'#141b2e','n':['#7d87a6','#b9c3dc','#e6ebf7','#ffffff'],'p':['#0b3d4a','#0891b2','#5eead4','#ecfeff'],'s':['#1e2a55','#4f6bd8','#a5b4fc','#eef2ff'],'star':('#ffffff','#a5f3fc'),'nprim':2},
  'tinglu':{'id':'seal','nm':'봉인된 재앙 딩루','ol':'#000000','n':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'p':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5'],'nprim':1},
  'chienpao':{'id':'seal','nm':'봉인된 재앙 파오젠','ol':'#000000','n':['#08080b','#15151c','#26262f','#3d3d4a'],'p':['#3d2508','#9a5b13','#e0a63a','#fff3c4'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5']},
+ 'chiyu':{'id':'seal','nm':'봉인된 재앙 위유이','ol':'#000000','n':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'p':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5']},
+ 'wochien':{'id':'seal','nm':'봉인된 재앙 총지엔','ol':'#000000','n':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'p':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5']},
 }
-IDS={'yveltal':'717','tinglu':'1003','chienpao':'1002'}
+IDS={'yveltal':'717','tinglu':'1003','chienpao':'1002','chiyu':'1004','wochien':'1001'}
 TAL=['oooo','oRYo','oRRo','oYRo','oRRo','oooo']   # 붉은 부적
 # 검은 몸 + 원래 포인트 색 유지: 포인트(KEEP 색상 범위)는 그대로, 나머지는 밝기에 따라 검은 램프로
-KEEP={'tinglu':lambda hh,s,l:(hh<15 or hh>340) and s>.45,'chienpao':lambda hh,s,l:185<=hh<=250 and s>.25}
-BLKR={'tinglu':['#0a0a0e','#22222c','#3c3c4a','#62627a'],'chienpao':['#08080b','#191920','#2c2c38','#4a4a5c']}
+KEEP={'tinglu':lambda hh,s,l:(hh<15 or hh>340) and s>.45,'chienpao':lambda hh,s,l:185<=hh<=250 and s>.25,'chiyu':lambda hh,s,l:(hh<=60 or hh>340) and s>.5 and l>.3,'wochien':lambda hh,s,l:(65<=hh<=160 and s>.08 and .25<l<.72) or (10<=hh<=40 and s>.7)}
+BLKR={'tinglu':['#0a0a0e','#22222c','#3c3c4a','#62627a'],'chienpao':['#08080b','#191920','#2c2c38','#4a4a5c'],'chiyu':['#0a0a0e','#22222c','#3c3c4a','#62627a'],'wochien':['#08080b','#1c1c22','#33333e','#55556a']}
 def blacken(im,k,BG=set()):
     im=im.copy();px=im.load()
     for y in range(im.height):
