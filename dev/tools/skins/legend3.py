@@ -20,8 +20,8 @@ def L(p):return colorsys.rgb_to_hls(*[v/255 for v in p[:3]])[1]
 def mix(a,b,t):return tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3))+(255,)
 TH={
  'yveltal':{'id':'byakuya','nm':'백야 이벨타르','ol':'#141b2e','n':['#7d87a6','#b9c3dc','#e6ebf7','#ffffff'],'p':['#0b3d4a','#0891b2','#5eead4','#ecfeff'],'s':['#1e2a55','#4f6bd8','#a5b4fc','#eef2ff'],'star':('#ffffff','#a5f3fc'),'nprim':2},
- 'tinglu':{'id':'seal','nm':'봉인된 재앙 딩루','ol':'#1a120a','n':['#3a3026','#7a6b55','#cdbf9e','#f6efdc'],'p':['#3d2508','#9a5b13','#e0a63a','#fff3c4'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5']},
- 'chienpao':{'id':'seal','nm':'봉인된 재앙 파오젠','ol':'#0c1a16','n':['#2a3a34','#6f8f84','#cfe3da','#f6fbf8'],'p':['#3d2508','#9a5b13','#e0a63a','#fff3c4'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5']},
+ 'tinglu':{'id':'seal','nm':'봉인된 재앙 딩루','ol':'#000000','n':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'p':['#0a0a0e','#2a2a35','#4f4f60','#8a8aa0'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5'],'nprim':1},
+ 'chienpao':{'id':'seal','nm':'봉인된 재앙 파오젠','ol':'#000000','n':['#08080b','#15151c','#26262f','#3d3d4a'],'p':['#3d2508','#9a5b13','#e0a63a','#fff3c4'],'s':['#0f3b2e','#1f7a5a','#4fd1a0','#d1fae5']},
 }
 IDS={'yveltal':'717','tinglu':'1003','chienpao':'1002'}
 TAL=['oooo','oRYo','oRRo','oYRo','oRRo','oooo']   # 붉은 부적
@@ -50,7 +50,7 @@ def sprite(k):
                     if L(o[x+dx,y+dy])<.35:px[x+dx,y+dy]=mix(px[x+dx,y+dy],h(c2),.6)
                 cnt+=1
                 if cnt>=6:break
-    else:  # 몸 가운데 봉인 부적
+    elif False:  # (부적 제거)
         best=None
         for y in range(2,hh-6):
             for x in range(2,w-4):
@@ -67,8 +67,8 @@ def portrait(k):
     for y in range(40):
         for x in range(40):
             if (x,y) not in BG and o[x,y][3]>128 and L(o[x,y])<.13:px[x,y]=h(T['ol'])
-    if k!='yveltal':
-        # 오른쪽 위 구석에 부적 한 장
+    if False:
+        # (부적 제거)
         for j,r in enumerate(TAL):
             for i,ch in enumerate(r):px[33+i,2+j]=h({'o':T['ol'],'R':'#dc2626','Y':'#fde047'}[ch])
     return im,p
