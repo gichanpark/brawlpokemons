@@ -683,7 +683,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='1.28.0';
+const VER='1.28.1';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1067,10 +1067,10 @@ const CH=[
  {k:'wochien',id:1001,nm:'총지엔',tteam:'aqua',role:'탱커 · 흡수',el:'grass',gr:'l',col:'#65a30d',hp:5800,spd:.85,rl:1.2,charge:2500,
   atk:{nm:'기가드레인',ds:'흡수하는 풀 구슬 · 준 피해의 1/2만큼 체력 회복',ty:'shot',el:'grass',range:6,speed:14,dmg:700,r:14,ls:.5,col:'#84cc16'},
   sup:{nm:'리프스톰',ds:'앞쪽으로 큰 잎 폭풍을 일으킴 · 관통',ty:'shot',el:'grass',count:7,spread:.13,range:7,speed:17,dmg:420,r:14,pierce:1,col:'#65a30d'}},
- {k:'groudon',id:383,nm:'그란돈',tteam:'magma',rew:1,fnm:'그란돈',role:'탱커 · 마그마',el:'ground',gr:'l',col:'#dc2626',hp:6800,spd:.9,rl:1.25,charge:2600,
+ {k:'groudon',id:383,nm:'그란돈',tteam:'magma',rew:1,fnm:'그란돈',role:'크로마틱 · 탱커 · 마그마',el:'ground',gr:'cr',col:'#dc2626',hp:6800,spd:.9,rl:1.25,charge:2600,
   atk:{nm:'단애의칼',ds:'내 주변을 원형으로 베어냄 · 그 자리 타일이 4초간 마그마로 (적이 밟으면 아픔)',ty:'nova',boom:'quake',el:'ground',aoe:2.3,range:2.3,dmg:1000,tile:{k:'magma',t:4,dps:400},col:'#ea580c'},
   sup:{nm:'원시회귀',ds:'원시그란돈으로 12초간 변신 + 넓게 마그마 · 원시 동안 아군 땅·불꽃·격투·바위 포켓몬 공격력 +20%, 빨라짐',ty:'nova',boom:'fire',el:'ground',aoe:3.5,dmg:1600,tile:{k:'magma',t:8,dps:400},primal:12,col:'#f97316'}},
- {k:'kyogre',id:382,nm:'가이오가',tteam:'aqua',rew:1,fnm:'가이오가',role:'탱커 · 심해',el:'water',gr:'l',col:'#2563eb',hp:6500,spd:.95,rl:1.25,charge:2600,
+ {k:'kyogre',id:382,nm:'가이오가',tteam:'aqua',rew:1,fnm:'가이오가',role:'크로마틱 · 탱커 · 심해',el:'water',gr:'cr',col:'#2563eb',hp:6500,spd:.95,rl:1.25,charge:2600,
   atk:{nm:'근원의파동',ds:'내 주변을 원형으로 휩쓰는 파동 · 그 자리 타일이 4초간 심해로 (적이 밟으면 느려짐)',ty:'nova',boom:'splash',el:'water',aoe:2.3,range:2.3,dmg:950,tile:{k:'deep',t:4,slow:.55},col:'#3b82f6'},
   sup:{nm:'원시회귀',ds:'원시가이오가로 12초간 변신 + 넓게 심해 · 원시 동안 아군 물·얼음·풀·페어리 포켓몬 공격력 +20%, 빨라짐',ty:'nova',boom:'splash',el:'water',aoe:3.5,dmg:1500,tile:{k:'deep',t:8,slow:.55},primal:12,col:'#60a5fa'}},
  {k:'steve',id:'steve',rface:1,nm:'스티브',fnm:'스티브 (맨손)',role:'한정 · 채굴과 제작',el:'normal',gr:'sp',col:'#22d3ee',hp:4200,spd:1.1,rl:1.0,charge:2600,
@@ -2071,7 +2071,9 @@ function tileZone(e,x,y,r,tl){if(!tl)return;const cx=(Math.floor(x/T)+.5)*T,cy=(
   const mine=G.zones.filter(q=>q.o===e&&TILEK[q.kind]);if(mine.length>10)G.zones.splice(G.zones.indexOf(mine[0]),1);}
 function onTile(e,kind,team){const cx=(Math.floor(e.x/T)+.5)*T,cy=(Math.floor(e.y/T)+.5)*T;let best=null;for(const z of G.zones){if(z.kind!==kind||(team!=null&&z.team!==team)||(team==null&&z.team===e.team))continue;if(Math.hypot(cx-z.x,cy-z.y)<=z.r+1&&(!best||(z.dps||z.slow)>(best.dps||best.slow)))best=z;}return best;}
 function tileTick(dt){G.tlT=(G.tlT||0)-dt;if(G.tlT>0)return;G.tlT=.25;if(!G.zones.some(z=>TILEK[z.kind]))return;
-  for(const e of G.ents){if(!e.alive||e.safe)continue;const m=onTile(e,'magma',null);if(m&&m.dps)damage(m.o,e,m.dps*.25,true,true);
+  {const mp=G.map,done=new Set();for(const z of G.zones){if(z.kind!=='magma'||!z.dps)continue;const x0=Math.floor((z.x-z.r)/T),x1=Math.floor((z.x+z.r)/T),y0=Math.floor((z.y-z.r)/T),y1=Math.floor((z.y+z.r)/T);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(x<0||y<0||x>=mp.C||y>=mp.R)continue;const i=y*mp.C+x;if(done.has(i)||mp.g[i]!==4||Math.hypot((x+.5)*T-z.x,(y+.5)*T-z.y)>z.r+T*.4)continue;done.add(i);hitBox(i,z.dps*.25,z.o&&z.o.alive?z.o:null);}}}
+  for(const e of G.ents){if(!e.alive||e.safe)continue;const m=onTile(e,'magma',null);if(m&&m.dps)damage(m.o,e,m.dps*.25,false,true);
     const d=onTile(e,'deep',null);if(d&&!immune(e)){const sm=d.slow||.55;e.slowM=(e.slowT>0&&e.slowM)?Math.min(e.slowM,sm):sm;e.slowT=Math.max(e.slowT||0,.4);e.slowCol='#1d4ed8';}}}
 function addZone(x,y,r,t,team,o,hl,dm,kind){G.zones.push({x,y,r,t,tick:0,team,o,heal:hl,dmg:dm,kind});}
 function shatter(p,wall){const base=Math.atan2(p.vy,p.vx)+(wall?Math.PI:0),sh={ty:'shot',fx:'rock',el:'rock',range:2.2,speed:12,dmg:p.s.dmg*.45,r:7,col:'#a8a29e'};
