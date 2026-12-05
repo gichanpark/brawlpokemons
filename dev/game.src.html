@@ -690,7 +690,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.3';
+const VER='2.0.4';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -6169,9 +6169,43 @@ function recStart(){
     mr.start(1000);recUI();toast('녹화 시작');
   }catch(e){REC.on=false;toast('녹화를 시작할 수 없어요');}
 }
-function recStop(){if(!REC.on)return;REC.on=false;try{REC.mr.stop();}catch(e){}recUI();}
+function recStop(){if(!REC.on)return;REC.on=false;REC.dur=performance.now()-REC.t0;try{REC.mr.stop();}catch(e){}recUI();}
+/* MediaRecorder 영상은 길이 정보가 비어 있어(조각 MP4 / WebM) 갤러리에서 1초처럼 보임 → 저장 전에 길이를 채워 넣음 */
+function recFixMp4(u,sec){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),R32=o=>dv.getUint32(o),T=o=>String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]);
+  const kids=(o,e)=>{const L=[];while(o+8<=e){let sz=R32(o);if(sz===1)sz=Number(dv.getBigUint64(o+8));if(sz===0)sz=e-o;if(sz<8)break;L.push({o,sz,t:T(o+4)});o+=sz;}return L;};
+  const top=kids(0,u.length),mv=top.find(b=>b.t==='moov');if(!mv)return null;
+  const W=(o,v,big)=>{if(big)dv.setBigUint64(o,BigInt(Math.round(v)));else dv.setUint32(o,Math.min(0xffffffff,Math.round(v)));};
+  let mts=1000;
+  for(const b of kids(mv.o+8,mv.o+mv.sz)){
+    if(b.t==='mvhd'){const v1=u[b.o+8]===1;mts=R32(b.o+(v1?28:20));W(b.o+(v1?32:24),sec*mts,v1);}
+    if(b.t==='trak')for(const c of kids(b.o+8,b.o+b.sz)){
+      if(c.t==='tkhd'){const v1=u[c.o+8]===1;W(c.o+(v1?36:28),sec*mts,v1);}
+      if(c.t==='mdia')for(const m of kids(c.o+8,c.o+c.sz))if(m.t==='mdhd'){const v1=u[m.o+8]===1,ts=R32(m.o+(v1?28:20));W(m.o+(v1?32:24),sec*ts,v1);}}}
+  const mx=kids(mv.o+8,mv.o+mv.sz).find(b=>b.t==='mvex');if(!mx)return u;
+  const hasMehd=kids(mx.o+8,mx.o+mx.sz).find(b=>b.t==='mehd');
+  if(hasMehd){const v1=u[hasMehd.o+8]===1;W(hasMehd.o+12,sec*mts,v1);return u;}
+  // mehd(조각 전체 길이) 추가: mvex·moov 크기 +20 (moof 안의 위치는 moof 기준이라 그대로 둬도 됨)
+  const add=new Uint8Array(20),ad=new DataView(add.buffer);ad.setUint32(0,20);add.set([109,101,104,100],4);ad.setUint32(8,0x01000000);ad.setBigUint64(12,BigInt(Math.round(sec*mts)));
+  const out=new Uint8Array(u.length+20);out.set(u.subarray(0,mx.o+8));out.set(add,mx.o+8);out.set(u.subarray(mx.o+8),mx.o+28);
+  const od=new DataView(out.buffer);od.setUint32(mx.o,mx.sz+20);od.setUint32(mv.o,mv.sz+20);return out;}
+function recFixWebm(u,ms){
+  // EBML: Segment(18538067) > Info(1549A966) 에 Duration(4489, float64, TimecodeScale 단위=ms) 넣기
+  const vint=o=>{const b=u[o];let n=1,m=0x80;while(n<=8&&!(b&m)){n++;m>>=1;}let v=b&(m-1);for(let i=1;i<n;i++)v=v*256+u[o+i];return {n,v,unk:v===Math.pow(2,7*n)-1};};
+  const id=o=>{const b=u[o];let n=1,m=0x80;while(n<=4&&!(b&m)){n++;m>>=1;}let v=0;for(let i=0;i<n;i++)v=v*256+u[o+i];return {n,v};};
+  let o=0;const h=id(o);if(h.v!==0x1A45DFA3)return null;o+=h.n;const hs=vint(o);o+=hs.n+hs.v;
+  const sg=id(o);if(sg.v!==0x18538067)return null;o+=sg.n;const ss=vint(o);o+=ss.n;
+  for(let k=0;k<20&&o<u.length;k++){const e=id(o),sz=vint(o+e.n),dst=o+e.n+sz.n;
+    if(e.v===0x1549A966){let p=dst;const end=dst+sz.v;
+      while(p<end){const c=id(p),cs=vint(p+c.n),cd=p+c.n+cs.n;if(c.v===0x4489){const dv=new DataView(u.buffer,u.byteOffset+cd,cs.v);if(cs.v===8)dv.setFloat64(0,ms);else dv.setFloat32(0,ms);return u;}p=cd+cs.v;}
+      const du=new Uint8Array(11);du.set([0x44,0x89,0x88]);new DataView(du.buffer).setFloat64(3,ms);
+      const nsz=sz.v+11,szb=new Uint8Array(8);szb[0]=0x01;let x=nsz;for(let i=7;i>=1;i--){szb[i]=x&255;x=Math.floor(x/256);}
+      const out=new Uint8Array(u.length-sz.n+8+11);let w=0;out.set(u.subarray(0,o+e.n),w);w+=o+e.n;out.set(szb,w);w+=8;out.set(u.subarray(dst,end),w);w+=end-dst;out.set(du,w);w+=11;out.set(u.subarray(end),w);return out;}
+    if(sz.unk)return null;o=dst+sz.v;}
+  return null;}
 async function recSave(){
-  if(!REC.ch.length)return;const b=new Blob(REC.ch,{type:REC.mr.mimeType||('video/'+REC.ext)});REC.ch=[];
+  if(!REC.ch.length)return;let b=new Blob(REC.ch,{type:REC.mr.mimeType||('video/'+REC.ext)});REC.ch=[];
+  try{const buf=new Uint8Array(await b.arrayBuffer()),fx=REC.ext==='mp4'?recFixMp4(buf,REC.dur/1000):recFixWebm(buf,REC.dur);if(fx)b=new Blob([fx],{type:b.type});}catch(e){}
   const d=new Date(),p=n=>String(n).padStart(2,'0'),nm=`brawlpokemons_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${REC.ext}`;
   const fl=new File([b],nm,{type:b.type});
   if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:'브롤포켓몬즈 녹화'});return;}catch(e){if(e&&e.name==='AbortError')return;}}
