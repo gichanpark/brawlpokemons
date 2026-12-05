@@ -690,7 +690,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.12';
+const VER='2.0.13';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1062,16 +1062,16 @@ const CH=[
  {k:'yveltal',id:717,nm:'이벨타르',role:'흡혈 · 파괴의 날개',el:'dark',gr:'l',col:'#dc2626',hp:4800,spd:1.05,rl:1.25,charge:2600,
   atk:{nm:'데스윙',ds:'붉은 날개 기운을 던져, 떨어진 곳에 2초 동안 지속 피해를 주는 발판을 깖 · 준 피해의 1/2만큼 체력 회복',ty:'lob',fx:'dwing',boom:'psy',el:'flying',range:6.5,dmg:300,aoe:1.6,fl:.5,ls:.5,col:'#dc2626',pool:{r:1.6,dps:600,t:2,k:'dwing'}},
   sup:{nm:'블랙홀이클립스',ds:'Z파워를 모아(0.7초) 악의파동 같은 검은 파동을 쏨 · 관통 · 지나간 자리에 2.5초 동안 피해 발판',ty:'shot',fx:'dpulse',el:'dark',windup:.7,zmove:1,range:9,speed:14,dmg:1600,r:30,pierce:1,trail:{r:1.1,dps:700,t:2.5},col:'#7f1d1d'}},
- {k:'tinglu',id:1003,nm:'딩루',tteam:'magma',role:'탱커 · 땅울림',el:'ground',grgr:'m',col:'#8b5a2b',hp:5600,spd:.9,rl:1.3,charge:2600,
+ {k:'tinglu',id:1003,nm:'딩루',tteam:'magma',role:'탱커 · 땅울림',el:'ground',gr:'m',col:'#8b5a2b',hp:5600,spd:.9,rl:1.3,charge:2600,
   atk:{nm:'땅고르기',ds:'앞쪽 부채꼴 땅을 내리쳐 큰 피해 · 맞은 적 1초 느려짐',ty:'shot',art:'bump',swing:1.7,el:'ground',range:3,speed:16,dmg:1040,r:20,slow:{t:1,m:.7},kb:.4,col:'#a16207'},
   sup:{nm:'지진',ds:'땅을 크게 흔들어 내 주변 넓은 범위에 큰 피해 · 1.5초 느려짐 · 벽 파괴',ty:'nova',boom:'quake',el:'ground',aoe:3.8,dmg:2250,slow:{t:1.5,m:.6},brk:1,col:'#a16207'}},
- {k:'chienpao',id:1002,nm:'파오젠',tteam:'aqua',role:'암살 · 얼음 칼날',el:'ice',grgr:'m',col:'#bae6fd',hp:4000,spd:1.25,rl:1.0,charge:2300,
+ {k:'chienpao',id:1002,nm:'파오젠',tteam:'aqua',role:'암살 · 얼음 칼날',el:'ice',gr:'m',col:'#bae6fd',hp:4000,spd:1.25,rl:1.0,charge:2300,
   atk:{nm:'얼음뭉치',ds:'날카로운 얼음 조각 3개를 빠르게 던짐',ty:'shot',el:'ice',count:3,spread:.12,range:6.5,speed:20,dmg:390,r:10,col:'#bae6fd'},
   sup:{nm:'고드름떨구기',ds:'앞으로 돌진해 부딪힌 적에게 큰 피해(풀죽음) · 끝난 자리에 고드름이 떨어져 주변에 피해',ty:'dash',el:'ice',range:4,speed:24,dmg:1800,kb:.6,stopHit:1,flinch:1,endS:'icicle',col:'#bae6fd'}},
- {k:'chiyu',id:1004,nm:'위유이',tteam:'magma',role:'폭발 · 재앙의 불꽃',el:'fire',grgr:'m',col:'#f97316',hp:4000,spd:1.15,rl:1.1,charge:2400,
+ {k:'chiyu',id:1004,nm:'위유이',tteam:'magma',role:'폭발 · 재앙의 불꽃',el:'fire',gr:'m',col:'#f97316',hp:4000,spd:1.15,rl:1.1,charge:2400,
   atk:{nm:'화염방사',ds:'짧은 부채꼴로 불꽃을 여러 개 뿜음 · 화상',ty:'shot',el:'fire',count:5,spread:.14,range:4.2,speed:15,dmg:260,r:12,burn:{dps:200,t:2},col:'#f97316'},
   sup:{nm:'분화',ds:'멀리 큰 불덩이를 던져 넓게 폭발 · 내 체력이 많을수록 강함(60~120%) · 화상',ty:'lob',el:'fire',range:7,dmg:2070,aoe:2.6,fl:.7,hpPow:1,burn:{dps:300,t:3},col:'#f97316'}},
- {k:'wochien',id:1001,nm:'총지엔',tteam:'aqua',role:'탱커 · 흡수',el:'grass',grgr:'m',col:'#65a30d',hp:5400,spd:.85,rl:1.2,charge:2500,
+ {k:'wochien',id:1001,nm:'총지엔',tteam:'aqua',role:'탱커 · 흡수',el:'grass',gr:'m',col:'#65a30d',hp:5400,spd:.85,rl:1.2,charge:2500,
   atk:{nm:'기가드레인',ds:'흡수하는 풀 구슬 · 준 피해의 1/2만큼 체력 회복',ty:'shot',el:'grass',range:6,speed:14,dmg:630,r:14,ls:.5,col:'#84cc16'},
   sup:{nm:'리프스톰',ds:'앞쪽으로 큰 잎 폭풍을 일으킴 · 관통',ty:'shot',el:'grass',count:7,spread:.13,range:7,speed:17,dmg:380,r:14,pierce:1,col:'#65a30d'}},
  {k:'groudon',id:383,nm:'그란돈',tteam:'magma',rew:1,fnm:'그란돈',role:'크로마틱 · 탱커 · 마그마',el:'ground',gr:'cr',col:'#dc2626',hp:6800,spd:.9,rl:1.25,charge:2600,
