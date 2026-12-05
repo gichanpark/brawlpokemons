@@ -690,7 +690,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.8';
+const VER='2.0.9';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -2092,16 +2092,24 @@ function tileCells(z,f){const m=G.map,x0=Math.floor((z.x-z.r)/T),x1=Math.floor((
   for(let y=Math.max(1,y0);y<=Math.min(m.R-2,y1);y++)for(let x=Math.max(1,x0);x<=Math.min(m.C-2,x1);x++)if(Math.hypot((x+.5)*T-z.x,(y+.5)*T-z.y)<=z.r+1)f(y*m.C+x);}
 function tileClear(z){const m=G.map;z.bush=z.bush||[];let ch=0;
   tileCells(z,i=>{if(m.g[i]===2){z.bush.push(i);m.g[i]=0;ev('W',i);bushFx(i);ch=1;}
-    else if(m.g[i]===1){ev('W',i);m.g[i]=0;parts((i%m.C+.5)*T,((i/m.C|0)+.5)*T,10,'#3f6212',200,.6,6);ch=1;}});
+    else if(m.g[i]===1){z.tree=z.tree||[];z.tree.push(i);ev('W',i);m.g[i]=0;parts((i%m.C+.5)*T,((i/m.C|0)+.5)*T,10,'#3f6212',200,.6,6);ch=1;}});
   if(ch)G.fields.clear();}
-function tileExpire(z){if(!z.bush||!z.bush.length)return;const m=G.map;let ch=0;
-  for(const i of z.bush){const cx=(i%m.C+.5)*T,cy=((i/m.C|0)+.5)*T,o=G.zones.find(q=>q!==z&&TILEK[q.kind]&&q.t>0&&Math.hypot(cx-q.x,cy-q.y)<=q.r+1);
-    if(o){(o.bush=o.bush||[]).push(i);continue;}if(m.g[i]===0){m.g[i]=2;ev('G',i);bushFx(i,1);ch=1;}}
-  z.bush=[];if(ch)G.fields.clear();}
+function tileExpire(z){const m=G.map;let ch=0;
+  const cover=i=>{const cx=(i%m.C+.5)*T,cy=((i/m.C|0)+.5)*T;return G.zones.find(q=>q!==z&&TILEK[q.kind]&&q.t>0&&Math.hypot(cx-q.x,cy-q.y)<=q.r+1);};
+  for(const i of z.bush||[]){const o=cover(i);if(o){(o.bush=o.bush||[]).push(i);continue;}if(m.g[i]===0){m.g[i]=2;ev('G',i,0);bushFx(i,1);ch=1;}}
+  for(const i of z.tree||[]){const o=cover(i);if(o){(o.tree=o.tree||[]).push(i);continue;}(G.treePend=G.treePend||[]).push(i);}
+  z.bush=[];z.tree=[];if(ch)G.fields.clear();treeGrow();}
+/* 나무 다시 자라기: 그 칸에 누가 서 있으면 비킬 때까지 기다림 */
+function treeGrow(){const L=G.treePend;if(!L||!L.length)return;const m=G.map;let ch=0;
+  G.treePend=L.filter(i=>{if(m.g[i]!==0)return false;const x0=(i%m.C)*T,y0=(i/m.C|0)*T;
+    if(G.ents.some(e=>e.alive&&e.x+e.r>x0&&e.x-e.r<x0+T&&e.y+e.r>y0&&e.y-e.r<y0+T))return true;
+    if(G.zones.some(q=>TILEK[q.kind]&&q.t>0&&Math.hypot(x0+T/2-q.x,y0+T/2-q.y)<=q.r+1))return true;
+    m.g[i]=1;if(m.rub)m.rub[i]=0;ev('G',i,1);parts(x0+T/2,y0+T/2,8,'#4d7c0f',100,.5,5);ch=1;return false;});
+  if(ch)G.fields.clear();}
 function tileZone(e,x,y,r,tl){if(!tl)return;const cx=(Math.floor(x/T)+.5)*T,cy=(Math.floor(y/T)+.5)*T;addZone(cx,cy,r,tl.t,e.team,e,0,0,tl.k);const z=G.zones[G.zones.length-1];z.dps=tl.dps||0;z.slow=tl.slow||0;tileClear(z);
   const mine=G.zones.filter(q=>q.o===e&&TILEK[q.kind]);if(mine.length>10){const q=mine[0];G.zones.splice(G.zones.indexOf(q),1);tileExpire(q);}}
 function onTile(e,kind,team){const cx=(Math.floor(e.x/T)+.5)*T,cy=(Math.floor(e.y/T)+.5)*T;let best=null;for(const z of G.zones){if(z.kind!==kind||(team!=null&&z.team!==team)||(team==null&&z.team===e.team))continue;if(Math.hypot(cx-z.x,cy-z.y)<=z.r+1&&(!best||(z.dps||z.slow)>(best.dps||best.slow)))best=z;}return best;}
-function tileTick(dt){G.tlT=(G.tlT||0)-dt;if(G.tlT>0)return;G.tlT=.25;if(!G.zones.some(z=>TILEK[z.kind]))return;
+function tileTick(dt){G.tlT=(G.tlT||0)-dt;if(G.tlT>0)return;G.tlT=.25;treeGrow();if(!G.zones.some(z=>TILEK[z.kind]))return;
   {const mp=G.map,done=new Set();for(const z of G.zones){if(z.kind!=='magma'||!z.dps)continue;const x0=Math.floor((z.x-z.r)/T),x1=Math.floor((z.x+z.r)/T),y0=Math.floor((z.y-z.r)/T),y1=Math.floor((z.y+z.r)/T);
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(x<0||y<0||x>=mp.C||y>=mp.R)continue;const i=y*mp.C+x;if(done.has(i)||mp.g[i]!==4||Math.hypot((x+.5)*T-z.x,(y+.5)*T-z.y)>z.r+T*.4)continue;done.add(i);hitBox(i,z.dps*.25,z.o&&z.o.alive?z.o:null);}}}
   for(const e of G.ents){if(!e.alive||e.safe)continue;if(onTile(e,'deep',e.team))e.haste=Math.max(e.haste||0,.3);const m=onTile(e,'magma',null);if(m&&m.dps)damage(m.o,e,m.dps*.25,false,true);
@@ -4203,7 +4211,7 @@ function onSnap(s){
 }
 function applyEv(v){
   try{switch(v[0]){
-    case 'G':{const m=G.map;if(m.g[v[1]]===0){m.g[v[1]]=2;G.fields.clear();bushFx(v[1],1);}break;}
+    case 'G':{const m=G.map;if(m.g[v[1]]===0){m.g[v[1]]=v[2]?1:2;G.fields.clear();if(v[2]){if(m.rub)m.rub[v[1]]=0;parts((v[1]%m.C+.5)*T,((v[1]/m.C|0)+.5)*T,8,'#4d7c0f',100,.5,5);}else bushFx(v[1],1);}break;}
     case 'B':boomFx(SPECS[v[1]],v[2],v[3],v[4],v[5]);break;
     case 'H':hitFx(SPECS[v[1]],v[2],v[3],v[4]);break;
     case 'T':addText(v[1],v[2],v[3],v[4],v[5]);break;
