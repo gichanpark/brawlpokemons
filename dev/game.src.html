@@ -690,7 +690,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.5';
+const VER='2.0.6';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1970,7 +1970,7 @@ function update(dt){
   if(TNTF.length)tntTick(dt);
   if(G.over){G.endT-=dt;if(G.endT<=0&&!G.shown){G.shown=1;showResult();}}
   if(G.tour>0){tourTick(dt);return;}
-  if(G.intro>0){const pi=Math.ceil(G.intro);G.intro-=dt;const ni=Math.ceil(G.intro);if(ni!==pi)sfx(ni>0?'count':'go');if(G.introBeep==null){G.introBeep=1;sfx('count');}updateCam(dt);return;}
+  if(G.intro>0){const pi=Math.ceil(G.intro);G.intro-=dt;try{calyIntro();}catch(e){}const ni=Math.ceil(G.intro);if(ni!==pi)sfx(ni>0?'count':'go');if(G.introBeep==null){G.introBeep=1;sfx('count');}updateCam(dt);return;}
   if(G.hitstop>0){G.hitstop-=dt;G.shake=Math.max(0,G.shake-dt);return;}
   if(G.slowT>0){G.slowT-=dt;dt*=.4;}
   G.hurtV=Math.max(0,(G.hurtV||0)-dt);if(P&&P.alive&&P.hp<P.maxHp*.3&&!G.over){G.hb=(G.hb||0)-dt;if(G.hb<=0){G.hb=.95;sfx('beat');}}G.kick=G.kick?{x:G.kick.x*Math.max(0,1-dt*14),y:G.kick.y*Math.max(0,1-dt*14)}:{x:0,y:0};
@@ -3229,7 +3229,7 @@ function drawEntSprite(e){
   if(im&&im.ok){const w=im.width*.75,h=im.height*.75;if(e.shadowRv){ctx.filter='brightness(.42) sepia(1) hue-rotate(220deg) saturate(3.2) contrast(1.3)';ctx.drawImage(im,-w/2,-h+3,w,h);ctx.filter='none';const q=v=>Math.round(v/3)*3;for(let i=0;i<5;i++){const t=(G.t*.9+i*.2)%1,x=q(Math.sin(i*2.3+G.t*2)*w*.35),y=q(-h*.2-t*h*.8);ctx.globalAlpha=(1-t)*.8;ctx.fillStyle=i%2?'#7c3aed':'#1e1b4b';ctx.fillRect(x-3,y-3,6,6);}ctx.globalAlpha=a;}else ctx.drawImage(im,-w/2,-h+3,w,h);
     if(e.hf>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,e.hf*6);ctx.drawImage(im,-w/2,-h+3,w,h);ctx.drawImage(im,-w/2,-h+3,w,h);ctx.globalCompositeOperation='source-over';}}
   else{ctx.fillStyle=e.ch.col;ctx.fillRect(-21,-48,42,42);}
-  ctx.restore();ctx.globalAlpha=1;
+  ctx.restore();ctx.globalAlpha=1;{const ca=calyCloudA(e);if(ca>0)drawCalyCloud(e,ca);}
   if(e.ch.k==='giratina'&&e.gfx0!=null&&G.t-e.gfx0<1.1&&im&&im.ok){const q=1-(G.t-e.gfx0)/1.1,sh=soulImg(e.form?'giratina_f1':'giratina',e.skin==='yako');if(sh){const w=im.width*.75*(1+.6*(1-q)),h=im.height*.75*(1+.6*(1-q));ctx.globalAlpha=q*.7;ctx.drawImage(sh,e.x-w/2,e.y+e.r*.6-z-h,w,h);ctx.globalAlpha=1;}}
   if(e.ch.k==='lati'&&e.latiG!=null&&G.t-e.latiG<1.3){const q=G.t-e.latiG,fa=Math.min(1,q*6,(1.3-q)*3),i2=IMG['lati_f'+(1-(e.form||0))];if(i2&&i2.ok){const w=i2.width*.75,h=i2.height*.75;ctx.save();ctx.translate(Math.round(e.x-e.fx*60),Math.round(e.y-36+e.r*.6-Math.sin(q*5)*4));ctx.scale(e.fx>0?-1:1,1);ctx.globalAlpha=fa*.85;ctx.drawImage(i2,-w/2,-h+3,w,h);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=fa*.3;ctx.drawImage(i2,-w/2,-h+3,w,h);ctx.restore();ctx.globalAlpha=1;}}
   if(e.shieldT>0&&e.shield>0){ctx.globalAlpha=.25+.1*Math.sin(G.t*6);ctx.fillStyle='#86efac';ctx.beginPath();ctx.arc(e.x,e.y-20-z,e.r+22,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#bbf7d0';ctx.lineWidth=3;ctx.stroke();ctx.globalAlpha=1;}
@@ -3892,7 +3892,19 @@ function calyMount(e,f,quiet){const old=e.ch;e.form=f;e.ch=CXF[f];e.lastHorse=f|
   if(quiet)return;const c=HC[f]||'#86efac';P_({ring:1,x:e.x,y:e.y,rad:120,col:c,t:.6});P_({ring:1,x:e.x,y:e.y,rad:70,col:'#fff',t:.45});
   spark(e.x,e.y-40,f===1?['#e0f2fe','#bae6fd','#fff','#7dd3fc']:f===2?['#a78bfa','#4c1d95','#fff','#c4b5fd']:['#86efac','#fff'],34,280,.8,6,{sh:'star'});
   addText(e.x,e.y-150,f?HN[f]+'에 올라탔다!':'말에서 내렸다',c,1);sfx('bigboom',e.x,e.y);if(e===P)G.shake=Math.max(G.shake,.25);}
-function calyStart(e){if(e.ch.k!=='calyrex'||e.ch.ditto)return;const h=teamHorses(e);if(!h.length){if(e.form){calyMount(e,0,true);}return;}const f=h.includes(e.lastHorse)?e.lastHorse:pick(h);calyMount(e,f,true);e.lastHorse=f;}
+function calyStart(e){if(e.ch.k!=='calyrex'||e.ch.ditto)return;const h=teamHorses(e);if(!h.length){if(e.form){calyMount(e,0,true);}return;}const f=h.includes(e.lastHorse)?e.lastHorse:pick(h);
+  if(G.intro>=2.3){if(e.form)calyMount(e,0,true);e.calyPend=f;e.lastHorse=f;return;}calyMount(e,f,true);e.lastHorse=f;}
+/* 카운트다운 연출: 얼음/유령 소용돌이가 버드렉스를 완전히 덮은 순간 말을 탄 모습으로 바뀜 */
+function calyIntro(){for(const e of G.ents){if(!e.calyPend)continue;if(G.intro<=2.2&&!e.calySfx){e.calySfx=1;sfx('form',e.x,e.y);}
+  if(G.intro<=1.45){const f=e.calyPend;e.calyPend=0;calyMount(e,f,true);sfx('bigboom',e.x,e.y);}}}
+function calyCloudA(e){if(!G||!(G.intro>0)||e.ch.k!=='calyrex'||e.ch.ditto)return 0;if(!(e.calyPend||e.form||teamHorses(e).length))return 0;const t=G.intro;return t>2.25?0:t>1.95?(2.25-t)/.3:t>1.0?1:t>.6?(t-.6)/.4:0;}
+function drawCalyCloud(e,a){const f=e.calyPend||e.form||e.lastHorse||teamHorses(e)[0]||1,C=f===2?['#2e1065','#4c1d95','#7c3aed','#a78bfa','#ddd6fe']:['#38bdf8','#7dd3fc','#bae6fd','#e0f2fe','#ffffff'];
+  const cx=Math.round(e.x/3)*3,cy=Math.round((e.y-34)/3)*3,rx=66,ry=74,S=6,t=G.t;ctx.save();
+  for(let y=-ry;y<=ry;y+=S)for(let x=-rx;x<=rx;x+=S){const r=Math.hypot(x/rx,y/ry),an=Math.atan2(y,x),edge=.86+.14*Math.sin(an*5+t*9);
+    if(r>edge)continue;const v=Math.sin(an*3-t*10+r*7);ctx.globalAlpha=a*(r>edge-.12?.75:1);ctx.fillStyle=C[Math.max(0,Math.min(4,Math.floor((v*.5+.5)*3+(1-r)*2)))];ctx.fillRect(cx+x,cy+y,S,S);}
+  // 바깥으로 흩날리는 조각
+  for(let i=0;i<14;i++){const an=i/14*6.283+t*4,rr=1.05+.25*((i*37+Math.floor(t*12))%5)/5;ctx.globalAlpha=a*.85;ctx.fillStyle=C[i%2?4:2];ctx.fillRect(Math.round((cx+Math.cos(an)*rx*rr)/3)*3,Math.round((cy+Math.sin(an)*ry*rr)/3)*3,6,6);}
+  ctx.restore();ctx.globalAlpha=1;}
 function astralFx(x,y,rad){P_({ring:1,x,y,rad,col:'#4c1d95',t:.7});P_({ring:1,x,y,rad:rad*.7,col:'#a78bfa',t:.55});for(let i=0;i<26;i++){const a=i/26*6.283+Math.random()*.2,sp=rad*(1.2+Math.random()*.6);P_({x,y:y-20,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.8,t:.6+Math.random()*.25,col:pick(['#c4b5fd','#a78bfa','#ede9fe']),r:12+Math.random()*6,sh:'wisp',a});}if(P&&Math.hypot(P.x-x,P.y-y)<rad*2)G.shake=Math.max(G.shake,.3);}
 const SETX={trio:{F:TRF,N:TRN,C:TRC,n:3,st:2},lati:{F:LTF,N:['라티아스','라티오스'],C:['#f472b6','#60a5fa'],n:2,st:1}};
 function minCore(e){e.form=1;e.ch=MNF[1];P_({ring:1,x:e.x,y:e.y,rad:90,col:'#ef4444',t:.5});spark(e.x,e.y-30,['#78716c','#ef4444','#fde047','#fff'],26,260,.6,6);addText(e.x,e.y-130,'리밋실드 해제! 코어의 모습','#fca5a5',1);sfx('form',e.x,e.y);}
@@ -6068,7 +6080,9 @@ async function adminPanel(target){
     <div class="arow"><span>메시지</span><input id="amMsg" class="minput sm2" maxlength="200" placeholder="예) 점검 보상입니다!" style="flex:1"></div>
     <div class="arow"><button class="btn sm" id="amSend">보내기</button><span id="amRes" style="font-size:11px"></span></div></div>
   <div class="amail"><div class="arow"><b>접속 표시</b><span style="font-size:10px;opacity:.7">켜짐: 늘 접속 중 · 꺼짐: 접속해도 안 보임 · 자동: 원래대로</span></div><div id="aolList"></div></div>
-  <div class="amail"><div class="arow"><b>팀 승점 주기</b><input id="atpU" class="minput sm2" placeholder="아이디" style="width:110px"><input id="atpN" class="minput sm2" type="number" value="10" style="width:70px"><button class="btn sm" id="atpGo">주기</button><span id="atpRes" style="font-size:11px"></span></div><div class="arow"><span style="font-size:11px">나눠 주기: 1분에</span><input id="atdN" class="minput sm2" type="number" value="1" style="width:60px"><span style="font-size:11px">점씩</span><input id="atdM" class="minput sm2" type="number" value="80" style="width:60px"><span style="font-size:11px">분</span><button class="btn sm" id="atdGo">시작</button><span id="atdRes" style="font-size:11px"></span></div><div id="atdList"></div><div style="font-size:10px;opacity:.7">마그마단·아쿠아단 단원에게 승점을 더해요 (음수면 빼요) · 나눠 주기는 위 아이디에게 1분마다 들어가요</div></div>
+  <div class="amail"><div class="arow"><b>팀 승점 주기</b><input id="atpU" class="minput sm2" placeholder="아이디" style="width:110px"><input id="atpN" class="minput sm2" type="number" value="10" style="width:70px"><button class="btn sm" id="atpGo">주기</button><span id="atpRes" style="font-size:11px"></span></div><div class="arow"><span style="font-size:11px">나눠 주기: 1분에</span><input id="atdN" class="minput sm2" type="number" value="1" style="width:60px"><span style="font-size:11px">점씩</span><input id="atdM" class="minput sm2" type="number" value="80" style="width:60px"><span style="font-size:11px">분</span><button class="btn sm" id="atdGo">시작</button><span id="atdRes" style="font-size:11px"></span></div><div id="atdList"></div><div style="font-size:10px;opacity:.7">마그마단·아쿠아단 단원에게 승점을 더해요 (음수면 빼요) · 나눠 주기는 위 아이디에게 1분마다 들어가요</div>
+    <div class="arow"><b>팀 바꾸기</b><input id="atsU" class="minput sm2" placeholder="아이디" style="width:110px"><button class="btn sm" id="atsM" style="background:#dc2626;color:#fff">${tmk('magma')}마그마단으로</button><button class="btn sm" id="atsA" style="background:#2563eb;color:#fff">${tmk('aqua')}아쿠아단으로</button></div>
+    <div class="arow" style="font-size:11px"><label><input type="checkbox" id="atsR"> 승점 0으로 초기화 (안 하면 승점을 들고 이동)</label><span id="atsRes"></span></div></div>
   <div class="amail"><div class="arow"><b>의심 기록</b><button class="btn sm b2" id="flLoad">불러오기</button><span style="font-size:11px;opacity:.7">복제 계정 초기화 · 재화 급증 · 가입 제한 · 같은 세이브 계정 묶음</span></div><div id="flList"></div></div>
   <div class="amail"><div class="arow"><b>보낸 우편</b><button class="btn sm b2" id="bcLoad">불러오기</button><span style="font-size:11px;opacity:.7">삭제: 우편함에서 지우기만 해요 (이미 받은 건 그대로) · 회수: 안 받은 우편은 지우고, 받은 사람에게선 받은 만큼 가져가요 (쓴 아이템은 상점가만큼 재화로)</span></div><div id="bcList"></div></div>
   <div class="arow" style="margin:6px 0"><label style="font-size:11px"><input type="checkbox" id="adkAll"> 전체 선택</label><button class="btn sm" id="adBan" style="background:#dc2626;color:#fff" disabled>선택 정지</button><button class="btn sm b2" id="adUnban" disabled>선택 정지 해제</button><button class="btn sm b2" id="adSlot" disabled>선택 슬롯 해제</button><span id="adkN" style="font-size:11px"></span></div>
@@ -6108,6 +6122,9 @@ async function adminPanel(target){
   $('#atpGo').onclick=async()=>{const u=$('#atpU').value.trim(),n=parseInt($('#atpN').value)||0;if(!u||!n)return;$('#atpRes').textContent='...';
     const r=await rpc('pb_admin_team_pts',{p_token:ACC.token,p_user:u,p_pts:n}).catch(()=>null);
     $('#atpRes').textContent=r&&r.ok?`${TNM[r.team]} ${u} → 승점 ${r.pts}`:(r&&r.err==='noteam'?'팀에 없는 아이디예요':'실패');if(r&&r.ok){teamT=0;teamPoll(true);}};
+  [['#atsM','magma'],['#atsA','aqua']].forEach(([id,t])=>$(id).onclick=async()=>{const u=$('#atsU').value.trim();if(!u)return;const b=$(id);if(!b.dataset.ok){b.dataset.ok=1;const o=b.innerHTML;b.textContent='정말?';setTimeout(()=>{delete b.dataset.ok;b.innerHTML=o;},2500);return;}
+    $('#atsRes').textContent='...';const r=await rpc('pb_admin_team_set',{p_token:ACC.token,p_user:u,p_team:t,p_reset:$('#atsR').checked}).catch(()=>null);
+    $('#atsRes').innerHTML=r&&r.ok?` ${esc(u)}: ${r.from?TNM[r.from]+' → ':''}${TNM[r.team]} (승점 ${r.pts})`:({no_user:' 없는 아이디예요',not_admin:' 관리자만 가능'}[r&&r.err]||' 실패');if(r&&r.ok){teamT=0;teamPoll(true);}});
   const ALTS=['jdsup','aquajun'];
   const aolDraw=async()=>{const m=await rpc('pb_admin_online_list',{p_token:ACC.token,p_users:ALTS}).catch(()=>null)||{};
     $('#aolList').innerHTML=ALTS.map(u=>`<div class="arow"><span style="width:80px;font-size:11px">${u}</span>${[['on','켜짐'],['off','꺼짐'],['auto','자동']].map(([k,n])=>`<button class="btn sm${(m[u]||'auto')===k?'':' b2'}" data-aol="${u}|${k}">${n}</button>`).join('')}</div>`).join('');
