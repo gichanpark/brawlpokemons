@@ -690,7 +690,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.9';
+const VER='2.0.10';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1077,7 +1077,7 @@ const CH=[
  {k:'groudon',id:383,nm:'그란돈',tteam:'magma',rew:1,fnm:'그란돈',role:'크로마틱 · 탱커 · 마그마',el:'ground',gr:'cr',col:'#dc2626',hp:6800,spd:.9,rl:1.25,charge:2600,
   atk:{nm:'단애의칼',ds:'내 주변을 원형으로 베어냄 · 그 자리 타일이 4초간 마그마로 (적이 밟으면 아픔 · 우리 팀은 받는 피해 -15%)',ty:'nova',boom:'quake',el:'ground',aoe:2.3,range:2.3,dmg:1000,tile:{k:'magma',t:4,dps:400},col:'#ea580c'},
   sup:{nm:'원시회귀',ds:'원시그란돈으로 12초간 변신 + 넓게 마그마 · 원시 동안 아군 땅·불꽃·격투·바위 포켓몬 공격력 +20%, 빨라짐',ty:'nova',boom:'fire',el:'ground',aoe:3.5,dmg:1600,tile:{k:'magma',t:8,dps:400},primal:12,col:'#f97316'}},
- {k:'kyogre',id:382,nm:'가이오가',tteam:'aqua',rew:1,fnm:'가이오가',role:'크로마틱 · 탱커 · 심해',el:'water',gr:'cr',col:'#2563eb',hp:6500,spd:.95,rl:1.25,charge:2600,
+ {k:'kyogre',id:382,nm:'가이오가',swim:1,tteam:'aqua',rew:1,fnm:'가이오가',role:'크로마틱 · 탱커 · 심해',el:'water',gr:'cr',col:'#2563eb',hp:6500,spd:.95,rl:1.25,charge:2600,
   atk:{nm:'근원의파동',ds:'내 주변을 원형으로 휩쓰는 파동 · 그 자리 타일이 4초간 심해로 (적이 밟으면 느려짐 · 우리 팀은 빨라짐)',ty:'nova',boom:'splash',el:'water',aoe:2.3,range:2.3,dmg:950,tile:{k:'deep',t:4,slow:.55},col:'#3b82f6'},
   sup:{nm:'원시회귀',ds:'원시가이오가로 12초간 변신 + 넓게 심해 · 원시 동안 아군 물·얼음·풀·페어리 포켓몬 공격력 +20%, 빨라짐',ty:'nova',boom:'splash',el:'water',aoe:3.5,dmg:1500,tile:{k:'deep',t:8,slow:.55},primal:12,col:'#60a5fa'}},
  {k:'megacharx',id:'megacharx',nm:'메가리자몽X',tteam:'magma',rew:1,role:'크로마틱 · 푸른 화염 근접',el:'fire',gr:'cr',col:'#1e3a8a',hp:5400,spd:1.08,rl:1.0,charge:2500,
@@ -2092,18 +2092,21 @@ function tileCells(z,f){const m=G.map,x0=Math.floor((z.x-z.r)/T),x1=Math.floor((
   for(let y=Math.max(1,y0);y<=Math.min(m.R-2,y1);y++)for(let x=Math.max(1,x0);x<=Math.min(m.C-2,x1);x++)if(Math.hypot((x+.5)*T-z.x,(y+.5)*T-z.y)<=z.r+1)f(y*m.C+x);}
 function tileClear(z){const m=G.map;z.bush=z.bush||[];let ch=0;
   tileCells(z,i=>{if(m.g[i]===2){z.bush.push(i);m.g[i]=0;ev('W',i);bushFx(i);ch=1;}
+    else if(m.g[i]===3&&z.kind==='magma'){(z.water=z.water||[]).push(i);m.g[i]=0;ev('T',i,0);parts((i%m.C+.5)*T,((i/m.C|0)+.5)*T,8,'#e0f2fe',140,.5,5);ch=1;}
     else if(m.g[i]===1){z.tree=z.tree||[];z.tree.push(i);ev('W',i);m.g[i]=0;parts((i%m.C+.5)*T,((i/m.C|0)+.5)*T,10,'#3f6212',200,.6,6);ch=1;}});
   if(ch)G.fields.clear();}
 function tileExpire(z){const m=G.map;let ch=0;
   const cover=i=>{const cx=(i%m.C+.5)*T,cy=((i/m.C|0)+.5)*T;return G.zones.find(q=>q!==z&&TILEK[q.kind]&&q.t>0&&Math.hypot(cx-q.x,cy-q.y)<=q.r+1);};
   for(const i of z.bush||[]){const o=cover(i);if(o){(o.bush=o.bush||[]).push(i);continue;}if(m.g[i]===0){m.g[i]=2;ev('G',i,0);bushFx(i,1);ch=1;}}
   for(const i of z.tree||[]){const o=cover(i);if(o){(o.tree=o.tree||[]).push(i);continue;}(G.treePend=G.treePend||[]).push(i);}
-  z.bush=[];z.tree=[];if(ch)G.fields.clear();treeGrow();}
+  for(const i of z.water||[]){const o=cover(i);if(o&&o.kind==='magma'){(o.water=o.water||[]).push(i);continue;}(G.treePend=G.treePend||[]).push(-1-i);}
+  z.bush=[];z.tree=[];z.water=[];if(ch)G.fields.clear();treeGrow();}
 /* 나무 다시 자라기: 그 칸에 누가 서 있으면 비킬 때까지 기다림 */
 function treeGrow(){const L=G.treePend;if(!L||!L.length)return;const m=G.map;let ch=0;
-  G.treePend=L.filter(i=>{if(m.g[i]!==0)return false;const x0=(i%m.C)*T,y0=(i/m.C|0)*T;
+  G.treePend=L.filter(j=>{const wat=j<0,i=wat?-1-j:j;if(m.g[i]!==0)return false;const x0=(i%m.C)*T,y0=(i/m.C|0)*T;
     if(G.ents.some(e=>e.alive&&e.x+e.r>x0&&e.x-e.r<x0+T&&e.y+e.r>y0&&e.y-e.r<y0+T))return true;
     if(G.zones.some(q=>TILEK[q.kind]&&q.t>0&&Math.hypot(x0+T/2-q.x,y0+T/2-q.y)<=q.r+1))return true;
+    if(wat){m.g[i]=3;ev('T',i,3);parts(x0+T/2,y0+T/2,8,'#7dd3fc',100,.5,5);ch=1;return false;}
     m.g[i]=1;if(m.rub)m.rub[i]=0;ev('G',i,1);parts(x0+T/2,y0+T/2,8,'#4d7c0f',100,.5,5);ch=1;return false;});
   if(ch)G.fields.clear();}
 function tileZone(e,x,y,r,tl){if(!tl)return;const cx=(Math.floor(x/T)+.5)*T,cy=(Math.floor(y/T)+.5)*T;addZone(cx,cy,r,tl.t,e.team,e,0,0,tl.k);const z=G.zones[G.zones.length-1];z.dps=tl.dps||0;z.slow=tl.slow||0;tileClear(z);
@@ -4211,6 +4214,7 @@ function onSnap(s){
 }
 function applyEv(v){
   try{switch(v[0]){
+    case 'T':{const m=G.map;m.g[v[1]]=v[2];G.fields.clear();break;}
     case 'G':{const m=G.map;if(m.g[v[1]]===0){m.g[v[1]]=v[2]?1:2;G.fields.clear();if(v[2]){if(m.rub)m.rub[v[1]]=0;parts((v[1]%m.C+.5)*T,((v[1]/m.C|0)+.5)*T,8,'#4d7c0f',100,.5,5);}else bushFx(v[1],1);}break;}
     case 'B':boomFx(SPECS[v[1]],v[2],v[3],v[4],v[5]);break;
     case 'H':hitFx(SPECS[v[1]],v[2],v[3],v[4]);break;
@@ -4404,7 +4408,7 @@ const TRG={
  megacharx:{t:['단단한발톱','2칸 안의 적에게 주는 피해 +20%'],g:['용의춤','4초간 빨라지고 공격력 +20%']},
  ashgreninja:{t:['유대변화','평소엔 개굴닌자 모습 · 적을 쓰러뜨리면 지우개굴닌자로 폼체인지 (8초간 물수리검 3연발 + 피해 +25%)'],g:['그림자분신','바라보는 쪽으로 3칸 순간이동']},
  groudon:{t:['가뭄','내 마그마 위에 있으면 받는 피해 -15% (원시 상태면 -25%)'],g:['대지의힘','앞쪽 5칸 지점이 터지며 피해 + 그 자리가 5초간 마그마로']},
- kyogre:{t:['잔비','내 심해 위에 있으면 1초마다 최대 체력 3% 회복 (원시 상태면 5%)'],g:['물의파동','앞쪽 5칸 지점이 터지며 피해 + 그 자리가 5초간 심해로']},
+ kyogre:{t:['잔비','내 심해 위에 있으면 1초마다 최대 체력 3% 회복 (원시 상태면 5%) · 물 위도 지나갈 수 있음'],g:['물의파동','앞쪽 5칸 지점이 터지며 피해 + 그 자리가 5초간 심해로']},
  solgaleo:{t:['메탈프로텍트','둔화·방어 하락·공격 하락·혼란에 걸리지 않음'],g:['아침햇살','체력 30% 회복 + 주변 4칸 아군 15% 회복']},
  eternatus:{t:['프레셔','4칸 안의 적은 장전 속도 -35%'],g:['무한존','4.5칸 안 아군(나 포함)의 탄환을 즉시 가득 채우고 필살기 게이지 +15%']},
  enamorus:{t:['사랑의 힘','헤롱헤롱 상태의 적에게 주는 피해 +20% · 헤롱헤롱 상태인 적은 공격의 30%가 실패함 · 필살기 봄의폭풍을 쓰면 영물폼이 됨 (쓰러지면 화신폼으로)'],g:['천사의키스','4.5칸 안 가장 가까운 적에게 키스 · 2.5초 헤롱헤롱 + 최대 체력 12% 흡수']},
