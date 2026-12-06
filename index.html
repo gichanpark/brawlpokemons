@@ -690,7 +690,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.13';
+const VER='2.0.14';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1093,8 +1093,8 @@ const CH=[
   atk:{nm:'E8YS92RM',ds:'적을 끝까지 쫓아가는 염동 유도탄 4발을 간격을 두고 발사 (강한 유도·목표 고정)',ty:'shot',fx:'psyorb',el:'psychic',burst:4,gap:.18,range:8,speed:14,dmg:440,r:11,home:5.5,homeT:16,col:'#c084fc'},
   sup:{nm:'JOF511JAJ32TA',ds:'주변으로 강력한 강철 충격파 · 맞은 적은 기절 + 4초간 취약(받는 피해 증가)',ty:'nova',boom:'quake',el:'steel',aoe:3.6,dmg:2300,stun:1.3,vulnC:{c:1,t:4},col:'#94a3b8'}},
  {k:'gtinkaton',id:'gtinkaton',base:'tinkaton',nm:'황금 망치 두드리짱',role:'크로마틱 · 황금 망치',el:'fairy',gr:'cr',col:'#facc15',hp:6000,spd:.95,rl:1.2,amax:1,charge:2500,
-  atk:{nm:'넘버원 거대해머',ds:'망치를 들어 올렸다가 앞쪽을 넓은 부채꼴로 내리찍기 · 맞은 적은 잠깐 기절하고 필살기 게이지 15%를 잃음 · 막강하지만 탄환 1칸',ty:'shot',el:'fairy',art:'hammer',swing:2.1,windup:.3,range:3.1,speed:16,dmg:1600,r:18,stun:.45,scLose:.15,col:'#facc15'},
-  sup:{nm:'초거대강철해머',ds:'3초 동안 망치를 크게 빙빙 돌림 (움직일 수 있음) · 처음 맞으면 큰 피해 · 맞은 적은 망치에 박혀 같이 돌며 계속 피해를 받다가 끝나면 날아감',ty:'spin',fx:'impact',el:'steel',dur:3,range:2.8,dmg:1400,dps:500,col:'#fde047'}},
+  atk:{nm:'넘버원 거대해머',ds:'망치를 들어 올렸다가 앞쪽을 넓은 부채꼴로 내리찍기 · 맞은 적은 잠깐 기절하고 필살기 게이지 15%를 잃음 · 벽 파괴 · 막강하지만 탄환 1칸',ty:'shot',el:'fairy',art:'hammer',brk:1,swing:2.1,windup:.3,range:3.1,speed:16,dmg:1600,r:18,stun:.45,scLose:.15,col:'#facc15'},
+  sup:{nm:'초거대강철해머',ds:'3초 동안 망치를 크게 빙빙 돌림 (움직일 수 있음) · 처음 맞으면 큰 피해 · 맞은 적은 망치에 박혀 같이 돌며 계속 피해를 받다가 끝나면 날아감 · 망치에 닿은 벽 파괴',ty:'spin',fx:'impact',el:'steel',dur:3,brk:1,range:2.8,dmg:1400,dps:500,col:'#fde047'}},
  {k:'scorvi',id:'scorvi',base:'corviknight',nm:'은빛 갑주 아머까오',role:'크로마틱 · 은빛 갑옷',el:'steel',gr:'cr',col:'#cbd5e1',hp:6000,spd:1.0,rl:1.15,charge:2500,
   atk:{nm:'은빛 브레이브버드',ds:'넓은 몸통으로 꿰뚫으며 돌진 (벽 위로도 날아감) · 맞은 적 기절 · 쓸 때마다 체력 5% 감소',ty:'dash',fx:'rage',el:'flying',range:4.5,speed:26,dmg:1100,kb:.3,stun:.4,hr:26,over:1,selfCost:.05,col:'#f1f5f9'},
   sup:{nm:'실버헤드',ds:'앞쪽 넓고 짧은 부채꼴로 박치기 · 아주 강력 · 맞은 적 움찔',ty:'shot',el:'steel',art:'bump',swing:2.4,range:2.4,speed:16,dmg:2800,r:18,flinch:1,kb:.6,col:'#e2e8f0'}},
@@ -1852,7 +1852,7 @@ function spawnShots(e,s,ang,d,sup){
   if(s.swing&&(s.art==='hammer'||s.art==='bump')){const D=s.range*T*(s.art==='bump'?.55:.75),ix=e.x+Math.cos(ang)*D,iy=e.y+Math.sin(ang)*D;P_({ring:1,x:ix,y:iy,rad:s.range*T*.6,col:s.col,t:.35});P_({ring:1,x:ix,y:iy,rad:s.range*T*.35,col:'#fff',t:.25});spark(ix,iy-20,[s.col,'#fff','#313131'],14,220,.4,6,{sh:'plus'});if(e===P)G.shake=Math.max(G.shake,s.art==='bump'?.25:.18);}
   if(s.swing){const dir=(e.swDir=-(e.swDir||1));const AS=s.tri?[ang,ang+2.0944,ang-2.0944]:[ang],hs=new Set();for(const ang of AS){swingFx(e,s,ang,dir);ev('W2',s._id,e.nid,Math.round(ang*100),dir);const R0=s.range*T;
     for(const o of G.ents){if(!o.alive||!enemyOf(e,o)||hs.has(o))continue;const dx=o.x-e.x,dy=o.y-e.y,dd=Math.hypot(dx,dy);if(dd>R0+o.r)continue;let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(dd>o.r&&Math.abs(da)>s.swing/2+o.r/Math.max(dd,1))continue;hs.add(o);hitEff(e,o,s,s.dmg,sup,dx,dy);}
-    {const m=G.map,cx=Math.floor(e.x/T),cy=Math.floor(e.y/T),n=Math.ceil(s.range)+1;for(let ty=cy-n;ty<=cy+n;ty++)for(let tx=cx-n;tx<=cx+n;tx++){if(tx<0||ty<0||tx>=m.C||ty>=m.R)continue;const i=ty*m.C+tx;if(m.g[i]!==4)continue;const dx=(tx+.5)*T-e.x,dy=(ty+.5)*T-e.y,dd=Math.hypot(dx,dy);if(dd>R0+T*.45)continue;let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(dd>T*.7&&Math.abs(da)>s.swing/2+(T*.45)/dd)continue;hitBox(i,s.dmg,sup?null:e);}}}return;}
+    {const m=G.map,cx=Math.floor(e.x/T),cy=Math.floor(e.y/T),n=Math.ceil(s.range)+1;for(let ty=cy-n;ty<=cy+n;ty++)for(let tx=cx-n;tx<=cx+n;tx++){if(tx<0||ty<0||tx>=m.C||ty>=m.R)continue;const i=ty*m.C+tx,gv=m.g[i],wb=s.brk&&(gv===1||gv===2);if(gv!==4&&!wb)continue;const dx=(tx+.5)*T-e.x,dy=(ty+.5)*T-e.y,dd=Math.hypot(dx,dy);if(dd>R0+T*.45)continue;let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(dd>T*.7&&Math.abs(da)>s.swing/2+(T*.45)/dd)continue;if(wb)breakTile(tx,ty);else hitBox(i,s.dmg,sup?null:e);}}}return;}
   if(s.soul){const L=e.souls&&e.souls.length?e.souls:[e.ch.k];{const a=ang+(Math.random()-.5)*.06;e.soulI=((e.soulI??-1)+1)%L.length;
     G.projs.push({x:e.x+Math.cos(a)*e.r*.7,y:e.y+Math.sin(a)*e.r*.7,vx:Math.cos(a)*s.speed*T,vy:Math.sin(a)*s.speed*T,tr:0,maxD:s.range*T,r:s.r,o:e,team:e.team,s,sup,hit:new Set(),chain:0,rot:0,sk:L[e.soulI]});}return;}
   const cnt=s.count||1;
@@ -4605,7 +4605,7 @@ function reloadMul(e){
 /* 크로마틱 챔피언 3종: 회전 망치(spin)·구르기(roll)·표시 플래그 */
 function champTick(e,dt){
   if(e.hamBy&&(!e.hamBy.alive||!(e.hamBy.spinT>0)))e.hamBy=null;
-  if(e.spinT>0){const s=e.spinS||e.ch.sup,R=s.range*T,a=G.t*7,hx=e.x+Math.cos(a)*R,hy=e.y+Math.sin(a)*R,stl=CHAMP(e.ch.k)?1.1:1;e.spinT-=dt;e.spinB=e.spinB||new Set();boxTouch(hx,hy,T*.9,e.spinB,s.dmg,null);if(e.spinT<=dt)e.spinB=null;
+  if(e.spinT>0){const s=e.spinS||e.ch.sup,R=s.range*T,a=G.t*7,hx=e.x+Math.cos(a)*R,hy=e.y+Math.sin(a)*R,stl=CHAMP(e.ch.k)?1.1:1;e.spinT-=dt;e.spinB=e.spinB||new Set();boxTouch(hx,hy,T*.9,e.spinB,s.dmg,null);if(s.brk)for(const k of [.4,.7,1])breakTile(Math.floor((e.x+Math.cos(a)*R*k)/T),Math.floor((e.y+Math.sin(a)*R*k)/T));if(e.spinT<=dt)e.spinB=null;
     for(const o of G.ents){if(!o.alive||o.safe||!enemyOf(e,o))continue;
       if(!e.spinHit.has(o)&&(Math.hypot(o.x-hx,o.y-hy)<o.r+T*.9||Math.hypot(o.x-e.x,o.y-e.y)<o.r+T*.8)){e.spinHit.add(o);sfx('hit',o.x,o.y);hitEff(e,o,s,s.dmg,true,o.x-e.x,o.y-e.y);
         if(o.alive&&!immune(o)&&!(o.ngT>0)){o.hamBy=e;o.hamR=R*.85;o.hamA=a+(Math.random()-.5)*.3;addText(o.x,o.y-110,'망치에 박혔다!','#fde047');}}
