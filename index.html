@@ -131,6 +131,8 @@ h1{margin:4px 0 0;font-size:44px;font-weight:400;color:#fde047;text-shadow:3px 0
 .tm-me.magma{box-shadow:inset 3px 0 0 #e3262e}.tm-me.aqua{box-shadow:inset 3px 0 0 #4cb3ea}
 .tm-me img{height:16px;image-rendering:pixelated}
 .tm-cv{width:100%;image-rendering:pixelated;border:2px solid #111;background:#120e22}
+#tmBoxM{overflow-y:auto;max-height:calc(75vh - 8px);padding-right:2px}#tmBoxM>*{flex:none}#tmBoxM .tm-cv{height:min(150px,24vh)}
+@media (max-height:520px){.tm-cv{height:min(120px,22vh)}.tm-box{overflow-y:auto}.tm-box>*{flex:none}}
 .tm-note{font-size:10px;color:#fdba74;line-height:1.35}
 .tm-cols{display:flex;gap:8px;max-height:60vh;min-width:min(560px,86vw)}.tm-col{flex:1;min-width:0;display:flex;flex-direction:column;border:2px solid #111;background:#1a1530}
 .tm-col.magma{box-shadow:inset 0 3px 0 #e3262e}.tm-col.aqua{box-shadow:inset 0 3px 0 #4cb3ea}
@@ -690,7 +692,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.14';
+const VER='2.0.15';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1093,8 +1095,8 @@ const CH=[
   atk:{nm:'E8YS92RM',ds:'적을 끝까지 쫓아가는 염동 유도탄 4발을 간격을 두고 발사 (강한 유도·목표 고정)',ty:'shot',fx:'psyorb',el:'psychic',burst:4,gap:.18,range:8,speed:14,dmg:440,r:11,home:5.5,homeT:16,col:'#c084fc'},
   sup:{nm:'JOF511JAJ32TA',ds:'주변으로 강력한 강철 충격파 · 맞은 적은 기절 + 4초간 취약(받는 피해 증가)',ty:'nova',boom:'quake',el:'steel',aoe:3.6,dmg:2300,stun:1.3,vulnC:{c:1,t:4},col:'#94a3b8'}},
  {k:'gtinkaton',id:'gtinkaton',base:'tinkaton',nm:'황금 망치 두드리짱',role:'크로마틱 · 황금 망치',el:'fairy',gr:'cr',col:'#facc15',hp:6000,spd:.95,rl:1.2,amax:1,charge:2500,
-  atk:{nm:'넘버원 거대해머',ds:'망치를 들어 올렸다가 앞쪽을 넓은 부채꼴로 내리찍기 · 맞은 적은 잠깐 기절하고 필살기 게이지 15%를 잃음 · 벽 파괴 · 막강하지만 탄환 1칸',ty:'shot',el:'fairy',art:'hammer',brk:1,swing:2.1,windup:.3,range:3.1,speed:16,dmg:1600,r:18,stun:.45,scLose:.15,col:'#facc15'},
-  sup:{nm:'초거대강철해머',ds:'3초 동안 망치를 크게 빙빙 돌림 (움직일 수 있음) · 처음 맞으면 큰 피해 · 맞은 적은 망치에 박혀 같이 돌며 계속 피해를 받다가 끝나면 날아감 · 망치에 닿은 벽 파괴',ty:'spin',fx:'impact',el:'steel',dur:3,brk:1,range:2.8,dmg:1400,dps:500,col:'#fde047'}},
+  atk:{nm:'넘버원 거대해머',ds:'망치를 들어 올렸다가 앞쪽을 넓은 부채꼴로 내리찍기 · 맞은 적은 잠깐 기절하고 필살기 게이지 15%를 잃음 · 벽 파괴 · 막강하지만 탄환 1칸',ty:'shot',el:'fairy',art:'hammer',brk:1,swing:2.4,windup:.3,range:3.8,speed:16,dmg:1600,r:18,stun:.45,scLose:.15,col:'#facc15'},
+  sup:{nm:'초거대강철해머',ds:'3초 동안 망치를 크게 빙빙 돌림 (움직일 수 있음) · 처음 맞으면 큰 피해 · 맞은 적은 망치에 박혀 같이 돌며 계속 피해를 받다가 끝나면 날아감 · 망치에 닿은 벽 파괴',ty:'spin',fx:'impact',el:'steel',dur:3,brk:1,range:3.4,dmg:1400,dps:500,col:'#fde047'}},
  {k:'scorvi',id:'scorvi',base:'corviknight',nm:'은빛 갑주 아머까오',role:'크로마틱 · 은빛 갑옷',el:'steel',gr:'cr',col:'#cbd5e1',hp:6000,spd:1.0,rl:1.15,charge:2500,
   atk:{nm:'은빛 브레이브버드',ds:'넓은 몸통으로 꿰뚫으며 돌진 (벽 위로도 날아감) · 맞은 적 기절 · 쓸 때마다 체력 5% 감소',ty:'dash',fx:'rage',el:'flying',range:4.5,speed:26,dmg:1100,kb:.3,stun:.4,hr:26,over:1,selfCost:.05,col:'#f1f5f9'},
   sup:{nm:'실버헤드',ds:'앞쪽 넓고 짧은 부채꼴로 박치기 · 아주 강력 · 맞은 적 움찔',ty:'shot',el:'steel',art:'bump',swing:2.4,range:2.4,speed:16,dmg:2800,r:18,flinch:1,kb:.6,col:'#e2e8f0'}},
@@ -3716,7 +3718,7 @@ function showVS(R){
 $('#bPlay').onclick=()=>startMatch();
 $('#bShop').onclick=()=>openShop();
 $('#bTrain').onclick=()=>{const m=SAVE.mode;SAVE.mode='train';startGame(pickRoster());SAVE.mode=m;};
-document.body.appendChild($('#shOv'));$('#bRankMini').onclick=()=>{if(teamShow())return openTeam();sfx('ui');modal(`<div class="lb-rank" style="position:static;display:flex;width:auto;min-width:300px;max-height:60vh">${$('#lbRank').innerHTML}</div><div class="mrow"><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);document.querySelectorAll('.mbox .rk').forEach(el=>el.onclick=()=>{if(el.dataset.u){sfx('ui');openPlayer(el.dataset.u);}});};$('#bMail').onclick=()=>openMail();$('#bInv').onclick=()=>{sfx('ui');openInv();};$('#bNotice').onclick=()=>openNotice();$('#lbVer').textContent='v'+VER;
+document.body.appendChild($('#shOv'));$('#bRankMini').onclick=()=>{if(teamShow())return openTeam();openRankM();};$('#bMail').onclick=()=>openMail();$('#bInv').onclick=()=>{sfx('ui');openInv();};$('#bNotice').onclick=()=>openNotice();$('#lbVer').textContent='v'+VER;
 document.querySelectorAll('img[data-ico]').forEach(im=>im.src=ICO[im.dataset.ico]);
 $('#bMulti').onclick=()=>{
   modal(`<h2>친구랑 멀티</h2><b style="color:#fde047;font-size:11px">3대3 멀티 · 젬 그랩 / 바운티 / 하이스트 / 조롤 볼</b><div style="font-size:11px;opacity:.85;margin-bottom:10px">최대 6명 (3대3) · 빈 자리는 봇이 채워요 · 방장이 종목을 고르고 게임을 진행해요</div>
@@ -5792,7 +5794,9 @@ function teamPanel(){const rk=$('#lbRank');if(!rk)return;const on=teamShow();rk.
   const mb=$('#bRankMini');if(mb)mb.textContent=on?'⚔ 팀 대결':'🏆 랭킹';
   if(!on)return;const box=$('#tmBox');if(!box||teamRk)return;box.innerHTML=teamHTML();teamChart($('#tmCv'));
   const b=$('#tmRkBtn');if(b)b.onclick=()=>{sfx('ui');teamRk=true;teamPanel();loadRank(true);};const mb2=$('#tmMemBtn');if(mb2)mb2.onclick=openTeamMembers;}
-function openTeam(){sfx('ui');modal(`<div class="lb-rank tmode" style="position:static;display:flex;width:auto;min-width:280px;max-height:75vh"><div class="tm-box" id="tmBoxM" style="display:flex">${teamHTML()}</div></div><div class="mrow"><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);
+function openRankM(){sfx('ui');modal(`<div class="lb-rank" style="position:static;display:flex;width:auto;min-width:300px;max-height:60vh">${$('#lbRank').innerHTML}</div><div class="mrow">${teamShow()?'<button class="btn sm" id="rkToTeam">팀 대결 보기</button>':''}<button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);
+  document.querySelectorAll('.mbox .rk').forEach(el=>el.onclick=()=>{if(el.dataset.u){sfx('ui');openPlayer(el.dataset.u);}});document.querySelectorAll('.mbox #rkTmBack,.mbox .tm-box').forEach(el=>el.remove());const tb=$('#rkToTeam');if(tb)tb.onclick=openTeam;}
+function openTeam(){sfx('ui');modal(`<div class="lb-rank tmode" style="position:static;display:flex;width:auto;min-width:280px;max-height:75vh"><div class="tm-box" id="tmBoxM" style="display:flex">${teamHTML()}</div></div><div class="mrow"><button class="btn sm" id="tmToRank">트로피 랭킹</button><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`);$('#tmToRank').onclick=openRankM;
   const cv=document.querySelector('#tmBoxM .tm-cv');teamChart(cv);const b=document.querySelector('#tmBoxM #tmRkBtn');if(b)b.style.display='none';const mb2=document.querySelector('#tmBoxM #tmMemBtn');if(mb2)mb2.onclick=openTeamMembers;}
 async function openTeamMembers(){sfx('ui');modal(`<h2>마그마단 · 아쿠아단 단원</h2><div style="font-size:11px">불러오는 중...</div>`);
   let r;try{r=await rpc('pb_team_members',{});}catch(e){}
