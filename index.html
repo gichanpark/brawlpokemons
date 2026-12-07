@@ -692,7 +692,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.15';
+const VER='2.0.16';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -1194,7 +1194,7 @@ const tmpLeft=k=>{const ms=(SAVE.tmp&&SAVE.tmp[k]||0)-Date.now();if(ms<=0)return
 const UNLOCK_GEM={r:400,s:800,e:1600,m:2800,l:5000};
 function unlockPk(k){if(!SAVE.own)SAVE.own=[];if(!SAVE.own.includes(k)){const wasTmp=isTmp(k);SAVE.own.push(k);if(SAVE.lv&&!wasTmp)delete SAVE.lv[k];if(SAVE.tmp)delete SAVE.tmp[k];}}
 /* 팀 전용 포켓몬: 딩루=마그마단, 파오젠=아쿠아단 단원만 상자·스카우트·추출·선택권으로 얻음 */
-const tlock=c=>{if(c.rew)return true;if(!c.tteam)return false;try{return TEAM.team!==c.tteam;}catch(e){return true;}};
+const tlock=c=>{if(c.rew)return true;if(!c.tteam)return false;try{return (TEAM.tk===ACC.token?TEAM.team:null)!==c.tteam;}catch(e){return true;}};
 function dropNew(ch){if(Math.random()>=ch)return null;const pool=CH.filter(c=>!ownP(c.k)&&!LTD(c.gr)&&!c.paid&&!tlock(c));if(!pool.length)return null;const w={r:40,s:30,e:18,m:9,l:3};let tot=pool.reduce((a,c)=>a+w[c.gr],0),x=Math.random()*tot;for(const c of pool){x-=w[c.gr];if(x<=0){unlockPk(c.k);return c;}}return null;}
 
 /* ---------- 메뉴 ---------- */
@@ -5650,7 +5650,7 @@ const DEF_SAVE=()=>({sel:'pikachu',mode:'gem',tro:{},coins:0,gems:0,lv:{},road:0
 /* 관리자(outislove)는 로그인할 때마다 게임에 있는 포켓몬·이로치·테마 스킨·프레임을 전부 받음 → 새로 만든 것도 자동으로 들어감 */
 function adminAll(){const U=(a,b)=>[...new Set([...(a||[]),...b])];SAVE.own=U(SAVE.own,CH.map(c=>c.k));SAVE.shy=U(SAVE.shy,Object.keys(SPRS));
   SAVE.skn=U(SAVE.skn,Object.keys(THEMES).flatMap(k=>THEMES[k].map(t=>k+'_'+t.id)));SAVE.frOwn=U(SAVE.frOwn,FRAMES.map(f=>f.id));}
-function applyAccount(r,carry,nick){
+function applyAccount(r,carry,nick){setTimeout(teamReset,0);
   ACC.user=r.user;ACC.token=r.token;ACC.admin=!!r.admin;
   try{localStorage.setItem('pb_token',r.token);}catch(e){}
   let sv=r.save&&Object.keys(r.save).length?r.save:null;const loc=SAVE;
@@ -5685,7 +5685,7 @@ async function afterLoad(){
   if(tk){try{const r=await rpc('pb_session',{p_token:tk});if(r.ok){applyAccount(r);return;}}catch(e){}}
   showScr('login');
 }
-async function logout(){try{if(ACC.token)await rpc('pb_logout',{p_token:ACC.token});}catch(e){}
+async function logout(){setTimeout(teamReset,0);try{if(ACC.token)await rpc('pb_logout',{p_token:ACC.token});}catch(e){}
   ACC.user=ACC.token=null;ACC.admin=false;try{localStorage.removeItem('pb_token');}catch(e){}SAVE=DEF_SAVE();saveLocal();closeModal();showScr('login');}
 $('#lgIn').onclick=()=>doAuth('in');$('#lgUp').onclick=()=>doAuth('up');
 $('#lgPw').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth($('#lgNick').style.display==='none'?'in':'up');});
@@ -5754,10 +5754,11 @@ const TNM={magma:'마그마단',aqua:'아쿠아단'};
 let TEAM={team:null,my:0,s:{magma:0,aqua:0},n:{magma:0,aqua:0},h:[],done:null},teamT=0,teamRk=false;
 const teamLive=()=>{const t=srvNow();return t>=TEAMEV.start&&t<TEAMEV.end;};
 const teamShow=()=>{const t=srvNow();return t>=TEAMEV.start-12*3600e3&&t<TEAMEV.show;};
-const myTT=()=>teamLive()&&!ACC.admin&&ACC.token?TEAM.team:null;
+const myTT=()=>teamLive()&&!ACC.admin&&ACC.token&&TEAM.tk===ACC.token?TEAM.team:null;
+function teamReset(){TEAM={team:null,my:0,s:TEAM.s,n:TEAM.n,h:TEAM.h,done:TEAM.done};teamT=0;try{teamPoll(true);}catch(e){}}
 const tmk=(t,cls)=>t&&TMARK[t+'_s']?`<img class="${cls||'tmk'}" src="${TMARK[t+'_s']}" alt="${TNM[t]}">`:'';
 async function teamPoll(force){if(!teamShow())return;if(!force&&Date.now()-teamT<20000)return;teamT=Date.now();
-  try{const r=await rpc('pb_team_me',{p_token:ACC.token||null});if(r&&r.s){const was=TEAM.team;TEAM=r;if(r.start)TEAMEV.start=r.start;if(r.end)TEAMEV.end=r.end;if(r.judge)TEAMEV.judge=r.judge;
+  const tk=ACC.token||null;try{const r=await rpc('pb_team_me',{p_token:tk});if(r&&r.s&&(ACC.token||null)===tk){const was=TEAM.tk===tk?TEAM.team:null;r.tk=tk;TEAM=r;if(r.start)TEAMEV.start=r.start;if(r.end)TEAMEV.end=r.end;if(r.judge)TEAMEV.judge=r.judge;
     if(!was&&r.team&&ACC.token&&!ACC.admin)toast(`${TNM[r.team]}에 배정됐어요! 이기면 승점 +5`);}}catch(e){}
   teamPanel();}
 function teamHTML(){const t=srvNow(),s=TEAM.s||{magma:0,aqua:0},n=TEAM.n||{magma:0,aqua:0},tot=s.magma+s.aqua,f=tot?s.magma/tot:.5;
@@ -5767,7 +5768,7 @@ function teamHTML(){const t=srvNow(),s=TEAM.s||{magma:0,aqua:0},n=TEAM.n||{magma
   let me='';
   if(ACC.admin)me='<div class="tm-me">관리자 계정은 팀이 없어요</div>';
   else if(!ACC.token)me='<div class="tm-me">로그인하면 팀이 배정돼요</div>';
-  else if(TEAM.team)me=`<div class="tm-me ${TEAM.team}"><img src="${TMARK[TEAM.team]}"><span>나는 <b>${TNM[TEAM.team]}</b> · 내 승점 ${TEAM.my||0}</span></div>`;
+  else if(TEAM.team&&TEAM.tk===ACC.token)me=`<div class="tm-me ${TEAM.team}"><img src="${TMARK[TEAM.team]}"><span>나는 <b>${TNM[TEAM.team]}</b> · 내 승점 ${TEAM.my||0}</span></div>`;
   else if(t<TEAMEV.start)me='<div class="tm-me">시작하면 인원이 적은 팀으로 자동 배정돼요</div>';
   return `<div class="tm-h"><span class="tm-vs"><img src="${TMARK.magma}">VS<img src="${TMARK.aqua}"></span><span>마그마단 vs 아쿠아단</span></div>
   <div class="tm-t">${st}</div>
