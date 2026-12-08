@@ -696,7 +696,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.30';
+const VER='2.0.31';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -4843,10 +4843,10 @@ function hrSpawnUnit(i){const h=HR(),u=h.u[i],c=chOf(u.k),s=G.map.sp[0][0],e=mak
   e.inv=1.2;return e;}
 function hrSetup(R,map){const h=HR();const i=h.u.findIndex(u=>u.h>0);const p=hrSpawnUnit(i);G.ents.push(p);const pen=1+.1*(h.pen||0);h.pen=0;
   R.red.forEach((x,j)=>{const s=map.sp[1][0],e=makeB(x.c,1,s[0]+(j?(j%2?1:-1)*1.6*T:0),s[1],false,x.lv,{g:1,q:'',t:''});
-    if(x.elite){e.bossK=1.3;e.maxHp=Math.round(e.maxHp*2.6);e.dmgMul*=1.2;e.name='엘리트 '+x.c.nm;}
-    if(x.boss){e.boss=1;e.bossK=1.6;e.r=36;e.maxHp=Math.round(9000+x.c.hp*(4+h.a*2.5));e.dmgMul*=1.25+.15*h.a;e.ai.flee=0;e.ai.err=.04;e.ai.react=.14;e.name='차원 보스 '+x.c.nm;G.boss=e;G.addT=22;}
+    if(x.elite){e.bossK=1.3;e.maxHp=Math.round(e.maxHp*2.6);e.dmgMul*=1.2;e.name='이차원 '+x.c.nm;}
+    if(x.boss){e.boss=1;e.bossK=1.6;e.r=36;e.maxHp=Math.round(9000+x.c.hp*(4+h.a*2.5));e.dmgMul*=1.25+.15*h.a;e.ai.flee=0;e.ai.err=.04;e.ai.react=.14;e.name='이차원 '+x.c.nm;G.boss=e;G.addT=22;}
     if(!x.boss){e.maxHp=Math.round(e.maxHp*(1+.25*(h.a-1)));e.dmgMul*=1+.1*(h.a-1);}
-    e.dmgMul*=pen;
+    e.dmgMul*=pen;e.name='이차원 '+x.c.nm;
     if(hrN('curse'))e.hp=Math.round(e.maxHp*Math.pow(.85,hrN('curse')));else e.hp=e.maxHp;
     e.ai&&(e.ai.err=Math.max(e.ai.err||0,x.boss?.04:.1));G.ents.push(e);ring(e.x,e.y,90,'#c084fc');ring(e.x,e.y,60,'#fde047');});
   G.time=999;G.hrT=0;G.intro=3;}
@@ -4855,7 +4855,7 @@ function hrTick(dt){G.hrT+=dt;if(!G.over&&G.hrT>1&&!G.ents.some(x=>x.team!==0&&x
   if(G.hrSwap>0){G.hrSwap-=dt;if(G.hrSwap<=0){const h=HR(),i=h.u.findIndex(u=>u.h>0);if(i>=0){const old=P,n=hrSpawnUnit(i);G.ents=G.ents.filter(x=>x!==old);G.ents.push(n);n.nid=old.nid;P=n;ring(n.x,n.y,70,'#c084fc');addText(n.x,n.y-120,chOf(h.u[i].k).nm+' 출전!','#e9d5ff',1);}}}
   if(hrN('leaf')&&P&&P.alive&&P.hp<P.maxHp)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.015*hrN('leaf')*dt);
   const b=G.boss;if(b&&b.alive){b.reveal=Math.max(b.reveal||0,1);if(!b.enr&&b.hp<b.maxHp*.35){b.enr=1;b.dmgMul*=1.25;b.haste=999;addText(b.x,b.y-150,'분노!','#f87171',1);G.shake=.5;}
-    G.addT-=dt;if(G.addT<=0){G.addT=24;const c=pick(hrPool([b.ch.k])),a=Math.random()*6.28,e=makeB(c,1,b.x+Math.cos(a)*2*T,b.y+Math.sin(a)*2*T,false,Math.max(1,hrLv()-3));e.name=c.nm+' (부하)';e.add=1;G.ents.push(e);ring(e.x,e.y,60,'#c084fc');}}}
+    G.addT-=dt;if(G.addT<=0){G.addT=24;const c=pick(hrPool([b.ch.k])),a=Math.random()*6.28,e=makeB(c,1,b.x+Math.cos(a)*2*T,b.y+Math.sin(a)*2*T,false,Math.max(1,hrLv()-3));e.name='이차원 '+c.nm;e.add=1;G.ents.push(e);ring(e.x,e.y,60,'#c084fc');}}}
 function hrKill(e){const h=HR();
   if(e.team===0){if(e.hrDead)return;e.hrDead=1;const u=h.u[e.hrI];if(u)u.h=0;
     if(hrN('phoenix')&&u){h.r.splice(h.r.indexOf('phoenix'),1);u.h=.5;addText(e.x,e.y-120,'부활의 깃털!','#fde047',1);}
