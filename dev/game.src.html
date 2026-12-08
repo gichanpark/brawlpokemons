@@ -1129,12 +1129,12 @@ const IMGSF={};for(const k in SPRSF){const im=new Image();im.onload=()=>{im.ok=1
 const hasShy=k=>!!SPRS[k]&&(SAVE.shy||[]).includes(k);
 /* 테마 스킨: SKINX['k_id']={spr,por,gmax}, 보유 SAVE.skn=['k_id'], 장착 SAVE.sk[k]='s'(이로치,예전 값 1)|테마id */
 const THEMES={groudon:[{id:'under',nm:'지하세계 그란돈',pass:1,ev:'마그마단 1등 보상',fx:{palO:['#ff9f1c','#fff3c4','#7a0d0d'],col:'#ff9f1c'}}],kyogre:[{id:'perma',nm:'영구동토 가이오가',pass:1,ev:'아쿠아단 1등 보상',fx:{palO:['#8fd3f4','#ffffff','#1b4f7a'],col:'#8fd3f4'}}],yveltal:[{id:'byakuya',nm:'백야 이벨타르',fx:{palO:['#5eead4','#ffffff','#141b2e'],col:'#5eead4'}}],tinglu:[{id:'seal',nm:'봉인된 재앙 딩루',fx:{palO:['#dc2626','#fca5a5','#0a0a0e'],col:'#dc2626'}}],chienpao:[{id:'seal',nm:'봉인된 재앙 파오젠',fx:{palO:['#60a5fa','#dbeafe','#08080b'],col:'#60a5fa'}}],chiyu:[{id:'seal',nm:'봉인된 재앙 위유이',fx:{palO:['#f97316','#fed7aa','#0a0a0e'],col:'#f97316'}}],wochien:[{id:'seal',nm:'봉인된 재앙 총지엔',fx:{palO:['#84cc16','#d9f99d','#08080b'],col:'#84cc16'}}],enamorus:[{id:'wolha',nm:'월하노인 러브로스',fx:{palO:['#e5484d','#f5cf5a','#6e0f1e'],col:'#e5484d'}},{id:'witch',nm:'흑장미 마녀 러브로스',fx:{palO:['#e0306a','#9a78b4','#1b1124'],col:'#e0306a'}},{id:'physio',nm:'물리치료사 러브로스',fx:{palO:['#5fd0c4','#ffffff','#17615c'],col:'#5fd0c4'}}],greninja:[{id:'s1',nm:'진홍 시즌 개굴닌자',pass:1,ev:'트로피 마켓(시즌 1)'}],garchomp:[{id:'s1',nm:'진홍 시즌 한카리아스',pass:1,ev:'트로피 마켓(시즌 1)'}],gardevoir:[{id:'s1',nm:'진홍 시즌 가디안',pass:1,ev:'트로피 마켓(시즌 1)'}],charizard:[{id:'s1',nm:'진홍 시즌 리자몽',pass:1,ev:'트로피 마켓(시즌 1)'}],alakazam:[{id:'magic',nm:'마술사 후딘',pass:1,ev:'초희귀 챌린지'}],lapras:[{id:'santa',nm:'산타 라프라스',pass:1,ev:'초희귀 챌린지'}],jolteon:[{id:'cyber',nm:'사이버 쥬피썬더',pass:1,ev:'초희귀 챌린지'}],umbreon:[{id:'vamp',nm:'흡혈귀 블래키',pass:1,ev:'초희귀 챌린지'}],primarina:[{id:'pirate',nm:'해적 갑판장 누리레느',pass:1,ev:'초희귀 챌린지'}],blastoise:[{id:'pirate',nm:'해적선장 거북왕',fx:{palO:['#eab308','#fef08a','#3b200c'],col:'#eab308'}}],cinderace:[{id:'spurs',nm:'토트넘 에이스번',ball:1},{id:'korea',nm:'국가대표 에이스번',ball:1}],hlil:[{id:'dongbaek',nm:'동백꽃 필 무렵',fx:{palO:['#facc15','#fef9c3','#9a3412'],col:'#facc15',edge:'#16181c',petal:1}}],giratina:[{id:'yako',nm:'백귀야행 기라티나',pass:1,fx:{palO:['#dc2626','#fecaca','#1a0505'],col:'#dc2626',yako:1}}],
-  mewtwo:[{id:'obsid',nm:'흑요석 뮤츠',fx:{palO:['#d946ef','#fae8ff','#3a0d3d'],col:'#d946ef'}}],
-  rayquaza:[{id:'sky',nm:'창공 레쿠쟈',fx:{palO:['#7dd3fc','#f0f9ff','#0c2d4a'],col:'#7dd3fc'}}],
+  mewtwo:[{id:'omega',nm:'오메가 프로토콜 뮤츠',pass:1,ev:'조롤패스 120레벨',fx:{palO:['#22d3ee','#ecfeff','#0a1626'],col:'#22d3ee'}},{id:'obsid',nm:'흑요석 뮤츠',fx:{palO:['#d946ef','#fae8ff','#3a0d3d'],col:'#d946ef'}}],
+  rayquaza:[{id:'endr',nm:'종언의 흑룡 레쿠쟈',pass:1,ev:'조롤패스 120레벨',fx:{palO:['#ff5a1f','#ffd8a8','#12060a'],col:'#ff5a1f'}},{id:'sky',nm:'창공 레쿠쟈',fx:{palO:['#7dd3fc','#f0f9ff','#0c2d4a'],col:'#7dd3fc'}}],
   kyurem:[{id:'onyx',nm:'흑빙 큐레무',fx:{palO:['#38bdf8','#e0f2fe','#06283d'],col:'#38bdf8'}}],
   zygarde:[{id:'order',nm:'순백 질서 지가르데',fx:{palO:['#22d3ee','#cffafe','#0b3a4a'],col:'#22d3ee'}}],
   necrozma:[{id:'eclipse',nm:'일식 네크로즈마',fx:{palO:['#fbbf24','#fffbeb','#3d2a02'],col:'#fbbf24'}}],
-  arceus:[{id:'flame',nm:'홍염 아르세우스',fx:{palO:['#fb923c','#ffedd5','#4a1503'],col:'#fb923c'}}],
+  arceus:[{id:'genesis',nm:'창세의 별 아르세우스',pass:1,ev:'조롤패스 120레벨',fx:{palO:['#ffd84a','#fffbeb','#2b1f63'],col:'#ffd84a'}},{id:'flame',nm:'홍염 아르세우스',fx:{palO:['#fb923c','#ffedd5','#4a1503'],col:'#fb923c'}}],
   calyrex:[{id:'sakura',nm:'벚꽃 버드렉스',fx:{palO:['#f472b6','#fdf2f8','#5b1235'],col:'#f472b6'}}],
   solgaleo:[{id:'lunar',nm:'월식 솔가레오',fx:{palO:['#a5b4fc','#eef2ff','#1e1b4b'],col:'#a5b4fc'}},{id:'sun',nm:'작열 태양 솔가레오',pass:1,ev:'관리자 우편',fx:{palO:['#f97316','#fff27a','#5a1406'],col:'#f97316'}}],
   eternatus:[{id:'galaxy',nm:'은하수 무한다이노',pass:1,fx:{palO:['#a855f7','#a5f3fc','#0b0720'],col:'#a855f7'}},{id:'aurora',nm:'오로라 무한다이노',pass:1,fx:{palO:['#10b981','#a7f3d0','#062420'],col:'#10b981'}},{id:'plat',nm:'백금 무한다이노',pass:1,fx:{palO:['#fcd34d','#ffffff','#3b2f4a'],col:'#fcd34d'}}]};
@@ -3532,7 +3532,7 @@ $('#ldBall').src=ICO.ball;if(srvNow()>=Date.parse('2026-11-30T10:00:00+09:00'))$
 const PASS_N=120,PASS_XP=100,PASS_SEASON=1,PASS_GEM=500,PASS_PRICE='혜성조각 500개';
 const PASS=(()=>{const F=[],P=[];
   const SPF={15:[{it:'sel_e'}],30:[{it:'box_master'},{g:120}],45:[{it:'box_ultra',n:2},{g:200}],60:[{it:'fr_jpass'},{c:5000}],75:[{it:'sel_e'},{pp:400}],90:[{it:'box_master'},{gad:1}],105:[{it:'box_ultra',n:2},{pp:800}],120:[{it:'sel_l'},{c:10000}]};
-  const SPP={15:[{shy:1},{it:'box_master'}],30:[{it:'sel_m'},{it:'fr_jpassg'}],45:[{shy:1},{g:400}],60:[{pick:['sk_eternatus_galaxy','sk_eternatus_aurora','sk_eternatus_plat']},{it:'sel_l'}],75:[{shy:1},{dust:800}],90:[{it:'sel_m'},{tool:1}],105:[{shy:1},{dust:1200}],120:[{tool:1},{it:'sel_u'}]};
+  const SPP={15:[{shy:1},{it:'box_master'}],30:[{it:'sel_m'},{it:'fr_jpassg'}],45:[{shy:1},{g:400}],60:[{pick:['sk_eternatus_galaxy','sk_eternatus_aurora','sk_eternatus_plat']},{it:'sel_l'}],75:[{shy:1},{dust:800}],90:[{it:'sel_m'},{tool:1}],105:[{shy:1},{dust:1200}],120:[{pick:['sk_rayquaza_endr','sk_mewtwo_omega','sk_arceus_genesis']},{tool:1},{it:'sel_u'}]};
   for(let t=1;t<=PASS_N;t++){let f,p;
     if(t%15===0){f=SPF[t];p=SPP[t];}
     else if(t<=60){const m=t%5;
@@ -3597,7 +3597,7 @@ function openPass(keep){const ps=passS(),lv=passLv();
   $('#mbox').classList.add('wide');
   $('#mbox').innerHTML=`<h2><img class="ico px" src="${ICO.pass}"> 조롤패스 · 시즌 ${PASS_SEASON}</h2>
     <div class="jph"><b>Lv ${lv}${lv>=PASS_N?' (최대)':''}</b><div class="jpbar"><i style="width:${lv>=PASS_N?100:(ps.xp%PASS_XP)/PASS_XP*100}%"></i></div><span style="font-size:11px">${lv>=PASS_N?'100마다 금구슬 500':(ps.xp%PASS_XP)+' / '+PASS_XP}</span></div>
-    <div class="jplab"><span style="background:#2a2140">위: 무료</span><span style="background:#3b2a12">아래: 프리미엄 ${ps.paid?'✓ 보유':'🔒'}</span><span style="background:#7e22ce">★ 15단계마다 특별 보상</span>${passPick('p',PASS_N)?'<span style="background:#1e1b4b">60단계: 무한다이노 스킨 3개 중 택1</span>':''}</div>
+    <div class="jplab"><span style="background:#2a2140">위: 무료</span><span style="background:#3b2a12">아래: 프리미엄 ${ps.paid?'✓ 보유':'🔒'}</span><span style="background:#7e22ce">★ 15단계마다 특별 보상</span><span style="background:#1e1b4b">60단계: 무한다이노 스킨 3개 중 택1</span><span style="background:#450a0a">120단계: 전설 스킨 3개 중 택1</span></div>
     <div class="jpq"><span>${curImg('tok')} 토큰 ${PASS_XP}개마다 1레벨 · 토큰은 대전과 퀘스트로 모아요</span><button class="btn sm" id="jpQ">퀘스트 보기</button></div>
     <div class="jp" id="jpList">${Array.from({length:PASS_N},(_,i)=>col(i+1)).join('')}</div>
     <div style="font-size:11px;opacity:.75;margin:2px 0 8px">대전을 하면 토큰을 받아요 (승리 40 · 무승부 25 · 패배 20 · 쇼다운은 순위별). 반짝이는 칸을 눌러 보상을 받아요.</div>
@@ -4573,7 +4573,7 @@ const DUST_NM='별의모래',PP_NM='파워 포인트';
 const dustI=()=>ITMI.stardust,ppI=()=>ITMI['pp-up'];
 const curImg=(k,cl)=>`<img class="ico px ${cl||''}" src="${k==='dust'?dustI():k==='pp'?ppI():k==='tok'?ICO.tok:''}">`;
 /* 강화: 레벨 l → l+1 에 드는 금구슬·파워 포인트 */
-const UP_C=[0,200,300,450,700,1000,1500,2200,3200,4600,6500],UP_P=[0,20,30,50,80,130,210,340,550,890,1440];
+const UP_C=[0,200,300,450,700,1000,1500,2200,3200,4600,6500],UP_P=[0,40,60,100,160,260,420,680,1100,1780,2880];
 const upPP=l=>UP_P[l]||0;
 /* 전용 도구: 그 포켓몬만 장착 */
 TOOLS.push(
