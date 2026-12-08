@@ -693,7 +693,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.18';
+const VER='2.0.19';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -5003,7 +5003,7 @@ document.querySelectorAll('img[data-ico]').forEach(im=>im.src=ICO[im.dataset.ico
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const cIco=`<img class="ico" src="${ICO.coin}">`,gIco=`<img class="ico" src="${ICO.gemc}">`;
 const SHOP=[
- {id:'scout',sec:'today',nm:'스카우트',ds:'5마리 중 1마리를 골라 데려와요',cost:20000,cur:'coin',ball:'luxury-ball'},
+ {id:'scout',sec:'today',nm:'스카우트',ds:'5마리 중 1마리를 골라 데려와요',cost:200,cur:'gem',ball:'luxury-ball'},
  {id:'daily',sec:'today',nm:'오늘의 무료 선물',ds:'하루에 한 번 무료!',cost:0,cur:'free',ball:'premier-ball'},
  {id:'poke',sec:'boxold',nm:'몬스터볼 상자',ds:'보상 4개 · 칸마다 새 포켓몬 3% · 가끔 이로치',cost:600,cur:'coin',ball:'poke-ball'},
  {id:'great',sec:'boxold',nm:'슈퍼볼 상자',ds:'보상 7개 · 칸마다 새 포켓몬 5% · 가끔 이로치',cost:40,cur:'gem',ball:'great-ball'},
@@ -5013,7 +5013,7 @@ const SHOP=[
  {id:'c2',sec:'coin',nm:'금구슬 상자',ds:'금구슬 3500개',cost:50,cur:'gem',give:{coin:3500}},
  {id:'t_sel7_r',sec:'tkt',tk:'sel7_r',cost:40,cur:'gem'},{id:'t_sel7_s',sec:'tkt',tk:'sel7_s',cost:80,cur:'gem'},{id:'t_sel7_e',sec:'tkt',tk:'sel7_e',cost:150,cur:'gem'},{id:'t_sel7_m',sec:'tkt',tk:'sel7_m',cost:250,cur:'gem'},{id:'t_sel7_l',sec:'tkt',tk:'sel7_l',cost:400,cur:'gem'},{id:'t_sel7_u',sec:'tkt',tk:'sel7_u',cost:500,cur:'gem'},
  {id:'t_sel_r',sec:'tkt',tk:'sel_r',cost:450,cur:'gem'},{id:'t_sel_s',sec:'tkt',tk:'sel_s',cost:900,cur:'gem'},{id:'t_sel_e',sec:'tkt',tk:'sel_e',cost:1800,cur:'gem'},{id:'t_sel_m',sec:'tkt',tk:'sel_m',cost:3200,cur:'gem'},{id:'t_sel_l',sec:'tkt',tk:'sel_l',cost:5500,cur:'gem'},{id:'t_sel_u',sec:'tkt',tk:'sel_u',cost:7000,cur:'gem'},
- {id:'t_scout',sec:'tkt',tk:'scout',cost:24000,cur:'coin'},
+ {id:'t_scout',sec:'tkt',tk:'scout',cost:240,cur:'gem'},
  {id:'slot',sec:'game',nm:'슬롯머신',ds:'금구슬이나 혜성조각을 걸고 돌려요',cost:0,cur:'slot'},
  {id:'stock',sec:'game',nm:'포켓증권',ds:'금구슬로 포켓몬 세계 회사 주식을 사고팔아요 · 10분마다 가격 결정',cost:0,cur:'stock'},
 ];
