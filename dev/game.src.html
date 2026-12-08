@@ -503,7 +503,7 @@ select.minput{width:auto}
 .card .lvb{top:3px;right:4px}.card .lk{top:3px;right:4px}
 .card.lock{filter:none;opacity:1}.card.lock img,.card.lock .n{filter:grayscale(1) brightness(.55)}
 .card.lock .tr{color:#a1a1aa}
-.lb-train{width:80px;background:#2dd4bf;color:#042f2e;box-shadow:inset 0 -6px 0 #0f766e,inset 0 3px 0 #ccfbf1,0 5px 0 #111}
+.lb-extra{display:flex;gap:12px;align-items:flex-end}@media (max-width:1100px){.lb-extra{position:absolute;bottom:100%;left:0;margin-bottom:10px;gap:8px}.lb-extra .lb-multi{height:44px;font-size:9px;flex-direction:row;gap:4px;padding:0 6px;width:auto}.lb-extra .lb-multi img{height:22px}.lb-extra .lb-multi br{display:none}}.lb-mdr{width:96px;position:relative;background:#a855f7;color:#fff;text-shadow:1px 1px 0 #111;box-shadow:inset 0 -6px 0 #6b21a8,inset 0 3px 0 #e9d5ff,0 5px 0 #111}.lb-mdr img{height:30px;image-rendering:pixelated}.lb-mdr small{font-size:9px;color:#fde047}.lb-hub2{width:80px;position:relative;background:#f87171;color:#111;box-shadow:inset 0 -6px 0 #b91c1c,inset 0 3px 0 #fecaca,0 5px 0 #111}.lb-hub2 .sqb{position:absolute;top:-8px;right:-8px}.lb-train{width:80px;background:#2dd4bf;color:#042f2e;box-shadow:inset 0 -6px 0 #0f766e,inset 0 3px 0 #ccfbf1,0 5px 0 #111}
 .afull{width:min(96vw,1100px)!important;max-width:none!important;max-height:92vh!important;overflow-y:auto!important}
 .apk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;max-height:44vh;overflow-y:auto;padding:4px;background:#120d22;border:2px solid #111;margin:4px 0 8px}
 .apk input{display:none}.apk-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:#1c1530;border:3px solid #111;border-bottom:5px solid var(--gc);padding:6px 2px;cursor:pointer}.apk-c img{width:44px;height:44px;image-rendering:pixelated;border:2px solid #111}
@@ -601,7 +601,6 @@ select.minput{width:auto}
   <div class="lb-side">
     <button class="lb-sq" id="bBrawlers"><img id="lbSqImg" class="px" alt=""><span>포켓몬</span></button>
     <button class="lb-sq" id="bShop" style="background:#f97316;box-shadow:inset 0 -6px 0 #c2410c,inset 0 3px 0 #fed7aa,0 5px 0 #111"><img class="ico px big" data-ico="gemc" alt=""><span>상점</span></button>
-    <button class="lb-sq lb-hub" id="bHub"><img class="ico px big" data-ico="trophy" alt=""><span>도전</span><i class="sqb" id="hubBadge" style="background:#fde047;color:#111;display:none">0</i></button>
     <button class="lb-sq lb-qs" id="bQuest"><img class="ico px big" data-ico="tok" alt=""><span>퀘스트</span><i class="sqb" id="qBadge" style="background:#a78bfa;color:#111;display:none">0</i></button>
     <button class="lb-sq lb-ev" id="bEvent"><img class="ico px big" data-ico="lotto" alt=""><span>이벤트</span><i class="sqb" style="background:#facc15;color:#111">로또</i></button>
     <button class="lb-sq lb-tm" id="bTm" style="display:none"><img class="ico px big" data-ico="trophy" alt=""><span>트로피 마켓</span><i class="sqb" id="tmBadge" style="background:#facc15;color:#111">0</i></button>
@@ -619,6 +618,8 @@ select.minput{width:auto}
     <div class="lb-role" id="heroRole"></div>
   </div>
   <div class="lb-bot">
+    <div class="lb-extra"><button class="lb-multi lb-mdr" id="bHr"><img class="px" data-itm="hoopa-u" alt=""><span>메가차원러시<br><small>beta</small></span></button>
+    <button class="lb-multi lb-hub2" id="bHub"><img class="px" data-ico="trophy" alt=""><span>도전</span><i class="sqb" id="hubBadge" style="background:#fde047;color:#111;display:none">0</i></button></div>
     <button class="lb-multi lb-train" id="bTrain"><img class="px" data-ico="trophy" alt=""><span>훈련장</span></button>
     <button class="lb-multi" id="bMulti"><img class="px" data-ico="ball" alt=""><span>친구랑<br>멀티</span></button>
     <button class="lb-mode" id="bMode"><small>게임 모드 ▸</small><b id="modeName">젬 그랩</b><span id="modeDesc"></span></button>
@@ -695,7 +696,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.27';
+const VER='2.0.28';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -3435,7 +3436,7 @@ function drawHUD(){
     if(f.a)IMQ.push([porImg(f.a.k,f.a.fo),x+11,y-4,20,al]);else IMQ.push(['skull',x+11,y-4,20,al]);x+=26;tx(f.a?f.a.n:'독가스',x,y,11,col(f.a),'left',al);x+=wa+10;
     tx('▶',x+8,y,11,'#fde047','center',al);x+=26;IMQ.push([porImg(f.b.k,f.b.fo),x+11,y-4,20,al]);x+=26;tx(f.b.n,x,y,11,col(f.b),'left',al);});
   if(!P.alive&&(TM()||G.mode==='train')&&G.mode!=='ko'&&!G.over)tx('부활까지 '+Math.ceil(P.respawn)+'초',W/2,H/2-60,22,'#fff');
-  if(G.intro>0){tx(G.mode==='ko'?'라운드 '+G.ko.round:G.mode==='ball'&&G.bko?'킥오프!  '+G.goals[P.team]+' : '+G.goals[1-P.team]:(MODES[G.mode]||{nm:G.mode==='raid'?'주간 레이드':G.mode==='hoopa'?'후파의 차원 러시':''}).nm,W/2,H/2-110,22,'#fff');tx(String(Math.ceil(G.intro)),W/2,H/2-30,88,'#fde047');}
+  if(G.intro>0){tx(G.mode==='ko'?'라운드 '+G.ko.round:G.mode==='ball'&&G.bko?'킥오프!  '+G.goals[P.team]+' : '+G.goals[1-P.team]:(MODES[G.mode]||{nm:G.mode==='raid'?'주간 레이드':G.mode==='hoopa'?'메가차원러시 beta':''}).nm,W/2,H/2-110,22,'#fff');tx(String(Math.ceil(G.intro)),W/2,H/2-30,88,'#fde047');}
   else if(G.t<1&&!G.gfx)tx('시작!',W/2,H/2-40,44,'#fde047','center',1-G.t);
   if(G.over&&G.result)tx(G.result.big,W/2,H/2-40,44,'#fde047');
   const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
@@ -3554,7 +3555,7 @@ const ICON_PAL={g:'#9ca3af',k:'#111',y:'#facc15',w:'#f8fafc',o:'#d97706',r:'#ef4
 function iconURI(name,sc){const rows=ICON_ROWS[name],h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w*sc;c.height=h*sc;const x=c.getContext('2d');
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=rows[j][i];if(ch==='.')continue;x.fillStyle=ICON_PAL[ch];x.fillRect(i*sc,j*sc,sc,sc);}return c.toDataURL();}
 const ICO={};for(const k in ICON_ROWS)ICO[k]=iconURI(k,4);
-document.querySelectorAll('img[data-ico]').forEach(im=>im.src=ICO[im.dataset.ico]);setTimeout(()=>{document.querySelectorAll('img[data-itm]').forEach(im=>im.src=ITMI[im.dataset.itm]);const q=$('#bQuest');if(q)q.onclick=()=>{sfx('ui');openQuest();};const hb=$('#bHub');if(hb)hb.onclick=()=>{sfx('ui');openHub();};},0);
+document.querySelectorAll('img[data-ico]').forEach(im=>im.src=ICO[im.dataset.ico]);setTimeout(()=>{document.querySelectorAll('img[data-itm]').forEach(im=>im.src=ITMI[im.dataset.itm]);const q=$('#bQuest');if(q)q.onclick=()=>{sfx('ui');openQuest();};const hb=$('#bHub');if(hb)hb.onclick=()=>{sfx('ui');openHub();};const hr=$('#bHr');if(hr)hr.onclick=()=>{sfx('ui');openHoopa();};},0);
 $('#ldBall').src=ICO.ball;if(srvNow()>=Date.parse('2026-11-30T10:00:00+09:00'))$('#ldEv').style.display='none';
 
 /* ---------- 조롤패스 ---------- */
@@ -4690,14 +4691,14 @@ const ACH=[
  {id:'ms1',nm:'숙련도 골드 I 달성 1마리',v:()=>msN(7),n:1,r:{dust:100}},{id:'ms10',nm:'숙련도 골드 III 10마리',v:()=>msN(9),n:10,r:{g:100,title:'ms10'}},{id:'ms50',nm:'숙련도 골드 III 50마리',v:()=>msN(9),n:50,r:{g:300,title:'ms50'}},
  {id:'r1',nm:'레이드 보스 처치',v:()=>stv('rd'),n:1,r:{pp:200}},{id:'r10',nm:'레이드 보스 10번 처치',v:()=>stv('rd'),n:10,r:{g:60,title:'raid10'}},{id:'r50',nm:'레이드 보스 50번 처치',v:()=>stv('rd'),n:50,r:{g:200,title:'raid50'}},
  {id:'rk3',nm:'랭크 골드 달성',v:()=>rkBestEver(),n:600,r:{dust:200}},{id:'rk5',nm:'랭크 전설 달성',v:()=>rkBestEver(),n:1500,r:{g:150,title:'rk_leg'}},{id:'rk6',nm:'랭크 마스터 달성',v:()=>rkBestEver(),n:1800,r:{g:300,title:'rk_master'}},
- {id:'hr1',adm:1,nm:'후파의 차원 러시 정복',v:()=>stv('hrc'),n:1,r:{g:100}},{id:'hr5',adm:1,nm:'차원 러시 5번 정복',v:()=>stv('hrc'),n:5,r:{dust:500}},
+ {id:'hr1',adm:1,nm:'메가차원러시 beta 정복',v:()=>stv('hrc'),n:1,r:{g:100}},{id:'hr5',adm:1,nm:'메가차원러시 5번 정복',v:()=>stv('hrc'),n:5,r:{dust:500}},
  {id:'h20',nm:'하이퍼차지 20번 쓰기',v:()=>stv('hc'),n:20,r:{dust:150,title:'hyper'}},
  {id:'all',nm:'업적 15개 달성',v:()=>(SAVE.ach||[]).length,n:15,r:{g:200,title:'ach'}}];
 const achDone=a=>(SAVE.ach||[]).includes(a.id),achCan=a=>!achDone(a)&&a.v()>=a.n;
 function rwText(r){const a=[];if(r.c)a.push('금구슬 '+r.c);if(r.g)a.push('혜성조각 '+r.g);if(r.dust)a.push(DUST_NM+' '+r.dust);if(r.pp)a.push(PP_NM+' '+r.pp);if(r.title)a.push('칭호 「'+titleNm(r.title)+'」');return a.join(' · ');}
 function rwGive2(r){if(r.c)SAVE.coins+=r.c;if(r.g)SAVE.gems=(SAVE.gems||0)+r.g;if(r.dust)addDust(r.dust);if(r.pp)addPP(r.pp);if(r.title)titleAdd(r.title);}
 function achClaim(a){if(!achCan(a))return;SAVE.ach=(SAVE.ach||[]).concat(a.id);rwGive2(a.r);save();sfx('win');toast(a.nm+' 달성! '+rwText(a.r));}
-const achL=()=>ACH.filter(a=>!a.adm||ACC.admin);const achCount=()=>achL().filter(achCan).length;
+const achL=()=>ACH;const achCount=()=>achL().filter(achCan).length;
 
 /* 랭크전 */
 const RK_T=['브론즈','실버','골드','다이아몬드','신화','전설','마스터'],RK_C=['#b45309','#94a3b8','#facc15','#38bdf8','#c084fc','#f87171','#fde047'];
@@ -4754,7 +4755,7 @@ function openHub(){const R=rkS(),t=rkTier(R.p),B=raidBoss(),rs=raidS();save();
   $('#mbox').innerHTML=`<h2>도전</h2>${R.prev?`<div class="hubnote">지난 시즌(${R.prev.s}) ${RK_T[R.prev.t]} 보상: ${R.prev.txt}</div>`:''}<div class="hubg">
    <div class="hubc" id="hRk"><div class="hubh" style="border-color:${t.col}">랭크전</div><b style="color:${t.col}">${t.nm}</b><span>${R.p} 점 · 최고 ${rkTier(R.b).nm}</span><span class="hubs">파워 9 이상 · 강한 상대 3대3 · 이번 달 시즌</span><button class="btn sm">랭크전 시작</button></div>
    <div class="hubc" id="hRd"><div class="hubh">주간 레이드</div><img class="px" src="${POR[B.id]}" style="width:48px;height:48px"><b>${B.nm}</b><span>이번 주 처치 ${rs.cl}번${rs.best?' · 최고 '+rs.best+'초':''}</span><span class="hubs">3명이 150초 안에 보스 처치 · 매주 월요일 교체</span><button class="btn sm">레이드 시작</button></div>
-   ${ACC.admin?`<div class="hubc" id="hHr"><div class="hubh">후파의 차원 러시</div>${itImg(HR()?'hoopa':'hoopa',40)}<b>${HR()?'차원 '+HR().a+' 진행 중':'새 러시'}</b><span>로그라이크 · 3마리로 차원 3개 돌파${SAVE.hrb&&SAVE.hrb.w===weekKey()&&SAVE.hrb.best?' · 이번 주 최고 '+SAVE.hrb.best+'층':''}</span><button class="btn sm">${HR()?'이어하기':'시작'}</button></div>`:''}
+   ${true?`<div class="hubc" id="hHr"><div class="hubh">메가차원러시 beta</div>${itImg(HR()?'hoopa':'hoopa',40)}<b>${HR()?'차원 '+HR().a+' 진행 중':'새 러시'}</b><span>로그라이크 · 3마리로 차원 3개 돌파${SAVE.hrb&&SAVE.hrb.w===weekKey()&&SAVE.hrb.best?' · 이번 주 최고 '+SAVE.hrb.best+'층':''}</span><button class="btn sm">${HR()?'이어하기':'시작'}</button></div>`:''}
    <div class="hubc" id="hAch"><div class="hubh">업적 · 칭호</div><b>${(SAVE.ach||[]).length} / ${achL().length}</b><span>${achCount()?'받을 업적 '+achCount()+'개!':'칭호: '+(myTitle()||'없음')}</span><button class="btn sm">보기</button></div>
    <div class="hubc" id="hMs"><div class="hubh">숙련도</div><b>골드 III ${msN(9)}마리</b><span>판을 할수록 그 포켓몬 숙련도가 올라요</span><button class="btn sm">보기</button></div></div>
    <div class="mrow"><button class="btn b2 sm" onclick="closeModal()">닫기</button></div>`;
@@ -4772,7 +4773,7 @@ function openMs(){const L=CH.filter(c=>ownP(c.k)).sort((a,b)=>msP(b.k)-msP(a.k))
   $('#modal').classList.add('on');$('#msBk').onclick=openHub;}
 function msTxt(m){if(!m)return '';return '숙련도 +'+m.n+(m.l1>m.l0?' ▲ '+MS_NM[m.l1]+(m.got.length?' ('+m.got.join(', ')+')':''):'');}
 function hubBadge(){const b=$('#hubBadge');if(!b)return;const n=achCount();b.textContent=n;b.style.display=n?'':'none';}
-/* ---------- 후파의 차원 러시 (로그라이크) ---------- */
+/* ---------- 메가차원러시 beta (로그라이크) ---------- */
 const HR_REL=[
  {id:'atk',nm:'예리한손톱',ic:'razor-fang',ds:'주는 피해 +15%'},{id:'heart',nm:'하트비늘',ic:'heart-scale',ds:'최대 체력 +20%'},
  {id:'vamp',nm:'큰뿌리',ic:'big-root',ds:'준 피해의 10% 회복'},{id:'charge',nm:'충전지',ic:'cell-battery',ds:'필살기 충전 +25%'},
@@ -4897,7 +4898,7 @@ function hrFinish(clear){const h=HR();if(!h)return;const fl=(h.cl||0)+(clear?5:0
   const wk=weekKey();SAVE.hrb=SAVE.hrb&&SAVE.hrb.w===wk?SAVE.hrb:{w:wk,best:0,clr:0};SAVE.hrb.best=Math.max(SAVE.hrb.best,h.cl||0);
   let extra='';if(clear){stAdd('hrc',1);if(!SAVE.hrb.clr){SAVE.hrb.clr=1;rw.g=100;}titleAdd('hoopa');extra='<br>칭호 「차원의 지배자」!';}
   rwGive2(rw);SAVE.hr=null;save();try{refreshMenu();}catch(e){}
-  modal(`<h2>${itImg(clear?'hoopa-u':'hoopa',clear?48:32)} ${clear?'차원 정복!':'차원 러시 종료'}</h2><div style="font-size:12px;line-height:1.7">${clear?'세 차원을 모두 넘어 해방된 후파를 만족시켰어요!':'유닛이 모두 쓰러졌어요...'}<br>클리어한 노드 ${h.cl||0}개 · 처치 ${h.kills||0}<br>보상: ${rwText(rw)}${extra}</div><div class="mrow"><button class="btn sm" id="hrEndOk">확인</button></div>`);
+  modal(`<h2>${itImg(clear?'hoopa-u':'hoopa',clear?48:32)} ${clear?'차원 정복!':'메가차원러시 종료'}</h2><div style="font-size:12px;line-height:1.7">${clear?'세 차원을 모두 넘어 해방된 후파를 만족시켰어요!':'유닛이 모두 쓰러졌어요...'}<br>클리어한 노드 ${h.cl||0}개 · 처치 ${h.kills||0}<br>보상: ${rwText(rw)}${extra}</div><div class="mrow"><button class="btn sm" id="hrEndOk">확인</button></div>`);
   $('#hrEndOk').onclick=()=>{closeModal();showScr('menu');};sfx(clear?'win':'lose');}
 function hrShop(pkc){const h=HR();if(!h.shop)h.shop=shuffle(HR_REL.slice()).slice(0,3).map(r=>({id:r.id,p:70+Math.floor(Math.random()*5)*10}));
   modal(`<h2>${itImg(pkc?'full-restore':'amulet-coin',28)} ${pkc?'포켓몬 센터':'후파의 상점'} <span class="cur">링 코인 ${h.c}</span></h2><div class="ldlist">${pkc?`<div class="ldi">${hrCard('full-restore','무료 휴식','모든 유닛 체력 40% 회복 + 쓰러진 유닛 하나 30%로 (1번)')}<button class="btn sm" data-s="free" ${h.pkcU?'disabled':''}>${h.pkcU?'사용함':'무료'}</button></div>`:''}${h.shop.map((x,i)=>`<div class="ldi">${hrCard(hrRel(x.id).ic,hrRel(x.id).nm,hrRel(x.id).ds)}<button class="btn sm" data-s="${i}" ${x.sold||h.c<x.p?'disabled':''}>${x.sold?'구매함':x.p}</button></div>`).join('')}
@@ -4922,11 +4923,11 @@ function hrEvent(){const h=HR(),ev=Math.floor(Math.random()*3);const done=(msg)=
     $('#e1').onclick=()=>{h.c-=50;const r=pick(HR_REL);h.r.push(r.id);done(itImg(r.ic,32)+' <b>'+r.nm+'</b>이(가) 튀어나왔어요!');},$('#e2').onclick=()=>done('그냥 지나갔어요.');
   else{const g=Math.round(60*hrCoinMul());h.c+=g;done(itImg('nugget',32)+' 차원 틈새에서 링 코인 '+g+'개를 주웠어요!');}}
 /* 별도 화면 */
-function openHoopa(){if(!ACC.admin){closeModal();return;}const h=HR();if(h&&(!h.map||!h.map.n||!h.u||!h.u.every(u=>u.lv))){SAVE.hr=null;save();}closeModal();showScr('hrScr');try{if(!HR())hrDraft();else hrRender();}catch(e){console.error(e);SAVE.hr=null;HRD=null;save();hrDraft();}}
+function openHoopa(){const h=HR();if(h&&(!h.map||!h.map.n||!h.u||!h.u.every(u=>u.lv))){SAVE.hr=null;save();}closeModal();showScr('hrScr');try{if(!HR())hrDraft();else hrRender();}catch(e){console.error(e);SAVE.hr=null;HRD=null;save();hrDraft();}}
 let HRD=null;
 function hrDrawTeam(){const pool=hrPool().filter(c=>HR_COST[c.gr]);for(let t=0;t<200;t++){const a=shuffle(pool.slice()).slice(0,3);if(a.reduce((s,c)=>s+HR_COST[c.gr],0)<=HR_CAP)return a.map(c=>({k:c.k,h:1,lv:ownP(c.k)?Math.min(11,lv(c.k)):10}));}return null;}
 function hrDraft(){if(!HRD)HRD={re:2,u:hrDrawTeam()};const u=HRD.u,cost=u.reduce((s,x)=>s+HR_COST[chOf(x.k).gr],0);
-  $('#hrBody').innerHTML=`<div class="hrhead">${itImg('hoopa',40)}<div><b>후파의 차원 러시</b><span>"놀라셨나요~?" 링이 무작위로 포켓몬 3마리를 불러와요 (코스트 합 ${HR_CAP} 이하 · 희귀1 초희귀2 영웅3 신화4 전설5) · 전투에서 이기면 테마팩으로 최대 ${HR_TEAM}마리까지 늘어나요</span></div></div>
+  $('#hrBody').innerHTML=`<div class="hrhead">${itImg('hoopa',40)}<div><b>메가차원러시 beta</b><span>"놀라셨나요~?" 링이 무작위로 포켓몬 3마리를 불러와요 (코스트 합 ${HR_CAP} 이하 · 희귀1 초희귀2 영웅3 신화4 전설5) · 전투에서 이기면 테마팩으로 최대 ${HR_TEAM}마리까지 늘어나요</span></div></div>
    <div class="hrdraft">${u.map((x,i)=>{const c=chOf(x.k);return `<div class="hrdu"><i>${i+1}</i><img class="px" src="${POR[c.id]}"><b>${c.nm}</b><span style="color:${GRADE[c.gr].c}">${GRADE[c.gr].nm} · 코스트 ${HR_COST[c.gr]}</span><span>파워 ${x.lv}${ownP(x.k)?'':' (빌림)'}</span><div><button class="btn sm b2" data-up="${i}" ${i===0?'disabled':''}>◀</button><button class="btn sm b2" data-dn="${i}" ${i===2?'disabled':''}>▶</button></div></div>`;}).join('')}</div>
    <div style="font-size:12px;text-align:center;margin:6px 0">코스트 합 ${cost} / ${HR_CAP} · ◀ ▶ 로 출전 순서를 바꿔요 (1번부터 나가요)</div>
    <div class="mrow"><button class="btn sm b2" id="hdRe" ${HRD.re<=0?'disabled':''}>다시 뽑기 (${HRD.re})</button><button class="btn sm" id="hdGo">출발!</button><button class="btn sm b2" id="hdOut">나가기</button></div>`;
@@ -4952,7 +4953,7 @@ function hrRender(){const h=HR();if(!h){hrDraft();return;}const m=h.map,CS=104,N
   document.querySelectorAll('.hro [data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[h.u[i-1],h.u[i]]=[h.u[i],h.u[i-1]];save();hrRender();});
   document.querySelectorAll('.hro [data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;[h.u[i+1],h.u[i]]=[h.u[i],h.u[i+1]];save();hrRender();});
   $('#hrRoll').onclick=hrRoll;$('#hrOut').onclick=()=>{showScr('menu');try{refreshMenu();}catch(e){}};
-  $('#hrQuit').onclick=()=>{if(confirm('차원 러시를 포기할까요? 지금까지 진행한 만큼 보상을 받아요.'))hrFinish(false);};
+  $('#hrQuit').onclick=()=>{if(confirm('메가차원러시를 포기할까요? 지금까지 진행한 만큼 보상을 받아요.'))hrFinish(false);};
   if(HRDICE&&Date.now()-HRDICE.t<700){$('#hrDie').classList.add('roll');}
   const v=$('#hrView'),[cx,cy]=pos(m.n[m.cur]);v.scrollLeft=cx-v.clientWidth/2;v.scrollTop=cy-v.clientHeight/2;
   v.onpointerdown=e=>{HRDRAG={x:e.clientX,y:e.clientY,sl:v.scrollLeft,st:v.scrollTop,moved:false};};
@@ -6535,7 +6536,7 @@ async function adminPanel(target){
     <button data-a="mailto" data-u="${x.u}">우편</button><button data-a="take" data-u="${x.u}" class="del">몰수</button>${x.save&&x.save.slotBan&&(x.save.slotBan===1||x.save.slotBan>Date.now())?`<button data-a="slotun" data-u="${x.u}">슬롯 해제</button>`:''}<button data-a="${x.banned?'unban':'ban'}" data-u="${x.u}">${x.banned?'정지 해제':'정지'}</button>
     <button data-a="${x.admin?'unadmin':'admin'}" data-u="${x.u}">${x.admin?'관리자 해제':'관리자 지정'}</button><button data-a="delete" data-u="${x.u}" class="del">삭제</button></td></tr>`;}).join('');
   modal(`<h2>관리자 메뉴 · 회원 ${r.users.length}명</h2>
-  <div class="amail"><b>컨텐츠</b> <span style="font-size:11px;opacity:.7">(관리자만 보여요)</span><div class="arow"><button class="btn sm" id="adHr">후파의 차원 러시</button></div></div>
+  <div class="amail"><b>컨텐츠</b> <span style="font-size:11px;opacity:.7">(관리자만 보여요)</span><div class="arow"><button class="btn sm" id="adHr">메가차원러시 beta</button></div></div>
   <div class="amail"><b>캐릭터 사용률</b> <span style="font-size:11px;opacity:.7">(로그인 유저가 끝낸 판 기준 · 훈련장 제외)</span>
     <div class="arow"><select id="puDays" class="minput sm2"><option value="1">최근 1일</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="3650">전체</option></select><button class="btn sm" id="puGo">보기</button><span id="puSum" style="font-size:11px"></span></div><div id="puRes" class="pu-res"></div></div>
   <div class="amail"><b>트로피 지급 · 차감 (다음 접속/저장 때 반영)</b>
