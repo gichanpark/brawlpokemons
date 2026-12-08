@@ -695,7 +695,7 @@ const T=48, BSPD=2.6*T;
 const GRADE={r:{nm:'희귀',c:'#4ade80',o:0},s:{nm:'초희귀',c:'#60a5fa',o:1},e:{nm:'영웅',c:'#c084fc',o:2},m:{nm:'신화',c:'#f87171',o:3},l:{nm:'전설',c:'#facc15',o:4},sp:{nm:'스페셜',c:'#22d3ee',o:5},cr:{nm:'크로마틱',c:'#f472b6',o:6}};
 const LTD=g=>g==='sp'||g==='cr';
 const GRX=g=>g==='u'?{nm:'궁극',c:'#f43f5e'}:GRADE[g];
-const VER='2.0.24';
+const VER='2.0.25';
 const EL={poison:{nm:'독',c:['#a855f7','#f3e8ff','#6b21a8']},flying:{nm:'비행',c:['#7dd3fc','#f0f9ff','#0284c7']},ground:{nm:'땅',c:['#d6a46a','#fef3c7','#92400e']},elec:{nm:'전기',c:['#fde047','#fffbeb','#eab308']},fire:{nm:'불꽃',c:['#f97316','#fde047','#dc2626']},water:{nm:'물',c:['#38bdf8','#e0f2fe','#1d4ed8']},
  grass:{nm:'풀',c:['#84cc16','#d9f99d','#15803d']},fight:{nm:'격투',c:['#60a5fa','#dbeafe','#1e40af']},ghost:{nm:'고스트',c:['#a855f7','#e9d5ff','#3b0764']},
  normal:{nm:'노말',c:['#e7e5e4','#ffffff','#78716c']},dragon:{nm:'드래곤',c:['#818cf8','#e0e7ff','#f59e0b']},psychic:{nm:'에스퍼',c:['#f472b6','#fce7f3','#a21caf']},
@@ -4896,7 +4896,7 @@ function hrEvent(){const h=HR(),ev=Math.floor(Math.random()*3);const done=(msg)=
     $('#e1').onclick=()=>{h.c-=50;const r=pick(HR_REL);h.r.push(r.id);done(itImg(r.ic,32)+' <b>'+r.nm+'</b>이(가) 튀어나왔어요!');},$('#e2').onclick=()=>done('그냥 지나갔어요.');
   else{const g=Math.round(60*hrCoinMul());h.c+=g;done(itImg('nugget',32)+' 차원 틈새에서 링 코인 '+g+'개를 주웠어요!');}}
 /* 별도 화면 */
-function openHoopa(){if(!ACC.admin){closeModal();return;}closeModal();showScr('hrScr');if(!HR())hrDraft();else hrRender();}
+function openHoopa(){if(!ACC.admin){closeModal();return;}const h=HR();if(h&&(!h.map||!h.map.n||!h.u||!h.u.every(u=>u.lv))){SAVE.hr=null;save();}closeModal();showScr('hrScr');try{if(!HR())hrDraft();else hrRender();}catch(e){console.error(e);SAVE.hr=null;HRD=null;save();hrDraft();}}
 let HRD=null;
 function hrDrawTeam(){const pool=hrPool().filter(c=>HR_COST[c.gr]);for(let t=0;t<200;t++){const a=shuffle(pool.slice()).slice(0,3);if(a.reduce((s,c)=>s+HR_COST[c.gr],0)<=HR_CAP)return a.map(c=>({k:c.k,h:1,lv:ownP(c.k)?Math.min(11,lv(c.k)):10}));}return null;}
 function hrDraft(){if(!HRD)HRD={re:2,u:hrDrawTeam()};const u=HRD.u,cost=u.reduce((s,x)=>s+HR_COST[chOf(x.k).gr],0);
