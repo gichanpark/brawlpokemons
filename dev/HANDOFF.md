@@ -485,3 +485,13 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
 - 아쿠아단: suicune 스이쿤(원거리 · 열탕 / 하이드로펌프 windup 관통 · 특성 프레셔 · 가젯 미러코트 mcT 2초 -30%+50% 반사), virizion 비리디온(서포트 · 매지컬리프 유도+아군 회복 / 기가드레인 nova ls+hAoe · 특성 정의의마음 · 가젯 도우미 hhT 아군 피해 +20%)
 - 새 플래그: dash 의 dburn(돌진 화상 — 기존 burn 은 돌진에 적용 안 됨). 타이머 jusT/hhT/mcT 는 traitTick.
 - 스킨 s2: 용암 군단(어두운 현무암+용암 균열) / 파도 군단(밝은 물빛+흰 물결) — dev/tools/skins/legend4.py apply
+
+## v2.1.1 에러 기록(pb_err)·보안 경고 정리 (12/15)
+- lockN is not defined (maxLvPick, 만렙 티켓): selPick 에만 있는 lockN 안내 줄이 만렙 선택 창에 복사돼 있었음 → 삭제.
+- 후파(메가차원러시): 판 도중 SAVE.hr 가 사라지면(패배 처리 후 결과 화면 동안 hrTick 계속 돎) hrLv 의 h.a 에러 → hrTick 시작에 HR() 없으면 return, hrLv 는 h 없으면 3. hrInfo 는 h/map 없으면 openHoopa 로. endMatch hoopa 는 G.result 를 hrEnd 보다 먼저 넣음.
+- showResult: G.result 없으면 메뉴로 (2.0.31 'big' 에러).
+- 유령 상태(ghost, 레이드·후파): 좌표 NaN 복구가 moveEnt 시작에서만 돼서, 같은 프레임 안에서 leap/dash/mvx 가 NaN 이면 다시 NaN → 계속 안 보임. 이제 moveEnt(래퍼) → moveEnt0(본문) 후 NaN 이면 entFix(마지막 정상 좌표 gx/gy, 없으면 sx/sy, 없으면 T*2+snapWalkable, 넉백·이동·leap·dash 초기화). 시작 때 mvx/mvy NaN 도 0. 레이드·후파 부하 소환은 보스 좌표가 정상일 때만.
+- drawHUD MODES 이름, hrIdx 에러는 이미 예전 버전에서 고쳐져 있었음.
+- 테스트: 이 환경엔 브라우저가 없어 jsdom(캔버스·오디오 가짜) 하네스로 훈련장·레이드(NaN 주입)·후파·7개 모드 시뮬 → 에러 0. 2.1.0 에서는 같은 테스트로 lockN·hrTick·hrInfo·showResult 에러와 유령(NaN 4마리) 재현됨. mptest 멀티는 못 돌림.
+- Supabase: pb_tax_log RLS 켬 + anon/authenticated 권한 회수(정책 없음). 게임 코드·DB 함수 어디서도 안 쓰는 관리자 기록 표라서. 데이터 34줄 그대로. 이제 public 표 중 RLS 꺼진 것 0개.
+- 토큰 검사 없는 anon 호출 가능 함수(고치지 않음): pb_team_drip_tick·pb_team_finish(시간 조건·한 번만 도는 작업), pb_team_state(p_me: 아무 아이디나 넣으면 그 사람 팀·점수 보임), pb_code_check(코드 대입 가능하지만 실패 0.7초 대기), pb_stock, pb_save_allow(내부 계산용), 그 밖 읽기 전용 몇 개.
