@@ -495,3 +495,9 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
 - 테스트: 이 환경엔 브라우저가 없어 jsdom(캔버스·오디오 가짜) 하네스로 훈련장·레이드(NaN 주입)·후파·7개 모드 시뮬 → 에러 0. 2.1.0 에서는 같은 테스트로 lockN·hrTick·hrInfo·showResult 에러와 유령(NaN 4마리) 재현됨. mptest 멀티는 못 돌림.
 - Supabase: pb_tax_log RLS 켬 + anon/authenticated 권한 회수(정책 없음). 게임 코드·DB 함수 어디서도 안 쓰는 관리자 기록 표라서. 데이터 34줄 그대로. 이제 public 표 중 RLS 꺼진 것 0개.
 - 토큰 검사 없는 anon 호출 가능 함수(고치지 않음): pb_team_drip_tick·pb_team_finish(시간 조건·한 번만 도는 작업), pb_team_state(p_me: 아무 아이디나 넣으면 그 사람 팀·점수 보임), pb_code_check(코드 대입 가능하지만 실패 0.7초 대기), pb_stock, pb_save_allow(내부 계산용), 그 밖 읽기 전용 몇 개.
+
+## v2.1.2 남은 보안 위험 정리 (12/15)
+- pb_team_state(p_me): anon/authenticated/public 실행 권한 회수 — 아무 아이디로 남의 팀·점수 보던 것 막음. 게임은 pb_team_me(p_token) 로만 부르고, 그 안에서 pb_team_state(me) 호출(security definer라 그대로 됨).
+- pb_code_check(p_code, p_token uuid default null, p_did text default null): 틀린 시도를 pb_code_try(at, who, ip; RLS 켬, anon 권한 없음, 하루 보관)에 기록. 10분에 같은 계정(u:)/기기(d:) 5번, 같은 IP(cf-connecting-ip / x-forwarded-for) 10번, 전체 1시간 300번 넘으면 {ok:false, wait:true}. 예전 클라처럼 p_code 만 보내도 동작.
+- 클라: 코드 입력에서 p_token·p_did 같이 보내고, wait 이면 '너무 많이 틀렸어요. 10분 뒤에 다시 해 주세요'.
+- plpgsql 주의: DECLARE 변수는 함수이름.변수 로 못 씀(파라미터만 됨) → v_ 접두어 사용.
