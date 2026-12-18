@@ -501,3 +501,9 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
 - pb_code_check(p_code, p_token uuid default null, p_did text default null): 틀린 시도를 pb_code_try(at, who, ip; RLS 켬, anon 권한 없음, 하루 보관)에 기록. 10분에 같은 계정(u:)/기기(d:) 5번, 같은 IP(cf-connecting-ip / x-forwarded-for) 10번, 전체 1시간 300번 넘으면 {ok:false, wait:true}. 예전 클라처럼 p_code 만 보내도 동작.
 - 클라: 코드 입력에서 p_token·p_did 같이 보내고, wait 이면 '너무 많이 틀렸어요. 10분 뒤에 다시 해 주세요'.
 - plpgsql 주의: DECLARE 변수는 함수이름.변수 로 못 씀(파라미터만 됨) → v_ 접두어 사용.
+
+## v2.2.0 시즌 2 3주차 신캐 (예약 작업 자동 출시, 12/18) — 모두 신화(m), 3일 교환권 불가(NEWLOCK 12/21 11:00 KST)
+- 마그마단: regirock 레지락(탱커 hp5800 · 락블라스트 / 바디프레스 nova 기절·벽파괴·ironS 2 · 특성 튼튼함 stdU(체력 30%↑면 1로 버팀, respawn 때 초기화) · 가젯 철벽 3초), heatran 히드런(폭발 · 열풍 4갈래 화상 / 마그마스톰 lob+화상+pool · 특성 불꽃몸(2.5칸 안 공격자 30% 화상) · 가젯 러스터캐논 GSP.flashc 700+방어 하락)
+- 아쿠아단: regice 레지아이스(원거리 · 냉동빔 / 눈보라 meteor 6개 둔화 · 특성 클리어바디(hitEff 래퍼에 솔가레오와 함께) · 가젯 전기자석파 GSP.twave 2.5초 둔화), manaphy 마나피(서포트 · 거품광선 hAlly / 파도타기 nova kb+hAoe 800 · 특성 촉촉바디 hydT 3초마다 상태 해제 · 가젯 아쿠아링 aqT 4초 초당 4% 회복)
+- 스킨 s2: 용암 군단 / 파도 군단 — dev/tools/skins/legend5.py apply (노란 눈·점자는 KEEPY 로 금빛 유지, 초상화는 POV 로 팔레트 따로)
+- mp.py 는 /home/claude/nt/fake.js 를 읽으므로 먼저 dev/mptest/fake.js 를 복사할 것
