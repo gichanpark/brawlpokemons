@@ -507,3 +507,10 @@ v1.14 패러독스 6마리(고대활성: 체력 50%↑ / 쿼크차지: 필살기
 - 아쿠아단: regice 레지아이스(원거리 · 냉동빔 / 눈보라 meteor 6개 둔화 · 특성 클리어바디(hitEff 래퍼에 솔가레오와 함께) · 가젯 전기자석파 GSP.twave 2.5초 둔화), manaphy 마나피(서포트 · 거품광선 hAlly / 파도타기 nova kb+hAoe 800 · 특성 촉촉바디 hydT 3초마다 상태 해제 · 가젯 아쿠아링 aqT 4초 초당 4% 회복)
 - 스킨 s2: 용암 군단 / 파도 군단 — dev/tools/skins/legend5.py apply (노란 눈·점자는 KEEPY 로 금빛 유지, 초상화는 POV 로 팔레트 따로)
 - mp.py 는 /home/claude/nt/fake.js 를 읽으므로 먼저 dev/mptest/fake.js 를 복사할 것
+
+## v2.3.0 시즌 2 4주차 신캐 · 크리스마스 (예약 작업 자동 출시, 12/25) — 호연 스타팅이라 영웅(e), 3일 교환권 불가(NEWLOCK 12/28 10:30 KST)
+- 마그마단: blaziken 번치코(근접 hp4600 · 불꽃펀치 2연타 화상 / 블레이즈킥 dash 1700+화상 · 특성 가속 sbC: 적 5번 맞히면 haste 3초(dmgIn 안에서 셈) · 가젯 벌크업 bulkT 4초 주는 ×1.25 받는 ×.85), hawlucha 루차불(기동 hp4000 · 깨뜨리다 shieldBreak / 플라잉프레스 leap 1800 기절 · 특성 곡예: 가젯 후 haste 4초 · 가젯 날개쉬기 25% 회복)
+- 아쿠아단: swampert 대짱이(탱커 hp5800 · 탁류 3갈래 둔화 / 지진 nova 1900 기절·벽파괴, xmas:1 → 눈송이·선물·종 파티클(xmasBurst, 참가자는 'S' 이벤트에서) · 특성 급류 체력 1/3↓ ×1.3 · 가젯 진흙뿌리기 GSP.mudslap), sceptile 나무킹(암살 hp3800 · 리프블레이드 관통·급소 / 리프스톰 6장 · 특성 심록 40%↓ ×1.25 · 가젯 성장 growT 5초 ×1.2 + 크리스마스트리 파티클 sh:'xtree')
+- 파티클 모양 추가: drawPart 의 'snow'·'gift'·'bell'(xmasPx/XMPX), 'xtree'(xmasTree)
+- 홀리나이트 스킨(THEMES id 'xmas'): dev/tools/skins/xmas.py apply — 팔레트(흰 눈·금·남색·진홍) 재매핑 + 윗면 눈 + 반짝이, 초상화 배경 그대로
+- 기간 한정 눈: SNOWFX (fixed 캔버스 #xsnow, pointer-events none, 30fps, 최대 70개) 2026-12-24 00:00 ~ 12-27 00:00 KST, 지나면 저절로 제거. 다음 해에 쓰려면 SNOW_ON/SNOW_OFF 만 바꾸면 됨
